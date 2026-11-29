@@ -1,133 +1,114 @@
 ---
 tier: epic
 title: Stop athena's hourly notification storms and surface the faults behind them
-goal: "An unchanged failure pages once instead of every hour, a fail-closed retention
+goal: 'An unchanged failure pages once instead of every hour, a fail-closed retention
   pause is announced only by its own row, missing-sidecar and wedged-sync faults reach
-  one actionable notification each, remote bead-gate echoes honor the user's delivery
+  one actionable notification each, remote bead-gate echoes honor the user''s delivery
   rules, and self-healing publication and Telegram blips stop paging, all without
   touching the roost project that tailnet-29 still owns.
 
-  "
+  '
 decisions:
   gated_sidecar_creation:
-    ask:
-      Should an approved gated `sase project create --setup` also create the missing
+    ask: Should an approved gated `sase project create --setup` also create the missing
       sidecar repos?
     default: false
-    why:
-      Sidecars inherit the primary's visibility, and creating repos is
-      terminal-confirmed today
+    why: Sidecars inherit the primary's visibility, and creating repos is terminal-confirmed
+      today
     answer: false
   digest_reminder:
-    ask:
-      Should a cause that keeps failing re-announce as a fresh digest row once every 24
-      hours?
+    ask: Should a cause that keeps failing re-announce as a fresh digest row once
+      every 24 hours?
     choices:
-      daily:
-        A still-failing cause opens one new priority row per 24 hours, even after a
-        dismissal
-      never:
-        Only new causes page; a still-failing cause only gains quiet +1s until 3 quiet
-        hours pass
+      daily: A still-failing cause opens one new priority row per 24 hours, even after
+        a dismissal
+      never: Only new causes page; a still-failing cause only gains quiet +1s until
+        3 quiet hours pass
     default: daily
-    why:
-      Matches publication alerts' 24-hour escalation; a dismissed broken job never goes
-      silent
+    why: Matches publication alerts' 24-hour escalation; a dismissed broken job never
+      goes silent
     answer: daily
   remote_bead_gates:
-    ask:
-      Should bead-triage gates from another host still reach this host when it does not
-      register that project?
+    ask: Should bead-triage gates from another host still reach this host when it
+      does not register that project?
     choices:
-      keep_unique:
-        Echoes drop only where this host has the project; the fleet wire gains project
-        identity
-      stop_export:
-        Hosts stop exporting bead gates; no wire change, but one-host projects triage
-        only there
+      keep_unique: Echoes drop only where this host has the project; the fleet wire
+        gains project identity
+      stop_export: Hosts stop exporting bead gates; no wire change, but one-host projects
+        triage only there
     default: keep_unique
-    why:
-      Athena and apollo register different projects; remote attention exists to reach
-      them
+    why: Athena and apollo register different projects; remote attention exists to
+      reach them
     answer: keep_unique
 phases:
-  - id: prune_quiet
-    title:
-      Stop artifact_run_prune from feeding the error digest while its paused preview is
-      live
-    description:
-      "prune_quiet: artifact_run_prune reports protection_unavailable as a no_op with
-      its reason, not check_error, once its paused preview row is published; real purge
-      and publish failures still error."
-    size: small
-    depends_on: []
-  - id: digest_standing
-    title: Give axe error digests standing-cause memory
-    description:
-      "digest_standing: a sase-core decider tracks each (routine, job, signature) cause
-      across digest intervals; only new causes open a priority row, a cause that keeps
-      failing only +1s its row, and dismissal is honored."
-    size: medium
-    depends_on: []
-  - id: pub_alerts
-    title: Settle publication standing alerts on clear and stop double-announcing them
-    description:
-      "pub_alerts: a cleared publication standing alert is dismissed, an alert opens
-      only after a short grace instead of on the first attempt, and standing transitions
-      stop counting as agent_publication errors."
-    size: medium
-    depends_on: []
-  - id: sidecar_alerts
-    title: Turn silent sidecar connect and sync failures into one actionable row each
-    description:
-      "sidecar_alerts: the connect leg records a typed repo-missing reason with its
-      remedy, the protection label shows that remedy, and connect or role-sync streaks
-      raise one standing row each that clears on recovery."
-    size: medium
-    depends_on: []
-  - id: onboarding_init
-    title: Make a gated project create record and report a pending init
-    description:
-      "onboarding_init: a non-interactive `sase project create --setup` that leaves init
-      undone records init_pending, says so in its human and JSON output, and the project
-      skill tells agents to hand the init to the user."
-    size: medium
-    depends_on: []
-  - id: remote_attention
-    title:
-      Stop remote-attention echoes of bead gates and honor delivery rules for remote
-      rows
-    description:
-      "remote_attention: remote bead-gate rows stop duplicating local gates, classify
-      into the beads tab so tab rules apply, stay put on corroboration-only changes, and
-      remote toasts honor delivery rules."
-    size: large
-    depends_on: []
-  - id: tab_times
-    title: Compare notification tab timestamps as instants
-    description:
-      "tab_times: sase-core notifications/tabs.rs parses RFC3339 timestamps to instants
-      in is_smaller and donation_wins, so -05:00 and +00:00 rows order correctly."
-    size: small
-    depends_on: []
-  - id: telegram_grace
-    title: Give the Telegram network_degraded notice a grace window
-    description:
-      "telegram_grace: sase-telegram's DegradedTracker raises the network_degraded
-      notice only once an outage outlasts a grace window, so sub-minute flaps log
-      without paging; credential failures still page at once."
-    size: small
-    depends_on: []
+- id: prune_quiet
+  title: Stop artifact_run_prune from feeding the error digest while its paused preview
+    is live
+  description: 'prune_quiet: artifact_run_prune reports protection_unavailable as
+    a no_op with its reason, not check_error, once its paused preview row is published;
+    real purge and publish failures still error.'
+  size: small
+  depends_on: []
+- id: digest_standing
+  title: Give axe error digests standing-cause memory
+  description: 'digest_standing: a sase-core decider tracks each (routine, job, signature)
+    cause across digest intervals; only new causes open a priority row, a cause that
+    keeps failing only +1s its row, and dismissal is honored.'
+  size: medium
+  depends_on: []
+- id: pub_alerts
+  title: Settle publication standing alerts on clear and stop double-announcing them
+  description: 'pub_alerts: a cleared publication standing alert is dismissed, an
+    alert opens only after a short grace instead of on the first attempt, and standing
+    transitions stop counting as agent_publication errors.'
+  size: medium
+  depends_on: []
+- id: sidecar_alerts
+  title: Turn silent sidecar connect and sync failures into one actionable row each
+  description: 'sidecar_alerts: the connect leg records a typed repo-missing reason
+    with its remedy, the protection label shows that remedy, and connect or role-sync
+    streaks raise one standing row each that clears on recovery.'
+  size: medium
+  depends_on: []
+- id: onboarding_init
+  title: Make a gated project create record and report a pending init
+  description: 'onboarding_init: a non-interactive `sase project create --setup` that
+    leaves init undone records init_pending, says so in its human and JSON output,
+    and the project skill tells agents to hand the init to the user.'
+  size: medium
+  depends_on: []
+- id: remote_attention
+  title: Stop remote-attention echoes of bead gates and honor delivery rules for remote
+    rows
+  description: 'remote_attention: remote bead-gate rows stop duplicating local gates,
+    classify into the beads tab so tab rules apply, stay put on corroboration-only
+    changes, and remote toasts honor delivery rules.'
+  size: large
+  depends_on: []
+- id: tab_times
+  title: Compare notification tab timestamps as instants
+  description: 'tab_times: sase-core notifications/tabs.rs parses RFC3339 timestamps
+    to instants in is_smaller and donation_wins, so -05:00 and +00:00 rows order correctly.'
+  size: small
+  depends_on: []
+- id: telegram_grace
+  title: Give the Telegram network_degraded notice a grace window
+  description: 'telegram_grace: sase-telegram''s DegradedTracker raises the network_degraded
+    notice only once an outage outlasts a grace window, so sub-minute flaps log without
+    paging; credential failures still page at once.'
+  size: small
+  depends_on: []
 proposed_by: bbugyi200.athena.1i2
 proposed_with: claude/opus
 decided_by: reviewer
 decided_via: tui
 create_time: 2026-11-29 14:31:57
 status: wip
+bead_id: sase-1w1
 ---
 
-- **PROMPT:**
-  [prompts/202611/athena_notification_storm_fixes.md](https://github.com/sase-org/sase--agents/blob/main/prompts/202611/athena_notification_storm_fixes.md)
+- **PROMPT:** [prompts/202611/athena_notification_storm_fixes.md](https://github.com/sase-org/sase--agents/blob/main/prompts/202611/athena_notification_storm_fixes.md)
+- **BEAD:** [sase-1w1](https://github.com/sase-org/sase--beads/blob/main/pages/sase-1w1/README.md)
 
 # Plan: Stop athena's hourly notification storms and surface the faults behind them
 
