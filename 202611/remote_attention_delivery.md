@@ -1,64 +1,58 @@
 ---
 tier: epic
 title: Keep unique remote bead gates without duplicate alerts
-goal:
-  Suppress remote echoes of locally covered bead gates, apply beads delivery rules, and
-  refresh corroboration quietly without breaking mixed-version hosts.
+goal: Suppress remote echoes of locally covered bead gates, apply beads delivery rules,
+  and refresh corroboration quietly without breaking mixed-version hosts.
 parent_bead: sase-1w1.6
 phases:
-  - id: context_contract
-    title: Define safe bead identity and semantic attention fingerprints
-    size: medium
-    depends_on: []
-    description:
-      "context_contract: add the Rust context contract, projection and comparison
-      policy, with bindings and fixtures covering all four bead gate kinds."
-  - id: context_transport
-    title: Transport attention context through an additive fleet endpoint
-    size: medium
-    depends_on:
-      - context_contract
-    description:
-      "context_transport: add a bounded optional context read to the gateway and
-      federation worker while preserving the existing attention wire and answer
-      revision."
-  - id: inbox_policy
-    title: Suppress local echoes and reconcile semantic changes atomically
-    size: medium
-    depends_on:
-      - context_transport
-    description:
-      "inbox_policy: apply Rust identity and semantic change decisions to the durable
-      inbox, preserve browsing state on migration and corroboration, and classify
-      retained bead rows as beads."
-  - id: toast_policy
-    title: Apply semantic deduplication and delivery rules to direct toasts
-    size: medium
-    depends_on:
-      - inbox_policy
-    description:
-      "toast_policy: carry context into followed attention, migrate notice
-      deduplication, and resolve direct remote toast delivery through the same
-      notification projection and rules."
-  - id: acceptance
-    title: Verify upgrade orders and document remote notification delivery
-    size: medium
-    depends_on:
-      - toast_policy
-    description:
-      "acceptance: add cross-layer acceptance coverage, verify Telegram eligibility,
-      update references, and record read-only baseline and post-install measurement
-      commands."
+- id: context_contract
+  title: Define safe bead identity and semantic attention fingerprints
+  size: medium
+  depends_on: []
+  description: 'context_contract: add the Rust context contract, projection and comparison
+    policy, with bindings and fixtures covering all four bead gate kinds.'
+- id: context_transport
+  title: Transport attention context through an additive fleet endpoint
+  size: medium
+  depends_on:
+  - context_contract
+  description: 'context_transport: add a bounded optional context read to the gateway
+    and federation worker while preserving the existing attention wire and answer
+    revision.'
+- id: inbox_policy
+  title: Suppress local echoes and reconcile semantic changes atomically
+  size: medium
+  depends_on:
+  - context_transport
+  description: 'inbox_policy: apply Rust identity and semantic change decisions to
+    the durable inbox, preserve browsing state on migration and corroboration, and
+    classify retained bead rows as beads.'
+- id: toast_policy
+  title: Apply semantic deduplication and delivery rules to direct toasts
+  size: medium
+  depends_on:
+  - inbox_policy
+  description: 'toast_policy: carry context into followed attention, migrate notice
+    deduplication, and resolve direct remote toast delivery through the same notification
+    projection and rules.'
+- id: acceptance
+  title: Verify upgrade orders and document remote notification delivery
+  size: medium
+  depends_on:
+  - toast_policy
+  description: 'acceptance: add cross-layer acceptance coverage, verify Telegram eligibility,
+    update references, and record read-only baseline and post-install measurement
+    commands.'
 proposed_by: bbugyi200.athena.sase-1w1.6
 proposed_with: codex/gpt-6-astra
 create_time: 2026-11-29 15:04:27
 status: wip
+bead_id: sase-1w1.6.1
 ---
 
-- **PROMPT:**
-  [prompts/202611/remote_attention_delivery.md](https://github.com/sase-org/sase--agents/blob/main/prompts/202611/remote_attention_delivery.md)
-- **PARENT:**
-  [202611/athena_notification_storm_fixes.md](https://github.com/sase-org/sase--plans/blob/main/202611/athena_notification_storm_fixes.md)
+- **PROMPT:** [prompts/202611/remote_attention_delivery.md](https://github.com/sase-org/sase--agents/blob/main/prompts/202611/remote_attention_delivery.md)
+- **PARENT:** [202611/athena_notification_storm_fixes.md](https://github.com/sase-org/sase--plans/blob/main/202611/athena_notification_storm_fixes.md)
+- **BEAD:** [sase-1w1.6.1](https://github.com/sase-org/sase--beads/blob/main/pages/sase-1w1/sase-1w1.6.1.md)
 
 # Complete remote-attention phase sase-1w1.6
 
