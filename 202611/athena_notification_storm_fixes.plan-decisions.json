@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "gated_sidecar_creation",
+      "kind": "toggle",
+      "ask": "Should an approved gated `sase project create --setup` also create the missing sidecar repos?",
+      "why": "Sidecars inherit the primary's visibility, and creating repos is terminal-confirmed today",
+      "default": false,
+      "effective_default": false,
+      "requested_verified": false
+    },
+    {
+      "id": "digest_reminder",
+      "kind": "choice",
+      "ask": "Should a cause that keeps failing re-announce as a fresh digest row once every 24 hours?",
+      "why": "Matches publication alerts' 24-hour escalation; a dismissed broken job never goes silent",
+      "choices": [
+        {
+          "key": "daily",
+          "label": "A still-failing cause opens one new priority row per 24 hours, even after a dismissal"
+        },
+        {
+          "key": "never",
+          "label": "Only new causes page; a still-failing cause only gains quiet +1s until 3 quiet hours pass"
+        }
+      ],
+      "default": "daily",
+      "effective_default": "daily",
+      "requested_verified": false
+    },
+    {
+      "id": "remote_bead_gates",
+      "kind": "choice",
+      "ask": "Should bead-triage gates from another host still reach this host when it does not register that project?",
+      "why": "Athena and apollo register different projects; remote attention exists to reach them",
+      "choices": [
+        {
+          "key": "keep_unique",
+          "label": "Echoes drop only where this host has the project; the fleet wire gains project identity"
+        },
+        {
+          "key": "stop_export",
+          "label": "Hosts stop exporting bead gates; no wire change, but one-host projects triage only there"
+        }
+      ],
+      "default": "keep_unique",
+      "effective_default": "keep_unique",
+      "requested_verified": false
+    }
+  ]
+}
