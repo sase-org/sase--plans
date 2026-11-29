@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "direct_keys",
+      "kind": "choice",
+      "ask": "Should bare 1\u20139 and 0 copy the matching snippet straight from the question form, without pressing y first?",
+      "why": "The pill shows exactly the key to press, and copying no longer flashes the y panel open",
+      "choices": [
+        {
+          "key": "direct",
+          "label": "One keypress copies and flashes the card; pills read 1, 2, \u2026; y-then-key still works"
+        },
+        {
+          "key": "chord",
+          "label": "Keys stay y-then-key only; pills read y1, y2, \u2026 so the chord is printed on every card"
+        }
+      ],
+      "default": "direct",
+      "effective_default": "direct",
+      "requested_verified": false
+    }
+  ]
+}
