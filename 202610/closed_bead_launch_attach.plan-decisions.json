@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "ask": "Should update-skew auto-restarts refuse to attach to beads closed as canceled or superseded?",
+      "default": false,
+      "effective_default": false,
+      "id": "healer_done_only",
+      "kind": "toggle",
+      "requested_verified": false,
+      "why": "every launch path behaves alike; the host notice already says not to redo canceled work"
+    },
+    {
+      "ask": "Update the generated sase_beads memory so it no longer promises every launched bead is in_progress?",
+      "corrects": "A bead you were launched to work on is already `in_progress` before you read your prompt, because an epic launch preassigns every phase bead and the land bead.",
+      "default": true,
+      "effective_default": true,
+      "id": "beads_memory",
+      "kind": "toggle",
+      "memory": {
+        "selectors": [
+          "sase_beads.md"
+        ]
+      },
+      "provenance": "correction",
+      "requested_verified": true,
+      "resolved": [
+        {
+          "exists": true,
+          "kind": "note",
+          "path": "sase_beads.md",
+          "scope": "project",
+          "selector": "sase_beads.md",
+          "type": "reference"
+        }
+      ]
+    }
+  ]
+}
