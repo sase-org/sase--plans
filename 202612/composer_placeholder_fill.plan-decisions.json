@@ -1,0 +1,69 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "opener_key",
+      "kind": "choice",
+      "ask": "Which composer chord should open the Prompt Inputs panel in fill mode?",
+      "why": "Research pick; vim's g< is useless in a text field and the hint shows only when a tag exists",
+      "choices": [
+        {
+          "key": "lt",
+          "label": "g< and Ctrl+G <, mirroring the <tag> glyph the way g- and g= mirror theirs"
+        },
+        {
+          "key": "i",
+          "label": "gi and Ctrl+G i; easier on some layouts, but takes vim's resume-insert gi"
+        }
+      ],
+      "default": "lt",
+      "effective_default": "lt",
+      "requested_verified": false
+    },
+    {
+      "id": "composer_glossary",
+      "kind": "toggle",
+      "ask": "Reword the Prompt Composer glossary strand so it no longer calls the Prompt Inputs panel post-submit only?",
+      "default": false,
+      "effective_default": false,
+      "memory": {
+        "selectors": [
+          "glossary:prompt-composer"
+        ]
+      },
+      "corrects": "post-submit Prompt Inputs panel",
+      "provenance": "correction",
+      "requested_verified": true,
+      "resolved": [
+        {
+          "selector": "glossary:prompt-composer",
+          "kind": "web",
+          "scope": "project",
+          "path": "sase/memory/glossary.md",
+          "type": "web",
+          "exists": true,
+          "strands": [
+            "Prompt Composer",
+            "Sase Agent",
+            "Macro",
+            "Macro Swarm",
+            "Prompt Stash",
+            "Sase Agent Session",
+            "Sase Turn",
+            "Agent Turn",
+            "Macro Invocation",
+            "Stash Trash",
+            "Sase Monitor",
+            "Gate Turn",
+            "Sase Workspace",
+            "Project Tag",
+            "Sase Gate",
+            "Sase Project",
+            "Patch",
+            "Stitch"
+          ]
+        }
+      ]
+    }
+  ]
+}
