@@ -2,75 +2,69 @@
 tier: epic
 title: Live Reply-card streaming for Antigravity (agy) runs
 goal: 'A running agy agent, Gemini 4 Neon included, shows live progress on the Agents
-  tab while it works: thinking summaries every few seconds and the streamed answer in
-  the Reply card, plus live tool-call rows and token usage. Today the card says "Waiting
-  for agent response..." until exit. The returned answer must stay clean, with no
-  thoughts mixed in.
+  tab while it works: thinking summaries every few seconds and the streamed answer
+  in the Reply card, plus live tool-call rows and token usage. Today the card says
+  "Waiting for agent response..." until exit. The returned answer must stay clean,
+  with no thoughts mixed in.
 
   '
 decisions:
   thought_cap:
-    ask:
-      How long may one agy thinking summary be in the Reply card (full text always kept
-      in codex_thinking.jsonl)?
+    ask: How long may one agy thinking summary be in the Reply card (full text always
+      kept in codex_thinking.jsonl)?
     choices:
-      cap:
-        Thoughts over ~900 chars stop at a paragraph or sentence boundary with an
-        ellipsis
+      cap: Thoughts over ~900 chars stop at a paragraph or sentence boundary with
+        an ellipsis
       full: Every thought shows verbatim; rare 4 KiB thoughts dominate the chat view
     default: cap
     why: ~900 chars is the p75 Neon thought length, so most thoughts still show verbatim
     answer: cap
 phases:
-  - id: stream
-    title: agy stream-json subprocess parser
-    depends_on: []
-    size: medium
-    description:
-      "stream: switch AgyProvider to `agy --output-format stream-json` on agy >= 1.1.15
-      (text fallback below) and parse init/step_update/result into live reply deltas,
-      live tool_calls.jsonl rows, usage.json, run metadata, salvage, error mapping, and
-      stream-derived structural no-progress, with fixture, unit, and synthetic live
-      tests."
-  - id: reader
-    title: Plain-reader burst buffering fix
-    depends_on: []
-    size: small
-    description:
-      "reader: replace stream_process_output's select() plus buffered readline() loop
-      with bounded descriptor reads so every line of a multi-line burst reaches
-      live_reply.md immediately, with a burst regression test."
-  - id: thoughts
-    title: Display-only agy thinking tail
-    depends_on:
-      - stream
-    size: medium
-    description:
-      "thoughts: add a fail-soft AgyThinkingTail over
-      brain/<conversation_id>/.system_generated/logs/transcript.jsonl, bound from the
-      stream's init event, writing deduplicated blockquoted thought chunks to
-      live_reply.md and raw rows to codex_thinking.jsonl, never into the returned
-      answer; unit, synthetic, and one real-agy acceptance check."
-  - id: docs
-    title: agy streaming docs refresh and follow-ups
-    depends_on:
-      - stream
-      - thoughts
-    size: small
-    description:
-      "docs: replace the stale agy plain-stdout and no-stream-json claims in provider
-      and TUI reference docs with the stream-json and thinking-tail contract, then
-      record the out-of-scope items as PROPOSED FOLLOW-UP notes."
+- id: stream
+  title: agy stream-json subprocess parser
+  depends_on: []
+  size: medium
+  description: 'stream: switch AgyProvider to `agy --output-format stream-json` on
+    agy >= 1.1.15 (text fallback below) and parse init/step_update/result into live
+    reply deltas, live tool_calls.jsonl rows, usage.json, run metadata, salvage, error
+    mapping, and stream-derived structural no-progress, with fixture, unit, and synthetic
+    live tests.'
+- id: reader
+  title: Plain-reader burst buffering fix
+  depends_on: []
+  size: small
+  description: 'reader: replace stream_process_output''s select() plus buffered readline()
+    loop with bounded descriptor reads so every line of a multi-line burst reaches
+    live_reply.md immediately, with a burst regression test.'
+- id: thoughts
+  title: Display-only agy thinking tail
+  depends_on:
+  - stream
+  size: medium
+  description: 'thoughts: add a fail-soft AgyThinkingTail over brain/<conversation_id>/.system_generated/logs/transcript.jsonl,
+    bound from the stream''s init event, writing deduplicated blockquoted thought
+    chunks to live_reply.md and raw rows to codex_thinking.jsonl, never into the returned
+    answer; unit, synthetic, and one real-agy acceptance check.'
+- id: docs
+  title: agy streaming docs refresh and follow-ups
+  depends_on:
+  - stream
+  - thoughts
+  size: small
+  description: 'docs: replace the stale agy plain-stdout and no-stream-json claims
+    in provider and TUI reference docs with the stream-json and thinking-tail contract,
+    then record the out-of-scope items as PROPOSED FOLLOW-UP notes.'
 proposed_by: bbugyi200.athena.1ip
 proposed_with: claude/opus
 decided_by: reviewer
 decided_via: tui
 create_time: 2026-12-01 15:03:47
 status: wip
+bead_id: sase-1w3
 ---
 
-- **PROMPT:**
-  [prompts/202612/agy_reply_card_live_streaming.md](https://github.com/sase-org/sase--agents/blob/main/prompts/202612/agy_reply_card_live_streaming.md)
+- **PROMPT:** [prompts/202612/agy_reply_card_live_streaming.md](https://github.com/sase-org/sase--agents/blob/main/prompts/202612/agy_reply_card_live_streaming.md)
+- **BEAD:** [sase-1w3](https://github.com/sase-org/sase--beads/blob/main/pages/sase-1w3/README.md)
 
 # Plan: Live Reply-card streaming for Antigravity (agy) runs
 
