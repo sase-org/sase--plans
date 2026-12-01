@@ -1,15 +1,13 @@
 ---
 tier: tale
 title: Repair agy stream salvage and teardown, then close sase-1w3
-goal:
-  Preserve salvage output and usage through EOF and watchdog teardown, verify the epic,
-  and complete its closeout.
+goal: Preserve salvage output and usage through EOF and watchdog teardown, verify
+  the epic, and complete its closeout.
 size: medium
 proposed_by: bbugyi200.athena.sase-1w3.land
 proposed_with: codex/gpt-6-astra
 bead: sase-1w3
-create_time: 2026-12-01 17:04:06
-status: wip
+status: done
 ---
 
 - **PARENT:**
