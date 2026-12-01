@@ -1,8 +1,9 @@
 ---
 tier: tale
 title: Repair agy stream salvage and teardown, then close sase-1w3
-goal: Preserve salvage output and usage through EOF and watchdog teardown, verify
-  the epic, and complete its closeout.
+goal:
+  Preserve salvage output and usage through EOF and watchdog teardown, verify the epic,
+  and complete its closeout.
 size: medium
 proposed_by: bbugyi200.athena.sase-1w3.land
 proposed_with: codex/gpt-6-astra
@@ -14,6 +15,11 @@ status: done
   [202612/agy_reply_card_live_streaming.md](https://github.com/sase-org/sase--plans/blob/main/202612/agy_reply_card_live_streaming.md)
 - **BEAD:**
   [sase-1w3](https://github.com/sase-org/sase--beads/blob/main/pages/sase-1w3/README.md)
+- **AGENTS:**
+  - [bbugyi200.athena.sase-1w3.land](https://github.com/sase-org/sase--agents/blob/main/sessions/bbugyi200.athena.sase-1w3.land.md)
+- **COMMITS:**
+  - [4bb59a3](https://github.com/sase-org/sase--plans/commit/4bb59a3f8a2b0f23c52ebaebd100282a5aaf5108)
+    — docs: mark agy streaming landing plans done
 
 # Finish the agy streaming landing
 
