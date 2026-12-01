@@ -1,12 +1,12 @@
 ---
 tier: epic
 title: Fill composer placeholders without launching
-goal: "Values typed for raw <placeholder> tags can be written back into the live
-  composer draft without launching agents, either by pressing Ctrl+S in the Prompt
-  Inputs panel or by opening that panel in fill mode from the composer. A partially
-  resolved prompt can then be re-stashed with the ordinary Ctrl+S / gs stash chords.
+goal: 'Values typed for raw <placeholder> tags can be written back into the live composer
+  draft without launching agents, either by pressing Ctrl+S in the Prompt Inputs panel
+  or by opening that panel in fill mode from the composer. A partially resolved prompt
+  can then be re-stashed with the ordinary Ctrl+S / gs stash chords.
 
-  "
+  '
 decisions:
   opener_key:
     ask: Which composer chord should open the Prompt Inputs panel in fill mode?
@@ -14,78 +14,72 @@ decisions:
       lt: g< and Ctrl+G <, mirroring the <tag> glyph the way g- and g= mirror theirs
       i: gi and Ctrl+G i; easier on some layouts, but takes vim's resume-insert gi
     default: lt
-    why:
-      Research pick; vim's g< is useless in a text field and the hint shows only when a
-      tag exists
+    why: Research pick; vim's g< is useless in a text field and the hint shows only
+      when a tag exists
     answer: lt
   composer_glossary:
-    ask:
-      Reword the Prompt Composer glossary strand so it no longer calls the Prompt Inputs
-      panel post-submit only?
+    ask: Reword the Prompt Composer glossary strand so it no longer calls the Prompt
+      Inputs panel post-submit only?
     memory:
-      - glossary:prompt-composer
+    - glossary:prompt-composer
     corrects: post-submit Prompt Inputs panel
     default: false
     answer: true
 phases:
-  - id: pane-lifecycle
-    title: Defer selected-pane removal until launch acceptance
-    depends_on: []
-    size: medium
-    description:
-      "pane-lifecycle: stop g<enter> / chooser-current from removing the selected pane
-      before the Prompt Inputs panel opens. Prompt-mode Submitted messages carry a
-      PromptSubmissionOrigin, and the pane is removed only after launch acceptance. This
-      fixes the existing data loss when the panel is cancelled."
-  - id: chooser-alias
-    title: Retire the submit chooser's Ctrl+S Submit-all alias
-    depends_on: []
-    size: small
-    description:
-      "chooser-alias: remove ctrl+s -> choose_all from PromptSubmitChoiceModal (Enter
-      and a remain) and keep Ctrl+S inert there. Update the parametrized test, the
-      prompt-stacks docs, and the TUI migration notes."
-  - id: panel-contract
-    title: Prompt Inputs panel apply action, fill mode, and tagged result
-    depends_on: []
-    size: medium
-    description:
-      "panel-contract: InputCollectionModal returns a tagged PromptInputsResult (launch
-      | apply), gains an opt-in Ctrl+S Apply action with partial-fill rules, and gains a
-      fill mode (no launch, no declared inputs). The launch mixin unwraps the new
-      result, and new PNG goldens are added."
-  - id: panel-apply
-    title: Write applied values back into the composer from the submit path
-    depends_on:
-      - pane-lifecycle
-      - panel-contract
-    size: medium
-    description:
-      "panel-apply: give composer-origin launches a write-back target. Apply rewrites
-      only the originating agent panes in place (one undo step per pane) through a
-      primitive shared with gf. It has no launch, history, or stash side effects and
-      keeps values recoverable when the origin is stale. Adds docs and help entries."
-  - id: composer-fill
-    title: Composer opener that fills placeholders across the stack
-    depends_on:
-      - panel-apply
-    size: medium
-    description:
-      "composer-fill: add the g< / Ctrl+G < opener (per opener_key). It is
-      availability-gated on live raw tags, opens the panel in fill mode over every agent
-      pane, ignores the collect_raw_placeholders submit gate, and applies through the
-      panel-apply write-back. Adds an end-to-end stash workflow test, docs, help, and
-      the optional glossary edit."
+- id: pane-lifecycle
+  title: Defer selected-pane removal until launch acceptance
+  depends_on: []
+  size: medium
+  description: 'pane-lifecycle: stop g<enter> / chooser-current from removing the
+    selected pane before the Prompt Inputs panel opens. Prompt-mode Submitted messages
+    carry a PromptSubmissionOrigin, and the pane is removed only after launch acceptance.
+    This fixes the existing data loss when the panel is cancelled.'
+- id: chooser-alias
+  title: Retire the submit chooser's Ctrl+S Submit-all alias
+  depends_on: []
+  size: small
+  description: 'chooser-alias: remove ctrl+s -> choose_all from PromptSubmitChoiceModal
+    (Enter and a remain) and keep Ctrl+S inert there. Update the parametrized test,
+    the prompt-stacks docs, and the TUI migration notes.'
+- id: panel-contract
+  title: Prompt Inputs panel apply action, fill mode, and tagged result
+  depends_on: []
+  size: medium
+  description: 'panel-contract: InputCollectionModal returns a tagged PromptInputsResult
+    (launch | apply), gains an opt-in Ctrl+S Apply action with partial-fill rules,
+    and gains a fill mode (no launch, no declared inputs). The launch mixin unwraps
+    the new result, and new PNG goldens are added.'
+- id: panel-apply
+  title: Write applied values back into the composer from the submit path
+  depends_on:
+  - pane-lifecycle
+  - panel-contract
+  size: medium
+  description: 'panel-apply: give composer-origin launches a write-back target. Apply
+    rewrites only the originating agent panes in place (one undo step per pane) through
+    a primitive shared with gf. It has no launch, history, or stash side effects and
+    keeps values recoverable when the origin is stale. Adds docs and help entries.'
+- id: composer-fill
+  title: Composer opener that fills placeholders across the stack
+  depends_on:
+  - panel-apply
+  size: medium
+  description: 'composer-fill: add the g< / Ctrl+G < opener (per opener_key). It is
+    availability-gated on live raw tags, opens the panel in fill mode over every agent
+    pane, ignores the collect_raw_placeholders submit gate, and applies through the
+    panel-apply write-back. Adds an end-to-end stash workflow test, docs, help, and
+    the optional glossary edit.'
 proposed_by: bbugyi200.athena.1it
 proposed_with: claude/opus
 decided_by: reviewer
 decided_via: tui
 create_time: 2026-12-01 17:10:25
 status: wip
+bead_id: sase-1w8
 ---
 
-- **PROMPT:**
-  [prompts/202612/composer_placeholder_fill.md](https://github.com/sase-org/sase--agents/blob/main/prompts/202612/composer_placeholder_fill.md)
+- **PROMPT:** [prompts/202612/composer_placeholder_fill.md](https://github.com/sase-org/sase--agents/blob/main/prompts/202612/composer_placeholder_fill.md)
+- **BEAD:** [sase-1w8](https://github.com/sase-org/sase--beads/blob/main/pages/sase-1w8/README.md)
 
 # Plan: Fill composer placeholders without launching
 
