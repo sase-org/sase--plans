@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "thought_cap",
+      "kind": "choice",
+      "ask": "How long may one agy thinking summary be in the Reply card (full text always kept in codex_thinking.jsonl)?",
+      "why": "~900 chars is the p75 Neon thought length, so most thoughts still show verbatim",
+      "choices": [
+        {
+          "key": "cap",
+          "label": "Thoughts over ~900 chars stop at a paragraph or sentence boundary with an ellipsis"
+        },
+        {
+          "key": "full",
+          "label": "Every thought shows verbatim; rare 4 KiB thoughts dominate the chat view"
+        }
+      ],
+      "default": "cap",
+      "effective_default": "cap",
+      "requested_verified": false
+    }
+  ]
+}
