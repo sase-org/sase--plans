@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "supervisor_snapshot",
+      "kind": "toggle",
+      "ask": "Should monitor supervisors also snapshot `sase_vcs` plugins at boot?",
+      "why": "Supervisors settle the same commit finalizers that failed here; one plugin group is cheap",
+      "default": true,
+      "effective_default": true,
+      "requested_verified": false
+    }
+  ]
+}
