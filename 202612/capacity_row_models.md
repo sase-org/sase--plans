@@ -1,57 +1,55 @@
 ---
 tier: epic
-title: "Capacity inspector: show each row's model"
-goal: "Every concrete agent row in the TUI capacity inspector, `sase agent load` (table
-  and `-j`), the inspector's `y` copy, and the cap-chip tooltip shows the agent's
+title: 'Capacity inspector: show each row''s model'
+goal: 'Every concrete agent row in the TUI capacity inspector, `sase agent load` (table
+  and `-j`), the inspector''s `y` copy, and the cap-chip tooltip shows the agent''s
   recorded launch model, or its non-LLM role. Effort appears only when the provider
   honours it, unknown models read as unknown, and monitors and gates never show an
   inherited model. The feature adds no new I/O and changes nothing in sase-core.
 
-  "
+  '
 phases:
-  - id: effort
-    title: Honoured-effort provider capability
-    depends_on: []
-    size: small
-    description:
-      "effort: add an optional provider hook and registry accessor for honoured
-      reasoning-effort levels, then stop model labels and the TUI restart directive from
-      reporting effort the provider never applied (fixes sase-1wa)."
-  - id: identity
-    title: Model identity in the capacity report and shared view
-    depends_on:
-      - effort
-    size: medium
-    description:
-      "identity: carry recorded model facts through MachineCapacityRecordInputs and the
-      JSON report onto every capacity_view row with the truth rules applied, fix
-      _holding_kind (sase-1wb), and add the shared Textual-free model formatters."
-  - id: inspector
-    title: Unified Model/Role column in the TUI capacity inspector
-    depends_on:
-      - identity
-    size: medium
-    description:
-      "inspector: replace the fixed-width kind column with a data-driven column plan and
-      a unified Model/Role cell (fixes sase-1w9), extend the detail strip, keep provider
-      hues readable under selection, recapture goldens, and update TUI docs."
-  - id: load
-    title: Model column in sase agent load and the cap-chip tooltip
-    depends_on:
-      - identity
-    size: small
-    description:
-      "load: add a colored MODEL column and model tokens to the sase agent load output,
-      add holder models to the AgentLoadIndicator tooltip, and document the new output
-      and JSON keys."
+- id: effort
+  title: Honoured-effort provider capability
+  depends_on: []
+  size: small
+  description: 'effort: add an optional provider hook and registry accessor for honoured
+    reasoning-effort levels, then stop model labels and the TUI restart directive
+    from reporting effort the provider never applied (fixes sase-1wa).'
+- id: identity
+  title: Model identity in the capacity report and shared view
+  depends_on:
+  - effort
+  size: medium
+  description: 'identity: carry recorded model facts through MachineCapacityRecordInputs
+    and the JSON report onto every capacity_view row with the truth rules applied,
+    fix _holding_kind (sase-1wb), and add the shared Textual-free model formatters.'
+- id: inspector
+  title: Unified Model/Role column in the TUI capacity inspector
+  depends_on:
+  - identity
+  size: medium
+  description: 'inspector: replace the fixed-width kind column with a data-driven
+    column plan and a unified Model/Role cell (fixes sase-1w9), extend the detail
+    strip, keep provider hues readable under selection, recapture goldens, and update
+    TUI docs.'
+- id: load
+  title: Model column in sase agent load and the cap-chip tooltip
+  depends_on:
+  - identity
+  size: small
+  description: 'load: add a colored MODEL column and model tokens to the sase agent
+    load output, add holder models to the AgentLoadIndicator tooltip, and document
+    the new output and JSON keys.'
 proposed_by: bbugyi200.athena.1iy
 proposed_with: claude/opus
 create_time: 2026-12-02 07:08:38
 status: wip
+bead_id: sase-1wd
 ---
 
-- **PROMPT:**
-  [prompts/202612/capacity_row_models.md](https://github.com/sase-org/sase--agents/blob/main/prompts/202612/capacity_row_models.md)
+- **PROMPT:** [prompts/202612/capacity_row_models.md](https://github.com/sase-org/sase--agents/blob/main/prompts/202612/capacity_row_models.md)
+- **BEAD:** [sase-1wd](https://github.com/sase-org/sase--beads/blob/main/pages/sase-1wd/README.md)
 
 # Plan: Capacity inspector — show each row's model
 
