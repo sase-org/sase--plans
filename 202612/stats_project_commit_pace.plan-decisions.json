@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "narrow_table",
+      "kind": "choice",
+      "ask": "Should /DAY take AGE's place in the 80-column project table so every row shows its average?",
+      "why": "/DAY is range-scoped like the row; age is all-time and the card already shows it",
+      "choices": [
+        {
+          "key": "demote_age",
+          "label": "/DAY shows at every table width; at 60\u201399 columns AGE joins the wide-only detail columns"
+        },
+        {
+          "key": "wide_only",
+          "label": "/DAY shows only at 100+ columns; the 80-column table keeps AGE and has no per-project average"
+        }
+      ],
+      "default": "demote_age",
+      "effective_default": "demote_age",
+      "requested_verified": false
+    }
+  ]
+}
