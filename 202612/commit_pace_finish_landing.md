@@ -2,9 +2,8 @@
 tier: tale
 size: medium
 title: Finish commit pace calendar boundaries and bounded sparklines
-goal:
-  Commit pace honors exact local-day starts and every sparkline cell cap, and sase-1we
-  is verified and closed.
+goal: Commit pace honors exact local-day starts and every sparkline cell cap, and
+  sase-1we is verified and closed.
 proposed_by: bbugyi200.athena.sase-1we.land
 proposed_with: codex/gpt-6-astra
 bead: sase-1we
@@ -15,11 +14,6 @@ status: done
   [202612/stats_project_commit_pace.md](https://github.com/sase-org/sase--plans/blob/main/202612/stats_project_commit_pace.md)
 - **BEAD:**
   [sase-1we](https://github.com/sase-org/sase--beads/blob/main/pages/sase-1we/README.md)
-- **AGENTS:**
-  - [bbugyi200.athena.sase-1we.land](https://github.com/sase-org/sase--agents/blob/main/sessions/bbugyi200.athena.sase-1we.land.md)
-- **COMMITS:**
-  - [616c5d5](https://github.com/sase-org/sase-core/commit/616c5d5644fcc7bfd0c3070f2f15866bb0a8dc9a)
-    — fix(project-stats): resolve exact local-day start at DST gaps
 
 # Finish and land sase-1we
 
