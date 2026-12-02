@@ -1,8 +1,9 @@
 ---
 tier: tale
 title: Finish capacity model truthfulness and land sase-1wd
-goal: Every capacity row keeps its truthful model or role, degraded rendering performs
-  no discovery, and sase-1wd is verified and closed.
+goal:
+  Every capacity row keeps its truthful model or role, degraded rendering performs no
+  discovery, and sase-1wd is verified and closed.
 size: medium
 proposed_by: bbugyi200.athena.sase-1wd.land
 proposed_with: codex/gpt-6-astra
@@ -14,6 +15,11 @@ status: done
   [202612/capacity_row_models.md](https://github.com/sase-org/sase--plans/blob/main/202612/capacity_row_models.md)
 - **BEAD:**
   [sase-1wd](https://github.com/sase-org/sase--beads/blob/main/pages/sase-1wd/README.md)
+- **AGENTS:**
+  - [bbugyi200.athena.sase-1wd.land](https://github.com/sase-org/sase--agents/blob/main/sessions/bbugyi200.athena.sase-1wd.land.md)
+- **COMMITS:**
+  - [ff65ce0](https://github.com/sase-org/sase/commit/ff65ce0fbc233a215c4de023b1e2a02397a72c80)
+    — fix(capacity): preserve role and provider identity
 
 # Finish capacity model truthfulness and land sase-1wd
 
