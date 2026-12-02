@@ -1,57 +1,53 @@
 ---
 tier: epic
 title: Average daily commits (commit pace) in the Projects report
-goal: "`sase stats project` and the Admin Center Statistics → Projects tab show the
-  average number of commits per day over the selected range, backed by a daily
-  sparkline. The number can be checked by hand, means the same thing in the CLI, TUI,
-  Markdown, and JSON, and stays honest for all-time ranges, young projects, and sub-day
-  ranges.
+goal: '`sase stats project` and the Admin Center Statistics → Projects tab show the
+  average number of commits per day over the selected range, backed by a daily sparkline.
+  The number can be checked by hand, means the same thing in the CLI, TUI, Markdown,
+  and JSON, and stays honest for all-time ranges, young projects, and sub-day ranges.
 
-  "
+  '
 decisions:
   narrow_table:
-    ask:
-      Should /DAY take AGE's place in the 80-column project table so every row shows its
-      average?
+    ask: Should /DAY take AGE's place in the 80-column project table so every row
+      shows its average?
     choices:
-      demote_age:
-        /DAY shows at every table width; at 60–99 columns AGE joins the wide-only detail
-        columns
-      wide_only:
-        /DAY shows only at 100+ columns; the 80-column table keeps AGE and has no
-        per-project average
+      demote_age: /DAY shows at every table width; at 60–99 columns AGE joins the
+        wide-only detail columns
+      wide_only: /DAY shows only at 100+ columns; the 80-column table keeps AGE and
+        has no per-project average
     default: demote_age
-    why:
-      /DAY is range-scoped like the row; age is all-time and the card already shows it
+    why: /DAY is range-scoped like the row; age is all-time and the card already shows
+      it
     answer: demote_age
 phases:
-  - id: core_pace
-    title: Rust core computes a pace block on every Output
-    depends_on: []
-    size: medium
-    description:
-      "core_pace: in the linked sase-core repo, add ProjectStatsPaceWire (effective
-      window, commits_per_day, local-date daily counts) to ProjectStatsOutputWire and
-      fill it for every repo, project, and portfolio Output, with invariants and tests."
-  - id: report_pace
-    title: Render pace in the CLI, TUI, Markdown, docs, and goldens
-    depends_on:
-      - core_pace
-    size: medium
-    description:
-      "report_pace: decode the pace block, add a card pace row with a zero-baseline
-      sparkline, a /DAY table column, Markdown lines, legends, and docs, then regenerate
-      the render goldens and Projects PNG snapshots and move the core pin."
+- id: core_pace
+  title: Rust core computes a pace block on every Output
+  depends_on: []
+  size: medium
+  description: 'core_pace: in the linked sase-core repo, add ProjectStatsPaceWire
+    (effective window, commits_per_day, local-date daily counts) to ProjectStatsOutputWire
+    and fill it for every repo, project, and portfolio Output, with invariants and
+    tests.'
+- id: report_pace
+  title: Render pace in the CLI, TUI, Markdown, docs, and goldens
+  depends_on:
+  - core_pace
+  size: medium
+  description: 'report_pace: decode the pace block, add a card pace row with a zero-baseline
+    sparkline, a /DAY table column, Markdown lines, legends, and docs, then regenerate
+    the render goldens and Projects PNG snapshots and move the core pin.'
 proposed_by: bbugyi200.athena.1j2
 proposed_with: claude/opus
 decided_by: reviewer
 decided_via: tui
 create_time: 2026-12-02 10:00:16
 status: wip
+bead_id: sase-1we
 ---
 
-- **PROMPT:**
-  [prompts/202612/stats_project_commit_pace.md](https://github.com/sase-org/sase--agents/blob/main/prompts/202612/stats_project_commit_pace.md)
+- **PROMPT:** [prompts/202612/stats_project_commit_pace.md](https://github.com/sase-org/sase--agents/blob/main/prompts/202612/stats_project_commit_pace.md)
+- **BEAD:** [sase-1we](https://github.com/sase-org/sase--beads/blob/main/pages/sase-1we/README.md)
 
 # Plan: Average daily commits (commit pace) in the Projects report
 
