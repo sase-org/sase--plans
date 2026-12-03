@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "republish_stranded",
+      "kind": "toggle",
+      "ask": "Also republish the four stranded bob-cli plan commits from the rescue quarantine?",
+      "why": "They are small approved frontmatter edits, and upstream is wrong without them",
+      "default": true,
+      "effective_default": true,
+      "requested_verified": false
+    },
+    {
+      "id": "lock_scope",
+      "kind": "choice",
+      "ask": "Which checkouts should stitch commit/push lock with the SDD store write lock?",
+      "why": "Any repo the bead-sync worker rebases has this race, and an uncontended flock is cheap",
+      "choices": [
+        {
+          "key": "all_repos",
+          "label": "Every git checkout; in-repo bead stores are covered for one cheap flock per commit"
+        },
+        {
+          "key": "sdd_only",
+          "label": "Only detected SDD stores; needs a detection helper and leaves in-repo stores exposed"
+        }
+      ],
+      "default": "all_repos",
+      "effective_default": "all_repos",
+      "requested_verified": false
+    }
+  ]
+}
