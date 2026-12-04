@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "lock_bump",
+      "kind": "choice",
+      "ask": "Also bump the locked google-genai (2.26.0) to 3.3.0 so tests run the SDK the plugin uses?",
+      "why": "lock/runtime SDK drift (2.26.0 vs 3.3.0) is what let this regression ship silently",
+      "choices": [
+        {
+          "key": "bump",
+          "label": "Tests run the plugin's real SDK major; any other 3.x break gets fixed in this tale"
+        },
+        {
+          "key": "keep",
+          "label": "No uv.lock churn, but tests keep a 2.x SDK whose v1beta default hid this bug"
+        }
+      ],
+      "default": "bump",
+      "effective_default": "bump",
+      "requested_verified": false
+    }
+  ]
+}
