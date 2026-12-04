@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "tracking_lifetime",
+      "kind": "choice",
+      "ask": "Should the composer still type over its own closer after the cursor leaves the pair and comes back?",
+      "why": "Vim users re-enter insert mode constantly; a stale pin only moves over the composer's own closer",
+      "choices": [
+        {
+          "key": "text_pinned",
+          "label": "Keep pins until text outside the pair changes; Esc then a still types over the closer"
+        },
+        {
+          "key": "cursor_scoped",
+          "label": "Forget pins once the cursor leaves the pair or insert mode ends, as VS Code does"
+        }
+      ],
+      "default": "text_pinned",
+      "effective_default": "text_pinned",
+      "requested_verified": false
+    }
+  ]
+}
