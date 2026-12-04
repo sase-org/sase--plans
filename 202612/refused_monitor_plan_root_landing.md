@@ -1,9 +1,8 @@
 ---
 tier: tale
 title: Finish refused-monitor handling for fallback plan roots and land sase-1wi
-goal:
-  Refused monitors preserve fallback planner status, and sase-1wi is verified and
-  closed.
+goal: Refused monitors preserve fallback planner status, and sase-1wi is verified
+  and closed.
 size: small
 proposed_by: bbugyi200.athena.sase-1wi.land
 proposed_with: codex/gpt-6-astra
@@ -15,11 +14,6 @@ status: done
   [202612/tool_run_store_wal_bound.md](https://github.com/sase-org/sase--plans/blob/main/202612/tool_run_store_wal_bound.md)
 - **BEAD:**
   [sase-1wi](https://github.com/sase-org/sase--beads/blob/main/pages/sase-1wi/README.md)
-- **AGENTS:**
-  - [bbugyi200.athena.sase-1wi.land](https://github.com/sase-org/sase--agents/blob/main/sessions/bbugyi200.athena.sase-1wi.land.md)
-- **COMMITS:**
-  - [dc4887d](https://github.com/sase-org/sase/commit/dc4887d32fbc40e18008b712354daf457bde077b)
-    — fix(tui): preserve fallback plan-root status on refused monitor
 
 # Finish refused-monitor handling for fallback plan roots and land sase-1wi
 
