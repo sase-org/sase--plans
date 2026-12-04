@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "link_style",
+      "kind": "choice",
+      "ask": "How should each reconciled spine heading point at the album records that belong under it?",
+      "why": "Matches the round-2 report Bryan highlighted; the spine is where in-section order gets decided",
+      "choices": [
+        {
+          "key": "lines",
+          "label": "Visible clickable record links in reading order; bob prose stops counting those sections as TODO"
+        },
+        {
+          "key": "comments",
+          "label": "Same links inside %% comments; sections stay TODO stubs, but links are hidden in reading view"
+        },
+        {
+          "key": "track",
+          "label": "One self-updating link per heading to its section track page; spine no longer lists records"
+        }
+      ],
+      "default": "lines",
+      "effective_default": "lines",
+      "requested_verified": false
+    },
+    {
+      "id": "heading_style",
+      "kind": "choice",
+      "ask": "Which heading text should the reconciled spine use for the album sections?",
+      "why": "Album labels were renamed Dec 3 and are live; one vocabulary keeps future reconciles mechanical",
+      "choices": [
+        {
+          "key": "album",
+          "label": "Album section labels minus emoji (e.g. Gates, Tools + Compute); one vocabulary with the album"
+        },
+        {
+          "key": "questions",
+          "label": "Keep the November question headings re-pointed at album sections; reads like a post but drifts"
+        }
+      ],
+      "default": "album",
+      "effective_default": "album",
+      "requested_verified": false
+    }
+  ]
+}
