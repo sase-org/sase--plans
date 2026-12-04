@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "custom_programs",
+      "kind": "choice",
+      "ask": "Should /sase_sudo teach a two-request install-then-run pattern for agent-authored programs?",
+      "why": "Bryan already approved this pattern for roost, and it keeps reviewed content pinned",
+      "choices": [
+        {
+          "key": "two_request",
+          "label": "Teach install-root-owned-then-run as two requests, like the approved roost installs"
+        },
+        {
+          "key": "system_only",
+          "label": "Forbid agent-authored programs; agents use direct system commands only"
+        }
+      ],
+      "default": "two_request",
+      "effective_default": "two_request",
+      "requested_verified": false
+    }
+  ]
+}
