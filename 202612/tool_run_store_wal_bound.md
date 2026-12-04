@@ -1,46 +1,43 @@
 ---
 tier: epic
 title: Bound the ToolRun store WAL and stop refused monitor starts from failing sessions
-goal: "The ToolRun store's WAL stays bounded, so cold opens no longer run a long WAL
-  recovery that exceeds store busy budgets. `sase monitor start` joins survive brief
-  store contention. A monitor refused during its starter's turn no longer reports the
-  whole session as failed.
+goal: 'The ToolRun store''s WAL stays bounded, so cold opens no longer run a long
+  WAL recovery that exceeds store busy budgets. `sase monitor start` joins survive
+  brief store contention. A monitor refused during its starter''s turn no longer reports
+  the whole session as failed.
 
-  "
+  '
 phases:
-  - id: wal_bound
-    title: Keep the ToolRun store WAL bounded (sase-core)
-    depends_on: []
-    size: medium
-    description:
-      "wal_bound: In sase-core, add a best-effort post-commit wal_checkpoint(TRUNCATE)
-      above a 16 MiB threshold with its own short busy allowance, plus
-      journal_size_limit, and test that sequential open-write-close keeps the WAL
-      bounded."
-  - id: monitor_join_budget
-    title: Give monitor-start ToolRun join operations a real busy budget (sase)
-    depends_on: []
-    size: small
-    description:
-      "monitor_join_budget: Pass a 2 s busy budget to the monitor start, adopt, and
-      cleanup ToolRun join, reserve, activate, and release calls, and add safe-retry
-      guidance to store-busy refusals."
-  - id: refused_monitor_lane
-    title: A monitor refused during its starter's turn does not fail the session (sase)
-    depends_on: []
-    size: medium
-    description:
-      "refused_monitor_lane: Stop a settled monitor whose starter was still running or
-      stopped later from acting as the session lane's headline member, keeping its own
-      Failed row in the roster."
+- id: wal_bound
+  title: Keep the ToolRun store WAL bounded (sase-core)
+  depends_on: []
+  size: medium
+  description: 'wal_bound: In sase-core, add a best-effort post-commit wal_checkpoint(TRUNCATE)
+    above a 16 MiB threshold with its own short busy allowance, plus journal_size_limit,
+    and test that sequential open-write-close keeps the WAL bounded.'
+- id: monitor_join_budget
+  title: Give monitor-start ToolRun join operations a real busy budget (sase)
+  depends_on: []
+  size: small
+  description: 'monitor_join_budget: Pass a 2 s busy budget to the monitor start,
+    adopt, and cleanup ToolRun join, reserve, activate, and release calls, and add
+    safe-retry guidance to store-busy refusals.'
+- id: refused_monitor_lane
+  title: A monitor refused during its starter's turn does not fail the session (sase)
+  depends_on: []
+  size: medium
+  description: 'refused_monitor_lane: Stop a settled monitor whose starter was still
+    running or stopped later from acting as the session lane''s headline member, keeping
+    its own Failed row in the roster.'
 proposed_by: bbugyi200.athena.1jw
 proposed_with: claude/opus
 create_time: 2026-12-04 07:11:32
 status: wip
+bead_id: sase-1wi
 ---
 
-- **PROMPT:**
-  [prompts/202612/tool_run_store_wal_bound.md](https://github.com/sase-org/sase--agents/blob/main/prompts/202612/tool_run_store_wal_bound.md)
+- **PROMPT:** [prompts/202612/tool_run_store_wal_bound.md](https://github.com/sase-org/sase--agents/blob/main/prompts/202612/tool_run_store_wal_bound.md)
+- **BEAD:** [sase-1wi](https://github.com/sase-org/sase--beads/blob/main/pages/sase-1wi/README.md)
 
 # Bound the ToolRun store WAL and stop failed monitor starts from failing their session
 
