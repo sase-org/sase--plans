@@ -1,15 +1,13 @@
 ---
 tier: tale
 title: Finish refused-monitor handling for fallback plan roots and land sase-1wi
-goal:
-  Refused monitors preserve fallback planner status, and sase-1wi is verified and
-  closed.
+goal: Refused monitors preserve fallback planner status, and sase-1wi is verified
+  and closed.
 size: small
 proposed_by: bbugyi200.athena.sase-1wi.land
 proposed_with: codex/gpt-6-astra
 bead: sase-1wi
-create_time: 2026-12-04 08:18:40
-status: wip
+status: done
 ---
 
 - **PARENT:**
