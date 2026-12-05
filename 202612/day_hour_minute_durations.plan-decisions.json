@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "hour_padding",
+      "kind": "choice",
+      "ask": "Should the hour count after a day be zero-padded where the formatter already zero-pads minutes?",
+      "why": "the agent-row column already pads every unit after the first (`1h05m`)",
+      "choices": [
+        {
+          "key": "pad",
+          "label": "Rows read `2d04h05m`, keeping the row column's `1h05m` rhythm"
+        },
+        {
+          "key": "bare",
+          "label": "Rows read `2d4h05m`, matching the header usage chips' `3d1h`"
+        }
+      ],
+      "default": "pad",
+      "effective_default": "pad",
+      "requested_verified": false
+    },
+    {
+      "id": "spaced_formats",
+      "kind": "choice",
+      "ask": "Should the space-separated `Xh Ym Zs` formatters also gain a leading day unit?",
+      "why": "the request names the compact `<H>h<M>m` form; the spaced forms carry seconds",
+      "choices": [
+        {
+          "key": "include",
+          "label": "Also add `<D>d` to axe uptime, monitor/proc budgets, shell durations, provider-disable text"
+        },
+        {
+          "key": "skip",
+          "label": "Leave the spaced formats alone; only the compact `<H>h<M>m` family changes"
+        }
+      ],
+      "default": "skip",
+      "effective_default": "skip",
+      "requested_verified": false
+    }
+  ]
+}
