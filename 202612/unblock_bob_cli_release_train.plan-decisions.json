@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "dispatch_release",
+      "kind": "toggle",
+      "ask": "Once exact-SHA CI is green, dispatch the release train now instead of waiting for its next scheduled slot?",
+      "why": "The scheduled slot ships within a day, and a crates.io version can't be undone",
+      "default": false,
+      "effective_default": false,
+      "requested_verified": false
+    }
+  ]
+}
