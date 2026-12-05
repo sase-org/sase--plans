@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "lead_verdict_nudge",
+      "kind": "toggle",
+      "ask": "With plan=true, should the lead be asked to state its verdict plainly and default every open question?",
+      "why": "The report rates A11 low risk; it gives the planner a clean go/no-go and decision defaults",
+      "default": true,
+      "effective_default": true,
+      "requested_verified": false
+    },
+    {
+      "id": "plugin_agents_md",
+      "kind": "toggle",
+      "ask": "Should the plugin's AGENTS.md macro list name `#research/plan` (and the missing `#research/audio`)?",
+      "why": "It is the plugin's hand-written inventory, not a SASE memory note",
+      "default": true,
+      "effective_default": true,
+      "requested_verified": false
+    }
+  ]
+}
