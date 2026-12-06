@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "fold_section",
+      "kind": "choice",
+      "ask": "Should the section description file each fold under its host anchor's section?",
+      "why": "the section track page is your teleprompter, and a fold missing from it silently drops",
+      "choices": [
+        {
+          "key": "move",
+          "label": "Cross-section folds move to the host's section and show on its track page during the sitting"
+        },
+        {
+          "key": "stay",
+          "label": "Section stays the zettel's own topic; cross-section folds rely on the dated host note alone"
+        }
+      ],
+      "default": "move",
+      "effective_default": "move",
+      "requested_verified": false
+    },
+    {
+      "id": "torn_default",
+      "kind": "choice",
+      "ask": "Should the status description say to pick Fold when torn between Anchor and Fold?",
+      "why": "promoting a fold at the checkpoint is cheap; demoting an anchor cuts prose already written",
+      "choices": [
+        {
+          "key": "fold",
+          "label": "Status description says to pick Fold when torn, biasing review toward the 15\u201320 anchor budget"
+        },
+        {
+          "key": "neutral",
+          "label": "Status description names the four verdicts without a tie-break; judge each borderline card"
+        }
+      ],
+      "default": "fold",
+      "effective_default": "fold",
+      "requested_verified": false
+    }
+  ]
+}
