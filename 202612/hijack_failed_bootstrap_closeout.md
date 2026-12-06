@@ -1,9 +1,8 @@
 ---
 tier: tale
 title: Recover failed pre-ack successors and finish sase-1wp
-goal:
-  A successor that fails before acknowledging returns its hijack to held even when the
-  runner wrote a failed done marker, then epic sase-1wp closes normally.
+goal: A successor that fails before acknowledging returns its hijack to held even
+  when the runner wrote a failed done marker, then epic sase-1wp closes normally.
 size: small
 bead: sase-1wp
 proposed_by: bbugyi200.athena.sase-1wp.land
@@ -15,11 +14,6 @@ status: done
   [202612/hijack_recovery_ack_timeout.md](https://github.com/sase-org/sase--plans/blob/main/202612/hijack_recovery_ack_timeout.md)
 - **BEAD:**
   [sase-1wp](https://github.com/sase-org/sase--beads/blob/main/pages/sase-1wp/README.md)
-- **AGENTS:**
-  - [bbugyi200.athena.sase-1wp.land](https://github.com/sase-org/sase--agents/blob/main/sessions/bbugyi200.athena.sase-1wp.land.md)
-- **COMMITS:**
-  - [75a18e7](https://github.com/sase-org/sase/commit/75a18e79cd97baad580f8b9a3704eb9e07eeda53)
-    — fix(hijack): return failed pre-ack successors to held with custody restored
 
 # Recover failed pre-ack successors and finish sase-1wp
 
