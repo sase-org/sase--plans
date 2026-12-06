@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "pane_failure_ux",
+      "kind": "choice",
+      "ask": "When the viewer fails inside its tmux pane, should the pane stay open showing the error until a key is pressed?",
+      "why": "Preflight already toasts missing tools; holding the pane is the simplest race-free fix",
+      "choices": [
+        {
+          "key": "hold",
+          "label": "Keep the failed pane open showing the error until any key; no new viewer-to-TUI IPC"
+        },
+        {
+          "key": "toast",
+          "label": "Close the pane and send the error back as a TUI toast via a report file; adds IPC and races"
+        }
+      ],
+      "default": "hold",
+      "effective_default": "hold",
+      "requested_verified": false
+    }
+  ]
+}
