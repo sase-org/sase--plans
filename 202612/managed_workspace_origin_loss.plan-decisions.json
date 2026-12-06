@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "memory_init_in_agent",
+      "kind": "choice",
+      "ask": "Should memory init stop committing inside agent runs and leave edits to the host commit finalizer?",
+      "why": "decisions:host-owned-completion says agents never commit directly",
+      "choices": [
+        {
+          "key": "defer",
+          "label": "Agent runs only regenerate files; the host commit finalizer commits and pushes them"
+        },
+        {
+          "key": "fail_closed",
+          "label": "Agent runs still commit, with agent provenance, and fail when they cannot push"
+        }
+      ],
+      "default": "defer",
+      "effective_default": "defer",
+      "requested_verified": false
+    }
+  ]
+}
