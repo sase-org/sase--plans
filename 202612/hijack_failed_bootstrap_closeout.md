@@ -1,15 +1,13 @@
 ---
 tier: tale
 title: Recover failed pre-ack successors and finish sase-1wp
-goal:
-  A successor that fails before acknowledging returns its hijack to held even when the
-  runner wrote a failed done marker, then epic sase-1wp closes normally.
+goal: A successor that fails before acknowledging returns its hijack to held even
+  when the runner wrote a failed done marker, then epic sase-1wp closes normally.
 size: small
 bead: sase-1wp
 proposed_by: bbugyi200.athena.sase-1wp.land
 proposed_with: codex/gpt-6-astra
-create_time: 2026-12-06 10:38:05
-status: wip
+status: done
 ---
 
 - **PARENT:**
