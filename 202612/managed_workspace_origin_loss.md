@@ -1,56 +1,50 @@
 ---
 tier: epic
 title: Managed workspaces survive a lost origin without stranding or destroying work
-goal: "A managed checkout whose origin was removed self-heals on next use, one bad slot
-  never blocks claims or leases, a run can never finish with unpushed commits it cannot
-  see, and no SASE path deletes or resets away local-only commits without a durable
-  copy.
+goal: 'A managed checkout whose origin was removed self-heals on next use, one bad
+  slot never blocks claims or leases, a run can never finish with unpushed commits
+  it cannot see, and no SASE path deletes or resets away local-only commits without
+  a durable copy.
 
-  "
+  '
 phases:
-  - id: origin-restore
-    title: Restore a missing origin on managed checkouts
-    depends_on: []
-    size: medium
-    description:
-      "origin-restore: teach the sase-core managed-origin decision and the Python
-      executor to re-add a missing origin from the primary's URL instead of failing;
-      bump the core pin."
-  - id: claim-skip-failed-slot
-    title: Skip slots that fail materialization
-    depends_on: []
-    size: small
-    description:
-      "claim-skip-failed-slot: exclude a slot that failed materialization from later
-      attempts in the deferred claim loop and the operational lease allocator; report
-      per-slot errors."
-  - id: preserve-before-replace
-    title: Preserve local-only commits before replacing or resetting a checkout
-    depends_on: []
-    size: medium
-    description:
-      "preserve-before-replace: find how ws 13 was replaced, and bundle local-only
-      commits outside the pool before any corrupt-replacement, re-clone, or prep reset."
-  - id: unpushed-backstop
-    title: Fail closed when a managed checkout has no remote baseline
-    depends_on:
-      - origin-restore
-    size: medium
-    description:
-      "unpushed-backstop: make the commit finalizer restore or fail on a missing remote
-      baseline, see SASE-tooling commits, and change memory-init commit behavior in
-      agent runs."
+- id: origin-restore
+  title: Restore a missing origin on managed checkouts
+  depends_on: []
+  size: medium
+  description: 'origin-restore: teach the sase-core managed-origin decision and the
+    Python executor to re-add a missing origin from the primary''s URL instead of
+    failing; bump the core pin.'
+- id: claim-skip-failed-slot
+  title: Skip slots that fail materialization
+  depends_on: []
+  size: small
+  description: 'claim-skip-failed-slot: exclude a slot that failed materialization
+    from later attempts in the deferred claim loop and the operational lease allocator;
+    report per-slot errors.'
+- id: preserve-before-replace
+  title: Preserve local-only commits before replacing or resetting a checkout
+  depends_on: []
+  size: medium
+  description: 'preserve-before-replace: find how ws 13 was replaced, and bundle local-only
+    commits outside the pool before any corrupt-replacement, re-clone, or prep reset.'
+- id: unpushed-backstop
+  title: Fail closed when a managed checkout has no remote baseline
+  depends_on:
+  - origin-restore
+  size: medium
+  description: 'unpushed-backstop: make the commit finalizer restore or fail on a
+    missing remote baseline, see SASE-tooling commits, and change memory-init commit
+    behavior in agent runs.'
 decisions:
   memory_init_in_agent:
-    ask:
-      Should memory init stop committing inside agent runs and leave edits to the host
-      commit finalizer?
+    ask: Should memory init stop committing inside agent runs and leave edits to the
+      host commit finalizer?
     choices:
-      defer:
-        Agent runs only regenerate files; the host commit finalizer commits and pushes
-        them
-      fail_closed:
-        Agent runs still commit, with agent provenance, and fail when they cannot push
+      defer: Agent runs only regenerate files; the host commit finalizer commits and
+        pushes them
+      fail_closed: Agent runs still commit, with agent provenance, and fail when they
+        cannot push
     default: defer
     why: decisions:host-owned-completion says agents never commit directly
     answer: defer
@@ -60,10 +54,11 @@ decided_by: reviewer
 decided_via: tui
 create_time: 2026-12-06 15:09:43
 status: wip
+bead_id: sase-1wq
 ---
 
-- **PROMPT:**
-  [prompts/202612/managed_workspace_origin_loss.md](https://github.com/sase-org/sase--agents/blob/main/prompts/202612/managed_workspace_origin_loss.md)
+- **PROMPT:** [prompts/202612/managed_workspace_origin_loss.md](https://github.com/sase-org/sase--agents/blob/main/prompts/202612/managed_workspace_origin_loss.md)
+- **BEAD:** [sase-1wq](https://github.com/sase-org/sase--beads/blob/main/pages/sase-1wq/README.md)
 
 # Managed workspaces must survive a lost `origin` without stranding or destroying work
 
