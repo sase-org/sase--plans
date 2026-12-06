@@ -1,65 +1,59 @@
 ---
 tier: epic
 title: Stop hijack recovery from killing slow-booting successors
-goal: "Escalate, Continue, Instruct, and Rerun on a hijacked agent settle reliably even
-  when the successor's runner bootstrap takes longer than 20 s. A recovery whose
-  successor dies before acknowledging never stays stuck in RECOVERING…; it returns to
-  held with its workspace custody restored, including the bob-cli-us.1--3 record that is
-  stuck today.
+goal: 'Escalate, Continue, Instruct, and Rerun on a hijacked agent settle reliably
+  even when the successor''s runner bootstrap takes longer than 20 s. A recovery whose
+  successor dies before acknowledging never stays stuck in RECOVERING…; it returns
+  to held with its workspace custody restored, including the bob-cli-us.1--3 record
+  that is stuck today.
 
-  "
+  '
 decisions:
   ack_wait_ceiling:
-    ask:
-      How long should the resolver wait for a live successor's bootstrap ack before
+    ask: How long should the resolver wait for a live successor's bootstrap ack before
       handing settlement to reconciliation?
     choices:
       s180: 180 s; covers the measured p99 (~60 s) and max (~94 s) with headroom
-      s300:
-        300 s; matches the reconcile dispatch bound, but CLI recover can block up to 5
-        min
+      s300: 300 s; matches the reconcile dispatch bound, but CLI recover can block
+        up to 5 min
     default: s180
-    why:
-      a still-live successor is never killed at the ceiling, so a longer bound only adds
-      blocking
+    why: a still-live successor is never killed at the ceiling, so a longer bound
+      only adds blocking
     answer: s180
 phases:
-  - id: ack-wait
-    title: Liveness-aware successor confirmation in the recovery executor
-    depends_on: []
-    size: medium
-    description:
-      "ack-wait: wait for the bootstrap ack while the successor lives, retain instead of
-      killing a live pre-ack successor, persist successor evidence right after spawn,
-      and verify death of the resolver's own zombie child."
-  - id: core-vacated
-    title: Rust reconcile outcome for a vacated successor
-    depends_on: []
-    size: small
-    description:
-      "core-vacated: add a `vacated` successor observation kind that
-      `hijack_recovery_reconcile` turns into return_to_held after the existing
-      resolver-dead and min-age gates."
-  - id: reconcile-vacated
-    title: Observe vacated successors and restore custody on reconcile
-    depends_on:
-      - ack-wait
-      - core-vacated
-    size: medium
-    description:
-      "reconcile-vacated: classify launched-but-dead unacked successors as `vacated`,
-      re-pin the held workspace claim before returning to held, ratchet the sase-core
-      pin, and prove the stuck bob-cli-us.1--3 shape now reconciles."
+- id: ack-wait
+  title: Liveness-aware successor confirmation in the recovery executor
+  depends_on: []
+  size: medium
+  description: 'ack-wait: wait for the bootstrap ack while the successor lives, retain
+    instead of killing a live pre-ack successor, persist successor evidence right
+    after spawn, and verify death of the resolver''s own zombie child.'
+- id: core-vacated
+  title: Rust reconcile outcome for a vacated successor
+  depends_on: []
+  size: small
+  description: 'core-vacated: add a `vacated` successor observation kind that `hijack_recovery_reconcile`
+    turns into return_to_held after the existing resolver-dead and min-age gates.'
+- id: reconcile-vacated
+  title: Observe vacated successors and restore custody on reconcile
+  depends_on:
+  - ack-wait
+  - core-vacated
+  size: medium
+  description: 'reconcile-vacated: classify launched-but-dead unacked successors as
+    `vacated`, re-pin the held workspace claim before returning to held, ratchet the
+    sase-core pin, and prove the stuck bob-cli-us.1--3 shape now reconciles.'
 proposed_by: bbugyi200.athena.1kh
 proposed_with: claude/opus
 decided_by: reviewer
 decided_via: tui
 create_time: 2026-12-06 08:40:46
 status: wip
+bead_id: sase-1wp
 ---
 
-- **PROMPT:**
-  [prompts/202612/hijack_recovery_ack_timeout.md](https://github.com/sase-org/sase--agents/blob/main/prompts/202612/hijack_recovery_ack_timeout.md)
+- **PROMPT:** [prompts/202612/hijack_recovery_ack_timeout.md](https://github.com/sase-org/sase--agents/blob/main/prompts/202612/hijack_recovery_ack_timeout.md)
+- **BEAD:** [sase-1wp](https://github.com/sase-org/sase--beads/blob/main/pages/sase-1wp/README.md)
 
 # Plan: Stop hijack recovery from killing slow-booting successors
 
