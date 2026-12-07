@@ -1,81 +1,74 @@
 ---
 tier: epic
 title: Make the target of a bare %w obvious
-goal: "A WAITING agent always shows which agent it waits on: in its row, its Wait lane,
-  an inlay after each bare %w in its prompt, and a WAITING ON jump roster. A bare %w is
-  resolved once, recorded with how it was resolved, and never re-resolved for display.
+goal: 'A WAITING agent always shows which agent it waits on: in its row, its Wait
+  lane, an inlay after each bare %w in its prompt, and a WAITING ON jump roster. A
+  bare %w is resolved once, recorded with how it was resolved, and never re-resolved
+  for display.
 
-  "
+  '
 decisions:
   reverse_roster:
-    ask:
-      Should a waited-on agent also show a WAITED ON BY jump roster listing the WAITING
-      agents blocked on it?
+    ask: Should a waited-on agent also show a WAITED ON BY jump roster listing the
+      WAITING agents blocked on it?
     default: false
-    why:
-      The screenshot asks the waiter-side question; a reverse roster doubles the roster
-      surface
+    why: The screenshot asks the waiter-side question; a reverse roster doubles the
+      roster surface
     answer: true
   glossary_jump_rosters:
-    ask:
-      Should the roster phase update the Agent Relation Jump Target glossary strand to
-      list WAITING ON?
+    ask: Should the roster phase update the Agent Relation Jump Target glossary strand
+      to list WAITING ON?
     memory:
-      - glossary:agent-relation-jump-target
+    - glossary:agent-relation-jump-target
     default: true
-    corrects:
-      "`CLAN MEMBERS` (an agent clan's direct members), or `TRIBE MEMBERS` (an agent
-      tribe's top-level clans, sessions, workflows, and agents)"
+    corrects: '`CLAN MEMBERS` (an agent clan''s direct members), or `TRIBE MEMBERS`
+      (an agent tribe''s top-level clans, sessions, workflows, and agents)'
     answer: true
 phases:
-  - id: wire
-    title: Project wait identity targets and bare-wait provenance
-    depends_on: []
-    size: medium
-    description:
-      "wire: sase-core scanner and Python wire, loaders, and Agent fields carry
-      name-less wait identity targets and the bare_wait record."
-  - id: pin
-    title: Record and pin bare %wait resolution in the runner
-    depends_on: []
-    size: medium
-    description:
-      "pin: the runner writes an immutable bare_wait record for both bare-wait rules and
-      refresh re-execs reuse it instead of re-resolving."
-  - id: lanes
-    title: Wait-target projection, row label, and Wait lane provenance
-    depends_on:
-      - wire
-    size: medium
-    description:
-      "lanes: one TUI wait-target projection drives counts, the single-target row label,
-      and the Wait lane's bare-%w provenance note."
-  - id: inlay
-    title: Virtual target inlay after bare %w in the raw prompt
-    depends_on:
-      - lanes
-    size: small
-    description:
-      "inlay: the raw prompt view renders a virtual arrow-and-name inlay after each bare
-      wait directive token."
-  - id: roster
-    title: WAITING ON jump roster
-    depends_on:
-      - lanes
-    size: medium
-    description:
-      "roster: a numbered WAITING ON agent-relation jump roster for WAITING agents, plus
-      the glossary and docs updates."
+- id: wire
+  title: Project wait identity targets and bare-wait provenance
+  depends_on: []
+  size: medium
+  description: 'wire: sase-core scanner and Python wire, loaders, and Agent fields
+    carry name-less wait identity targets and the bare_wait record.'
+- id: pin
+  title: Record and pin bare %wait resolution in the runner
+  depends_on: []
+  size: medium
+  description: 'pin: the runner writes an immutable bare_wait record for both bare-wait
+    rules and refresh re-execs reuse it instead of re-resolving.'
+- id: lanes
+  title: Wait-target projection, row label, and Wait lane provenance
+  depends_on:
+  - wire
+  size: medium
+  description: 'lanes: one TUI wait-target projection drives counts, the single-target
+    row label, and the Wait lane''s bare-%w provenance note.'
+- id: inlay
+  title: Virtual target inlay after bare %w in the raw prompt
+  depends_on:
+  - lanes
+  size: small
+  description: 'inlay: the raw prompt view renders a virtual arrow-and-name inlay
+    after each bare wait directive token.'
+- id: roster
+  title: WAITING ON jump roster
+  depends_on:
+  - lanes
+  size: medium
+  description: 'roster: a numbered WAITING ON agent-relation jump roster for WAITING
+    agents, plus the glossary and docs updates.'
 proposed_by: bbugyi200.athena.1ku
 proposed_with: claude/opus
 decided_by: reviewer
 decided_via: tui
 create_time: 2026-12-06 21:19:24
 status: wip
+bead_id: sase-1wr
 ---
 
-- **PROMPT:**
-  [prompts/202612/bare_wait_target_visibility.md](https://github.com/sase-org/sase--agents/blob/main/prompts/202612/bare_wait_target_visibility.md)
+- **PROMPT:** [prompts/202612/bare_wait_target_visibility.md](https://github.com/sase-org/sase--agents/blob/main/prompts/202612/bare_wait_target_visibility.md)
+- **BEAD:** [sase-1wr](https://github.com/sase-org/sase--beads/blob/main/pages/sase-1wr/README.md)
 
 # Make The Target Of A Bare `%w` Obvious
 
