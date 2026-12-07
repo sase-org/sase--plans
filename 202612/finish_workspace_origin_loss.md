@@ -1,15 +1,13 @@
 ---
 tier: tale
 title: Finish managed-workspace preservation and land sase-1wq
-goal:
-  Required backups cover every threatened commit, known managed linked clones fail
-  closed without a remote baseline, and sase-1wq closes with verified evidence.
+goal: Required backups cover every threatened commit, known managed linked clones
+  fail closed without a remote baseline, and sase-1wq closes with verified evidence.
 size: medium
 proposed_by: bbugyi200.athena.sase-1wq.land
 proposed_with: codex/gpt-6-astra
 bead: sase-1wq
-create_time: 2026-12-06 18:54:01
-status: wip
+status: done
 ---
 
 - **PARENT:**
