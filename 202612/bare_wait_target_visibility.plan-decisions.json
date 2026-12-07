@@ -1,0 +1,91 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "reverse_roster",
+      "kind": "toggle",
+      "ask": "Should a waited-on agent also show a WAITED ON BY jump roster listing the WAITING agents blocked on it?",
+      "why": "The screenshot asks the waiter-side question; a reverse roster doubles the roster surface",
+      "default": false,
+      "effective_default": false,
+      "requested_verified": false
+    },
+    {
+      "id": "glossary_jump_rosters",
+      "kind": "toggle",
+      "ask": "Should the roster phase update the Agent Relation Jump Target glossary strand to list WAITING ON?",
+      "default": true,
+      "effective_default": true,
+      "memory": {
+        "selectors": [
+          "glossary:agent-relation-jump-target"
+        ]
+      },
+      "corrects": "`CLAN MEMBERS` (an agent clan's direct members), or `TRIBE MEMBERS` (an agent tribe's top-level clans, sessions, workflows, and agents)",
+      "provenance": "correction",
+      "requested_verified": true,
+      "resolved": [
+        {
+          "selector": "glossary:agent-relation-jump-target",
+          "kind": "web",
+          "scope": "project",
+          "path": "sase/memory/glossary.md",
+          "type": "web",
+          "exists": true,
+          "strands": [
+            "Agent Relation Jump Target",
+            "Sase Node",
+            "Sase Agent",
+            "Sase Agent Session",
+            "Sase Turn",
+            "Sase Monitor",
+            "Gate Turn",
+            "Agent Neighbor",
+            "Agent Clan",
+            "Agent Tribe",
+            "Deck Panel",
+            "Artifact",
+            "Agent Node",
+            "Named Proc",
+            "Nav Item",
+            "Agent Turn",
+            "Sase Gate",
+            "Agent Hood",
+            "Clan Wave",
+            "Agent Data Deck",
+            "Agent Data Card",
+            "Artifact Reference",
+            "Patch",
+            "Stitch",
+            "Goal",
+            "Artifact Markdown File",
+            "Proc",
+            "Nav Section",
+            "Service Proc",
+            "Oneshot Service Proc",
+            "Routine",
+            "Job",
+            "Sase Workspace",
+            "LLM Calls",
+            "Agent Data Card Block",
+            "Required Plugin",
+            "Sase Service",
+            "Sase Scheduler",
+            "Task Type"
+          ]
+        },
+        {
+          "selector": "glossary:agent-relation-jump-target",
+          "kind": "web",
+          "scope": "project",
+          "path": "sase/memory/decisions.md",
+          "type": "web",
+          "exists": true,
+          "strands": [
+            "Goal Ledger"
+          ]
+        }
+      ]
+    }
+  ]
+}
