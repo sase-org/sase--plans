@@ -2,15 +2,13 @@
 tier: tale
 size: small
 title: Finish and land bare %w target visibility (epic sase-1wr)
-goal:
-  The raw-prompt inlay after a bare %w sits right after the %w token and names the live
-  target the Wait lane names, every wait surface resolves identity targets through one
-  helper, and epic sase-1wr is closed.
+goal: The raw-prompt inlay after a bare %w sits right after the %w token and names
+  the live target the Wait lane names, every wait surface resolves identity targets
+  through one helper, and epic sase-1wr is closed.
 proposed_by: bbugyi200.athena.sase-1wr.land
 proposed_with: claude/opus
 bead: sase-1wr
-create_time: 2026-12-07 01:42:43
-status: wip
+status: done
 ---
 
 - **PARENT:**
