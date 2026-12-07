@@ -53,7 +53,7 @@ proposed_with: claude/opus
 decided_by: reviewer
 decided_via: tui
 create_time: 2026-12-06 15:09:43
-status: wip
+status: done
 bead_id: sase-1wq
 ---
 
