@@ -1,8 +1,9 @@
 ---
 tier: tale
 title: Finish managed-workspace preservation and land sase-1wq
-goal: Required backups cover every threatened commit, known managed linked clones
-  fail closed without a remote baseline, and sase-1wq closes with verified evidence.
+goal:
+  Required backups cover every threatened commit, known managed linked clones fail
+  closed without a remote baseline, and sase-1wq closes with verified evidence.
 size: medium
 proposed_by: bbugyi200.athena.sase-1wq.land
 proposed_with: codex/gpt-6-astra
@@ -14,6 +15,11 @@ status: done
   [202612/managed_workspace_origin_loss.md](https://github.com/sase-org/sase--plans/blob/main/202612/managed_workspace_origin_loss.md)
 - **BEAD:**
   [sase-1wq](https://github.com/sase-org/sase--beads/blob/main/pages/sase-1wq/README.md)
+- **AGENTS:**
+  - [bbugyi200.athena.sase-1wq.land](https://github.com/sase-org/sase--agents/blob/main/sessions/bbugyi200.athena.sase-1wq.land.md)
+- **COMMITS:**
+  - [31460d8](https://github.com/sase-org/sase--plans/commit/31460d8b43fadc4efe9d4800a8e8dbf45d2ea624)
+    — docs(plans): mark origin loss plans done
 
 # Finish managed-workspace preservation and land sase-1wq
 
