@@ -1,177 +1,159 @@
 ---
 tier: epic
 title: Mark every SASE Blog Zettel record anchor, fold, or cut
-goal:
-  All 74 sase_blog_zettel records leave seed as anchors, folds, or cuts that honor
+goal: All 74 sase_blog_zettel records leave seed as anchors, folds, or cuts that honor
   Bryan's annotations, and the album checks clean
 decisions:
   abstractions_transition:
-    ask:
-      How should the bridge from the what section into the new abstractions section be
-      recorded?
+    ask: How should the bridge from the what section into the new abstractions section
+      be recorded?
     choices:
-      reuse_record:
-        Re-use sase_is_many_abstractions as the bridge fold in what; no new record
-      mint_record:
-        Mint a new bridge record carrying its claim, as your note says; cut the old
-        record
-      cut_bridge:
-        Cut sase_is_many_abstractions; the bridge lives only in the section description
+      reuse_record: Re-use sase_is_many_abstractions as the bridge fold in what; no
+        new record
+      mint_record: Mint a new bridge record carrying its claim, as your note says;
+        cut the old record
+      cut_bridge: Cut sase_is_many_abstractions; the bridge lives only in the section
+        description
     default: reuse_record
-    why:
-      Same bridge your note asks for, without a duplicate claim and a second cut record
+    why: Same bridge your note asks for, without a duplicate claim and a second cut
+      record
     answer: reuse_record
   future_work_shape:
-    ask:
-      What should anchor the Future Work beat that goals, files, and bead lifecycle fold
-      into?
+    ask: What should anchor the Future Work beat that goals, files, and bead lifecycle
+      fold into?
     choices:
-      promote_in_future:
-        Promote bob_task_events to anchor and keep it in a lean future section
-      promote_in_close:
-        Promote bob_task_events to anchor; move it and its folds into the Conclusion
-      mint_in_future:
-        Mint a generic Future Work anchor in future; bob_task_events folds into it
-      mint_in_close:
-        Mint a Future Work anchor in the Conclusion, as you suggested; bob_task_events
-        folds in
+      promote_in_future: Promote bob_task_events to anchor and keep it in a lean future
+        section
+      promote_in_close: Promote bob_task_events to anchor; move it and its folds into
+        the Conclusion
+      mint_in_future: Mint a generic Future Work anchor in future; bob_task_events
+        folds into it
+      mint_in_close: Mint a Future Work anchor in the Conclusion, as you suggested;
+        bob_task_events folds in
     default: promote_in_future
-    why:
-      A container record has no disputable claim, and future keeps the Conclusion's
+    why: A container record has no disputable claim, and future keeps the Conclusion's
       3-beat arc
     answer: promote_in_future
   artifact_links_anchor:
-    ask:
-      Should artifact_links be an anchor in the Artifacts section that carries
+    ask: Should artifact_links be an anchor in the Artifacts section that carries
       repos_vs_directories?
     default: true
-    why:
-      Keeps the Artifacts section alive; the two deepest evidence audits both chose
+    why: Keeps the Artifacts section alive; the two deepest evidence audits both chose
       anchor
     answer: true
   interfaces_cut:
-    ask:
-      Should interfaces be cut once its adapter confession is copied onto the
-      meta-harness record?
+    ask: Should interfaces be cut once its adapter confession is copied onto the meta-harness
+      record?
     default: true
-    why:
-      Matches your instinct; the TUI and plugin beats now cover its UX and plugin thirds
+    why: Matches your instinct; the TUI and plugin beats now cover its UX and plugin
+      thirds
     answer: true
   five_layers_to_plugin:
-    ask:
-      Should five_layers_of_yaml fold into the plugin anchor, overriding its accepted
+    ask: Should five_layers_of_yaml fold into the plugin anchor, overriding its accepted
       Mayor vs Cockpit Rec?
     default: true
-    why:
-      Its claim defines plugins-as-config, and the move unloads the crowded Mayor beat
+    why: Its claim defines plugins-as-config, and the move unloads the crowded Mayor
+      beat
     answer: true
 phases:
-  - id: section-structure
-    title: Add the abstractions section and place the bridge record
-    depends_on: []
-    size: medium
-    model: "@xlarge"
-    description:
-      "section-structure: one guarded bob albums envelope adds the parentless
-      abstractions section after what and reparents its nine children; the bridge record
-      follows abstractions_transition."
-  - id: easy-notes
-    title: Apply the 54 accepted Recs plus the types_of_tokens and 74th-record riders
-    depends_on:
-      - section-structure
-    size: medium
-    model: "@xlarge"
-    description:
-      "easy-notes: apply each uncommented record's own Rec (status, host, section, Fix)
-      to 54 records, cut types_of_tokens, anchor the 74th record, and flag the stale
-      out_of_tokens carry."
-  - id: meta-harness
-    title: Fold Nadella and usage limits into the meta-harness and settle interfaces
-    depends_on:
-      - easy-notes
-    size: medium
-    model: "@xlarge"
-    description:
-      "meta-harness: fold the Nadella quote pack and usage limits into
-      sase_is_a_meta_harness, salvage the adapter-tax confession, and settle interfaces
-      per interfaces_cut."
-  - id: tui
-    title: Anchor the prompt composer and fold the Agents-tab tour
-    depends_on:
-      - meta-harness
-    size: medium
-    model: "@xlarge"
-    description:
-      "tui: anchor the prompt composer with a verified feature inventory and macro LSP,
-      and fold decks/cards/blocks into why_a_tui as the Agents-tab tour with the mobile
-      correction."
-  - id: artifacts
-    title: Recast artifact_links around what works and rehome repos_vs_directories
-    depends_on:
-      - tui
-    size: medium
-    model: "@xlarge"
-    description:
-      "artifacts: recast artifact_links around what works, with a dated disclaimer, per
-      artifact_links_anchor, and fold repos_vs_directories with a present-tense claim."
-  - id: plugins
-    title: Anchor the plugin architecture, fold mentors as a warning, rehome five_layers
-    depends_on:
-      - artifacts
-    size: medium
-    model: "@xlarge"
-    description:
-      "plugins: anchor everything_is_a_plugin with a corrected taxonomy and sase-github
-      callout, fold mentors into ai_slop as the warning, and rehome five_layers_of_yaml
-      per five_layers_to_plugin."
-  - id: future-work
-    title: Shape the Future Work beat and fold monorepo scaling into the close
-    depends_on:
-      - plugins
-    size: medium
-    model: "@xlarge"
-    description:
-      "future-work: build the Future Work beat per future_work_shape, fold goals,
-      files_not_tracked_by_a_vcs, and bead_lifecycle into it, check the @file privacy
-      question, and fold monorepo into the close."
-  - id: agent-archive
-    title: Fold agent_archive with an accurate restore disclaimer
-    depends_on:
-      - future-work
-    size: small
-    model: "@xlarge"
-    description:
-      "agent-archive: fold agent_archive into agents_are_single_turn with a sharpened
-      publish-only claim and a restore disclaimer limited to documented failures."
-  - id: remote-machines
-    title: Fold remote_machines now with a pending claim
-    depends_on:
-      - agent-archive
-    size: small
-    model: "@xlarge"
-    description:
-      "remote-machines: fold remote_machines into the_machine_is_the_bottleneck now,
-      with a claim pending ^replace-remote-machines."
-  - id: integration
-    title: Prune empty sections, reconcile carries, sync, and verify the album
-    depends_on:
-      - remote-machines
-    size: medium
-    model: "@xlarge"
-    description:
-      "integration: prune emptied leaf sections, reconcile carries, run the epic's one
-      albums sync, pass album checks and invariants, and report the anchor walk against
-      the word budget."
+- id: section-structure
+  title: Add the abstractions section and place the bridge record
+  depends_on: []
+  size: medium
+  model: '@xlarge'
+  description: 'section-structure: one guarded bob albums envelope adds the parentless
+    abstractions section after what and reparents its nine children; the bridge record
+    follows abstractions_transition.'
+- id: easy-notes
+  title: Apply the 54 accepted Recs plus the types_of_tokens and 74th-record riders
+  depends_on:
+  - section-structure
+  size: medium
+  model: '@xlarge'
+  description: 'easy-notes: apply each uncommented record''s own Rec (status, host,
+    section, Fix) to 54 records, cut types_of_tokens, anchor the 74th record, and
+    flag the stale out_of_tokens carry.'
+- id: meta-harness
+  title: Fold Nadella and usage limits into the meta-harness and settle interfaces
+  depends_on:
+  - easy-notes
+  size: medium
+  model: '@xlarge'
+  description: 'meta-harness: fold the Nadella quote pack and usage limits into sase_is_a_meta_harness,
+    salvage the adapter-tax confession, and settle interfaces per interfaces_cut.'
+- id: tui
+  title: Anchor the prompt composer and fold the Agents-tab tour
+  depends_on:
+  - meta-harness
+  size: medium
+  model: '@xlarge'
+  description: 'tui: anchor the prompt composer with a verified feature inventory
+    and macro LSP, and fold decks/cards/blocks into why_a_tui as the Agents-tab tour
+    with the mobile correction.'
+- id: artifacts
+  title: Recast artifact_links around what works and rehome repos_vs_directories
+  depends_on:
+  - tui
+  size: medium
+  model: '@xlarge'
+  description: 'artifacts: recast artifact_links around what works, with a dated disclaimer,
+    per artifact_links_anchor, and fold repos_vs_directories with a present-tense
+    claim.'
+- id: plugins
+  title: Anchor the plugin architecture, fold mentors as a warning, rehome five_layers
+  depends_on:
+  - artifacts
+  size: medium
+  model: '@xlarge'
+  description: 'plugins: anchor everything_is_a_plugin with a corrected taxonomy and
+    sase-github callout, fold mentors into ai_slop as the warning, and rehome five_layers_of_yaml
+    per five_layers_to_plugin.'
+- id: future-work
+  title: Shape the Future Work beat and fold monorepo scaling into the close
+  depends_on:
+  - plugins
+  size: medium
+  model: '@xlarge'
+  description: 'future-work: build the Future Work beat per future_work_shape, fold
+    goals, files_not_tracked_by_a_vcs, and bead_lifecycle into it, check the @file
+    privacy question, and fold monorepo into the close.'
+- id: agent-archive
+  title: Fold agent_archive with an accurate restore disclaimer
+  depends_on:
+  - future-work
+  size: small
+  model: '@xlarge'
+  description: 'agent-archive: fold agent_archive into agents_are_single_turn with
+    a sharpened publish-only claim and a restore disclaimer limited to documented
+    failures.'
+- id: remote-machines
+  title: Fold remote_machines now with a pending claim
+  depends_on:
+  - agent-archive
+  size: small
+  model: '@xlarge'
+  description: 'remote-machines: fold remote_machines into the_machine_is_the_bottleneck
+    now, with a claim pending ^replace-remote-machines.'
+- id: integration
+  title: Prune empty sections, reconcile carries, sync, and verify the album
+  depends_on:
+  - remote-machines
+  size: medium
+  model: '@xlarge'
+  description: 'integration: prune emptied leaf sections, reconcile carries, run the
+    epic''s one albums sync, pass album checks and invariants, and report the anchor
+    walk against the word budget.'
 proposed_by: bbugyi200.apollo.research.8p.plan
 proposed_with: claude/opus
 decided_by: reviewer
 decided_via: tui
 create_time: 2026-12-08 18:44:37
 status: wip
+bead_id: sase-1wv
 ---
 
-- **PROMPT:**
-  [prompts/202612/sase_blog_anchor_fold_cut.md](https://github.com/sase-org/sase--agents/blob/main/prompts/202612/sase_blog_anchor_fold_cut.md)
+- **PROMPT:** [prompts/202612/sase_blog_anchor_fold_cut.md](https://github.com/sase-org/sase--agents/blob/main/prompts/202612/sase_blog_anchor_fold_cut.md)
+- **BEAD:** [sase-1wv](https://github.com/sase-org/sase--beads/blob/main/pages/sase-1wv/README.md)
 
 <!-- sase:links:start -->
 
