@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "quiet_probes",
+      "kind": "choice",
+      "ask": "Should SASE's `muse --version` status probes stop starting Muse's background self-update?",
+      "why": "Every other SASE Muse launch already sets MUSE_NO_AUTO_UPDATE=1; these probes caused the drift",
+      "choices": [
+        {
+          "key": "quiet",
+          "label": "Muse changes only via SASE updates or your shell runs; inventory stays in sync"
+        },
+        {
+          "key": "keep",
+          "label": "Status probes keep starting hourly ~470 MB background updates that race SASE"
+        }
+      ],
+      "default": "quiet",
+      "effective_default": "quiet",
+      "requested_verified": false
+    }
+  ]
+}
