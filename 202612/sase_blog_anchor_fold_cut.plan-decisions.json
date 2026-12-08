@@ -1,0 +1,82 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "abstractions_transition",
+      "kind": "choice",
+      "ask": "How should the bridge from the what section into the new abstractions section be recorded?",
+      "why": "Same bridge your note asks for, without a duplicate claim and a second cut record",
+      "choices": [
+        {
+          "key": "reuse_record",
+          "label": "Re-use sase_is_many_abstractions as the bridge fold in what; no new record"
+        },
+        {
+          "key": "mint_record",
+          "label": "Mint a new bridge record carrying its claim, as your note says; cut the old record"
+        },
+        {
+          "key": "cut_bridge",
+          "label": "Cut sase_is_many_abstractions; the bridge lives only in the section description"
+        }
+      ],
+      "default": "reuse_record",
+      "effective_default": "reuse_record",
+      "requested_verified": false
+    },
+    {
+      "id": "future_work_shape",
+      "kind": "choice",
+      "ask": "What should anchor the Future Work beat that goals, files, and bead lifecycle fold into?",
+      "why": "A container record has no disputable claim, and future keeps the Conclusion's 3-beat arc",
+      "choices": [
+        {
+          "key": "promote_in_future",
+          "label": "Promote bob_task_events to anchor and keep it in a lean future section"
+        },
+        {
+          "key": "promote_in_close",
+          "label": "Promote bob_task_events to anchor; move it and its folds into the Conclusion"
+        },
+        {
+          "key": "mint_in_future",
+          "label": "Mint a generic Future Work anchor in future; bob_task_events folds into it"
+        },
+        {
+          "key": "mint_in_close",
+          "label": "Mint a Future Work anchor in the Conclusion, as you suggested; bob_task_events folds in"
+        }
+      ],
+      "default": "promote_in_future",
+      "effective_default": "promote_in_future",
+      "requested_verified": false
+    },
+    {
+      "id": "artifact_links_anchor",
+      "kind": "toggle",
+      "ask": "Should artifact_links be an anchor in the Artifacts section that carries repos_vs_directories?",
+      "why": "Keeps the Artifacts section alive; the two deepest evidence audits both chose anchor",
+      "default": true,
+      "effective_default": true,
+      "requested_verified": false
+    },
+    {
+      "id": "interfaces_cut",
+      "kind": "toggle",
+      "ask": "Should interfaces be cut once its adapter confession is copied onto the meta-harness record?",
+      "why": "Matches your instinct; the TUI and plugin beats now cover its UX and plugin thirds",
+      "default": true,
+      "effective_default": true,
+      "requested_verified": false
+    },
+    {
+      "id": "five_layers_to_plugin",
+      "kind": "toggle",
+      "ask": "Should five_layers_of_yaml fold into the plugin anchor, overriding its accepted Mayor vs Cockpit Rec?",
+      "why": "Its claim defines plugins-as-config, and the move unloads the crowded Mayor beat",
+      "default": true,
+      "effective_default": true,
+      "requested_verified": false
+    }
+  ]
+}
