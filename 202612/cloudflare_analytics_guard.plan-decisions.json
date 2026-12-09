@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "runbook_note",
+      "kind": "choice",
+      "ask": "Should the Docs Deployment runbook also explain that Cloudflare injects the analytics beacon?",
+      "why": "the comment sits on the line where the double-beacon mistake would be made",
+      "choices": [
+        {
+          "key": "add",
+          "label": "One more paragraph in the Docs Deployment runbook; one more place to keep current"
+        },
+        {
+          "key": "skip",
+          "label": "The mkdocs.yml comment stays the only record, right where the token would be pasted"
+        }
+      ],
+      "default": "skip",
+      "effective_default": "skip",
+      "requested_verified": false
+    }
+  ]
+}
