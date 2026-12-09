@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "how_i_use_early",
+      "kind": "choice",
+      "ask": "Should \"How I use SASE\" move up to become section 2, right after \"What is SASE?\"?",
+      "why": "Concrete before abstract, as sase_blog_from_album_to_v1 and the next-steps guide recommend.",
+      "choices": [
+        {
+          "key": "early",
+          "label": "Order is What, How I use, Abstractions, \u2026; What's closing bridge fold then precedes How I use"
+        },
+        {
+          "key": "after_tour",
+          "label": "Keeps today's order (What, Abstractions, How I use, \u2026); the bridge fold leads into the tour"
+        }
+      ],
+      "default": "early",
+      "effective_default": "early",
+      "requested_verified": false
+    },
+    {
+      "id": "title",
+      "kind": "choice",
+      "ask": "Which working title should the spine's frontmatter carry (the slug is why-i-built-sase either way)?",
+      "why": "Shortest honest title; the HN title gets its own drafting pass in rehearsal week.",
+      "choices": [
+        {
+          "key": "short",
+          "label": "\"Why I built SASE\", matching the summary's first words and the slug"
+        },
+        {
+          "key": "arc",
+          "label": "\"Why I built SASE, and why it still isn't ready\", naming the essay's honest turn up front"
+        }
+      ],
+      "default": "short",
+      "effective_default": "short",
+      "requested_verified": false
+    },
+    {
+      "id": "letter_notes",
+      "kind": "choice",
+      "ask": "Should the (a) and (b) author notes become real footnotes with markers in the intro?",
+      "why": "The publish task calls (b) \"the footnote stats\"; (a)'s links fit the full provider list.",
+      "choices": [
+        {
+          "key": "footnotes",
+          "label": "Adds [^a] after \"three others\" and [^b] after \"Rust code\"; both notes render as footnotes"
+        },
+        {
+          "key": "todo_lines",
+          "label": "Intro stays byte-identical; the notes become \"TODO (a)/(b)\" author lines that never render"
+        }
+      ],
+      "default": "footnotes",
+      "effective_default": "footnotes",
+      "requested_verified": false
+    }
+  ]
+}
