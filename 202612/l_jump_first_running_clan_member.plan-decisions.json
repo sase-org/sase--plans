@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "failed_members",
+      "kind": "choice",
+      "ask": "With nothing running and 2+ failed members, should `l` also jump to the first failed member?",
+      "why": "The task asks only about running members; the failed-member contract stays as is",
+      "choices": [
+        {
+          "key": "running_only",
+          "label": "Only the running rule changes; several failed members still just reveal the clan"
+        },
+        {
+          "key": "mirror_failed",
+          "label": "Failed mirrors running; `l` picks the topmost failed member (\"first failed member\")"
+        }
+      ],
+      "default": "running_only",
+      "effective_default": "running_only",
+      "requested_verified": false
+    }
+  ]
+}
