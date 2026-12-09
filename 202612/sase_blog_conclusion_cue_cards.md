@@ -1,87 +1,77 @@
 ---
 tier: epic
 title: Conclusion cue cards — one visible guidance bullet per Conclusion record
-goal:
-  Each of the five SASE Blog Zettel Conclusion records shows exactly one visible agent
-  note on the close track, a cue card that says how the record fits the Conclusion
+goal: Each of the five SASE Blog Zettel Conclusion records shows exactly one visible
+  agent note on the close track, a cue card that says how the record fits the Conclusion
 decisions:
   human_notes:
     ask: Should Bryan's two own notes be absorbed into the cue cards and then hidden?
     choices:
-      absorb_and_hide:
-        Cards carry both notes' content; every record shows exactly one visible note
-      keep_visible:
-        Bryan's two notes stay visible; Monorepo and Recursive show two visible notes
-        each
+      absorb_and_hide: Cards carry both notes' content; every record shows exactly
+        one visible note
+      keep_visible: Bryan's two notes stay visible; Monorepo and Recursive show two
+        visible notes each
     default: absorb_and_hide
-    why:
-      Reaches the one-visible-note end state without losing Bryan's references or open
-      question
+    why: Reaches the one-visible-note end state without losing Bryan's references
+      or open question
     answer: absorb_and_hide
   close_order:
-    ask:
-      Should the cue cards keep the spine's order (factory thesis, Tree Shaker, Out of
-      Tokens)?
+    ask: Should the cue cards keep the spine's order (factory thesis, Tree Shaker,
+      Out of Tokens)?
     choices:
-      spine_order:
-        Factories is beat 1, Tree Shaker beat 2, Out of Tokens beat 3, matching the
-        spine
-      shaker_first:
-        Tree Shaker opens as the look-back; cards disagree with the spine until Bryan
-        reorders it
+      spine_order: Factories is beat 1, Tree Shaker beat 2, Out of Tokens beat 3,
+        matching the spine
+      shaker_first: Tree Shaker opens as the look-back; cards disagree with the spine
+        until Bryan reorders it
     default: spine_order
-    why:
-      Opening on self-deprecation spends the reader's last attention on an apology, not
-      the thesis
+    why: Opening on self-deprecation spends the reader's last attention on an apology,
+      not the thesis
     answer: spine_order
   rewrite_mode:
-    ask:
-      Should each cue card be appended as a new dated bullet, with the old verdict
+    ask: Should each cue card be appended as a new dated bullet, with the old verdict
       bullet hidden?
     choices:
-      append_and_hide:
-        "Card goes in through bob records update -n; raw edits only append #hide tokens"
-      edit_in_place:
-        Old verdict bullet is raw-rewritten into the card and keeps its Dec 8 timestamp
+      append_and_hide: 'Card goes in through bob records update -n; raw edits only
+        append #hide tokens'
+      edit_in_place: Old verdict bullet is raw-rewritten into the card and keeps its
+        Dec 8 timestamp
     default: append_and_hide
-    why:
-      New text uses bob's guarded write, timestamps stay honest, and the old verdict
+    why: New text uses bob's guarded write, timestamps stay honest, and the old verdict
       stays readable
     answer: append_and_hide
 phases:
-  - id: guidance
-    title: Write the five Conclusion cue cards and hide superseded notes
-    depends_on: []
-    size: medium
-    model: "@xlarge"
-    description:
-      'Follow the plan''s "Phase 1 — guidance" section. Verify every fact a card cites,
-      append one cue-card bullet to each of the five close records with `bob records
-      update sase_blog_zettel <stem> -n` (dry-run first), then append ` #hide` to each
-      superseded note root with a guarded raw edit, then `bob albums sync` and the vault
-      checks. Vault-only work: no sase-repo changes, no claim/status/section/spine/task
-      edits.'
-  - id: review
-    title: Independently review the regenerated close track and fix the cards
-    depends_on:
-      - guidance
-    size: medium
-    model: claude/claude-fable-5
-    description:
-      Follow the plan's "Phase 2 — review" section. Read only the regenerated
-      `~/bob/sase_blog_zettel/tracks/section/close.md` first, the way Bryan will at the
-      sitting, and score each card against the seven-point rubric. Fix failing cards in
-      place (card bullet text only), re-sync, and prove the acceptance table.
+- id: guidance
+  title: Write the five Conclusion cue cards and hide superseded notes
+  depends_on: []
+  size: medium
+  model: '@xlarge'
+  description: 'Follow the plan''s "Phase 1 — guidance" section. Verify every fact
+    a card cites, append one cue-card bullet to each of the five close records with
+    `bob records update sase_blog_zettel <stem> -n` (dry-run first), then append `
+    #hide` to each superseded note root with a guarded raw edit, then `bob albums
+    sync` and the vault checks. Vault-only work: no sase-repo changes, no claim/status/section/spine/task
+    edits.'
+- id: review
+  title: Independently review the regenerated close track and fix the cards
+  depends_on:
+  - guidance
+  size: medium
+  model: claude/claude-fable-5
+  description: Follow the plan's "Phase 2 — review" section. Read only the regenerated
+    `~/bob/sase_blog_zettel/tracks/section/close.md` first, the way Bryan will at
+    the sitting, and score each card against the seven-point rubric. Fix failing cards
+    in place (card bullet text only), re-sync, and prove the acceptance table.
 proposed_by: bbugyi200.apollo.research.8v.plan
 proposed_with: claude/opus
 decided_by: reviewer
 decided_via: tui
 create_time: 2026-12-09 16:54:11
 status: wip
+bead_id: sase-1x0
 ---
 
-- **PROMPT:**
-  [prompts/202612/sase_blog_conclusion_cue_cards.md](https://github.com/sase-org/sase--agents/blob/main/prompts/202612/sase_blog_conclusion_cue_cards.md)
+- **PROMPT:** [prompts/202612/sase_blog_conclusion_cue_cards.md](https://github.com/sase-org/sase--agents/blob/main/prompts/202612/sase_blog_conclusion_cue_cards.md)
+- **BEAD:** [sase-1x0](https://github.com/sase-org/sase--beads/blob/main/pages/sase-1x0/README.md)
 
 <!-- sase:links:start -->
 
