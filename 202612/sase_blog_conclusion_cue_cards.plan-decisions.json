@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "human_notes",
+      "kind": "choice",
+      "ask": "Should Bryan's two own notes be absorbed into the cue cards and then hidden?",
+      "why": "Reaches the one-visible-note end state without losing Bryan's references or open question",
+      "choices": [
+        {
+          "key": "absorb_and_hide",
+          "label": "Cards carry both notes' content; every record shows exactly one visible note"
+        },
+        {
+          "key": "keep_visible",
+          "label": "Bryan's two notes stay visible; Monorepo and Recursive show two visible notes each"
+        }
+      ],
+      "default": "absorb_and_hide",
+      "effective_default": "absorb_and_hide",
+      "requested_verified": false
+    },
+    {
+      "id": "close_order",
+      "kind": "choice",
+      "ask": "Should the cue cards keep the spine's order (factory thesis, Tree Shaker, Out of Tokens)?",
+      "why": "Opening on self-deprecation spends the reader's last attention on an apology, not the thesis",
+      "choices": [
+        {
+          "key": "spine_order",
+          "label": "Factories is beat 1, Tree Shaker beat 2, Out of Tokens beat 3, matching the spine"
+        },
+        {
+          "key": "shaker_first",
+          "label": "Tree Shaker opens as the look-back; cards disagree with the spine until Bryan reorders it"
+        }
+      ],
+      "default": "spine_order",
+      "effective_default": "spine_order",
+      "requested_verified": false
+    },
+    {
+      "id": "rewrite_mode",
+      "kind": "choice",
+      "ask": "Should each cue card be appended as a new dated bullet, with the old verdict bullet hidden?",
+      "why": "New text uses bob's guarded write, timestamps stay honest, and the old verdict stays readable",
+      "choices": [
+        {
+          "key": "append_and_hide",
+          "label": "Card goes in through bob records update -n; raw edits only append #hide tokens"
+        },
+        {
+          "key": "edit_in_place",
+          "label": "Old verdict bullet is raw-rewritten into the card and keeps its Dec 8 timestamp"
+        }
+      ],
+      "default": "append_and_hide",
+      "effective_default": "append_and_hide",
+      "requested_verified": false
+    }
+  ]
+}
