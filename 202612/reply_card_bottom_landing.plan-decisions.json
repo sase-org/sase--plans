@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "block_steps",
+      "kind": "choice",
+      "ask": "Should `(` / `)` block steps on a block-paged Reply also open the target turn's page at its bottom?",
+      "why": "The task names card navigation; `(` / `)` is turn-by-turn reading that starts at a turn's header",
+      "choices": [
+        {
+          "key": "keep_top",
+          "label": "No change; a stepped-to turn page opens at its header, as it does today"
+        },
+        {
+          "key": "bottom",
+          "label": "A stepped-to turn page opens at its bottom too; block-spread anchor steps stay top-aligned"
+        }
+      ],
+      "default": "keep_top",
+      "effective_default": "keep_top",
+      "requested_verified": false
+    }
+  ]
+}
