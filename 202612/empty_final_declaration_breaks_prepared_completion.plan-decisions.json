@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "empty_submit",
+      "kind": "choice",
+      "ask": "Should `sase final submit` treat an empty declaration in a turn that needs no declaration as a successful no-op?",
+      "why": "An empty declaration means the same as an omitted one, so it should succeed",
+      "choices": [
+        {
+          "key": "noop",
+          "label": "Exit 0, write no submission, clear any earlier one, and tell the agent to end the turn"
+        },
+        {
+          "key": "refuse",
+          "label": "Exit non-zero with the same guidance and write nothing; agents may retry"
+        }
+      ],
+      "default": "noop",
+      "effective_default": "noop",
+      "requested_verified": false
+    }
+  ]
+}
