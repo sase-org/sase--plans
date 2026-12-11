@@ -1,0 +1,84 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "credit_names",
+      "kind": "choice",
+      "ask": "Which people should the bullet's bold credit name?",
+      "why": "Beck credits Jackson himself and is the task's \"old SWE\"",
+      "choices": [
+        {
+          "key": "both",
+          "label": "'Rev. Jesse Jackson, quoted by Kent Beck', keeping the software thread"
+        },
+        {
+          "key": "jackson_only",
+          "label": "'Rev. Jesse Jackson' only; drop the Beck/Still Burning clause"
+        }
+      ],
+      "default": "both",
+      "effective_default": "both",
+      "requested_verified": false
+    },
+    {
+      "id": "beck_source",
+      "kind": "choice",
+      "ask": "Which Kent Beck appearance should the bullet cite?",
+      "why": "The only publisher-hosted, timestamped transcript; the heard episode is unprovable",
+      "choices": [
+        {
+          "key": "still_burning",
+          "label": "Still Burning S1E1 with its publisher transcript at 37:14-37:20"
+        },
+        {
+          "key": "pragmatic_engineer",
+          "label": "The Pragmatic Engineer episode (~2:22:33); only third-party transcripts"
+        },
+        {
+          "key": "both",
+          "label": "Still Burning first, then 'also on The Pragmatic Engineer'; longer bullet"
+        }
+      ],
+      "default": "still_burning",
+      "effective_default": "still_burning",
+      "requested_verified": false
+    },
+    {
+      "id": "date_claim",
+      "kind": "choice",
+      "ask": "How should the bullet date Jackson's use of the line?",
+      "why": "No source dates his first use; the report says claim only \"in print by 1987\"",
+      "choices": [
+        {
+          "key": "press_1987",
+          "label": "'in US press by 1987', the earliest dated attestation"
+        },
+        {
+          "key": "early_1980s",
+          "label": "'since the early 1980s', resting on one undated recollection"
+        }
+      ],
+      "default": "press_1987",
+      "effective_default": "press_1987",
+      "requested_verified": false
+    },
+    {
+      "id": "note_jam_variant",
+      "kind": "toggle",
+      "ask": "Should the bullet add '(also reported as \"jam-maker\")' after the quoted line?",
+      "why": "The 1987-88 press attributes the jelly form to Jackson, matching Beck and the claim",
+      "default": false,
+      "effective_default": false,
+      "requested_verified": false
+    },
+    {
+      "id": "note_1981_sermon",
+      "kind": "toggle",
+      "ask": "Should the bullet note that the pairing was in church print by 1981, before Jackson?",
+      "why": "The linked research ref task already holds the pre-Jackson history",
+      "default": false,
+      "effective_default": false,
+      "requested_verified": false
+    }
+  ]
+}
