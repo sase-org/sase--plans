@@ -1,0 +1,108 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "vault_followthrough",
+      "kind": "choice",
+      "ask": "Should the coder also update the vault (out_of_tokens.md claim, a dated cue note, and ^polls-preview)?",
+      "why": "The new claim is the request's first ask; a stale ^polls-preview would create the dropped polls",
+      "choices": [
+        {
+          "key": "apply",
+          "label": "Coder rewrites the claim, adds a cue note, and turns ^polls-preview into the launch checklist"
+        },
+        {
+          "key": "repo_only",
+          "label": "GitHub and repo changes only; the final response lists the vault edits for Bryan to make"
+        }
+      ],
+      "default": "apply",
+      "effective_default": "apply",
+      "requested_verified": false
+    },
+    {
+      "id": "hiring_contact_link",
+      "kind": "choice",
+      "ask": "Should the issue chooser carry a \"Hiring?\" contact link for the job ask?",
+      "why": "The chooser is permanent infra; the ask is temporary and gentle (deviates from the report)",
+      "choices": [
+        {
+          "key": "omit",
+          "label": "Chooser stays support-only; the job ask lives only in the post and Bryan's LinkedIn copy"
+        },
+        {
+          "key": "profile",
+          "label": "Adds a card linking Bryan's GitHub profile (email + open-to-roles); no email in the repo"
+        },
+        {
+          "key": "mailto",
+          "label": "Adds a mailto card, committing Bryan's email to a public file that must go once he's hired"
+        }
+      ],
+      "default": "omit",
+      "effective_default": "omit",
+      "requested_verified": false
+    },
+    {
+      "id": "security_reporting",
+      "kind": "choice",
+      "ask": "Should the coder enable private vulnerability reporting and add a security card to the chooser?",
+      "why": "Cheap hygiene before Hacker News traffic; blank issues off removes the other escape hatch",
+      "choices": [
+        {
+          "key": "enable",
+          "label": "One repo-settings API call plus a chooser card routing vulnerabilities to a private advisory"
+        },
+        {
+          "key": "skip",
+          "label": "No setting change; with blank issues off, a vulnerability report arrives as a public Bug issue"
+        }
+      ],
+      "default": "enable",
+      "effective_default": "enable",
+      "requested_verified": false
+    },
+    {
+      "id": "blog_issue_url",
+      "kind": "choice",
+      "ask": "Should the claim link to the bare /issues/new URL the request named?",
+      "why": "It is the user's explicit request, and the launch checklist catches a bare-URL miss",
+      "choices": [
+        {
+          "key": "issues_new",
+          "label": "Claim links /issues/new; launch checklist verifies the chooser as a non-collaborator, else /choose"
+        },
+        {
+          "key": "choose",
+          "label": "Claim links /issues/new/choose, GitHub's documented chooser URL; no verification dependency"
+        }
+      ],
+      "default": "issues_new",
+      "effective_default": "issues_new",
+      "requested_verified": false
+    },
+    {
+      "id": "doc_pointers",
+      "kind": "choice",
+      "ask": "Should CONTRIBUTING.md and README.md point readers at the issue chooser?",
+      "why": "Durable one-liners; a dated status line goes stale and the forms already set expectations",
+      "choices": [
+        {
+          "key": "pointers",
+          "label": "One-line CONTRIBUTING update; the README Support link targets /issues/new/choose"
+        },
+        {
+          "key": "pointers_and_note",
+          "label": "Same, plus a dated README note about slower replies from mid-January 2027"
+        },
+        {
+          "key": "none",
+          "label": "No doc edits; the existing Issues links still reach the chooser through New issue"
+        }
+      ],
+      "default": "pointers",
+      "effective_default": "pointers",
+      "requested_verified": false
+    }
+  ]
+}
