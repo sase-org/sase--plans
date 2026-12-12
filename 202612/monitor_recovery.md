@@ -1,15 +1,13 @@
 ---
 tier: tale
 title: Dead monitors always settle exactly once
-goal:
-  A monitor whose supervisor dies mid-settlement, or that never reported a PID, settles
-  exactly once with at most one follow-up and no stale relaunch.
+goal: A monitor whose supervisor dies mid-settlement, or that never reported a PID,
+  settles exactly once with at most one follow-up and no stale relaunch.
 size: medium
 proposed_by: bbugyi200.athena.sase-1xe.6
 proposed_with: claude/opus
 bead: sase-1xe.6
-create_time: 2026-12-12 17:16:43
-status: wip
+status: done
 ---
 
 - **PARENT:**
