@@ -1,8 +1,9 @@
 ---
 tier: tale
 title: Dead monitors always settle exactly once
-goal: A monitor whose supervisor dies mid-settlement, or that never reported a PID,
-  settles exactly once with at most one follow-up and no stale relaunch.
+goal:
+  A monitor whose supervisor dies mid-settlement, or that never reported a PID, settles
+  exactly once with at most one follow-up and no stale relaunch.
 size: medium
 proposed_by: bbugyi200.athena.sase-1xe.6
 proposed_with: claude/opus
@@ -14,6 +15,11 @@ status: done
   [202612/ready_bug_beads_sequential_fix.md](https://github.com/sase-org/sase--plans/blob/main/202612/ready_bug_beads_sequential_fix.md)
 - **BEAD:**
   [sase-1xe.6](https://github.com/sase-org/sase--beads/blob/main/pages/sase-1xe/sase-1xe.6.md)
+- **AGENTS:**
+  - [bbugyi200.athena.sase-1xe.6](https://github.com/sase-org/sase--agents/blob/main/sessions/bbugyi200.athena.sase-1xe.6.md)
+- **COMMITS:**
+  - [f712a4c](https://github.com/sase-org/sase/commit/f712a4c77533de8482ce9d25de68fe3632971df4)
+    — fix(monitor): settle dead monitors exactly once
 
 # Plan: Dead Monitors Always Settle Exactly Once
 
