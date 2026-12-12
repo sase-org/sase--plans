@@ -1,0 +1,100 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "pinned_exemption",
+      "kind": "toggle",
+      "ask": "Exempt sessions whose typed root prompt pinned a concrete model from automatic escalation?",
+      "why": "65 December prompts pinned models, often deliberate provider tests a silent swap would ruin",
+      "default": true,
+      "effective_default": true,
+      "requested_verified": false
+    },
+    {
+      "id": "cross_provider",
+      "kind": "choice",
+      "ask": "How should a run whose provider has no candidate at the floor alias escalate?",
+      "why": "Alias-pool runs never chose their provider, and pinned runs are already exempt",
+      "choices": [
+        {
+          "key": "floor_alias_fallback",
+          "label": "Same provider first, else the floor alias routing; muse/agy runs may switch provider"
+        },
+        {
+          "key": "same_provider_only",
+          "label": "Fail open to the human with a reason; muse/agy alias-pool runs never escalate"
+        }
+      ],
+      "default": "floor_alias_fallback",
+      "effective_default": "floor_alias_fallback",
+      "requested_verified": false
+    },
+    {
+      "id": "epic_plan_floor",
+      "kind": "choice",
+      "ask": "Which size floor should epic plan proposals require?",
+      "why": "297 historical @large epic plans show no measured problem",
+      "choices": [
+        {
+          "key": "large",
+          "label": "@large, the task's literal rule; every observed bad epic plan came from @medium"
+        },
+        {
+          "key": "xlarge",
+          "label": "@xlarge, matching /sase_plan's 'authoring an epic plan is xlarge work'"
+        }
+      ],
+      "default": "large",
+      "effective_default": "large",
+      "requested_verified": false
+    },
+    {
+      "id": "memory_decision_record",
+      "kind": "toggle",
+      "ask": "Write a decisions record that below-floor human boundaries escalate before a human?",
+      "default": false,
+      "effective_default": false,
+      "memory": {
+        "selectors": [
+          "decisions:escalation-floors"
+        ]
+      },
+      "provenance": "not_asked",
+      "requested_verified": false,
+      "resolved": [
+        {
+          "selector": "decisions:escalation-floors",
+          "kind": "strand",
+          "scope": "project",
+          "path": "sase/memory/decisions/escalation-floors.md",
+          "type": "strand",
+          "exists": false
+        }
+      ]
+    },
+    {
+      "id": "memory_glossary_term",
+      "kind": "toggle",
+      "ask": "Add a glossary term distinguishing escalation floors from the tool-run escalation block?",
+      "default": false,
+      "effective_default": false,
+      "memory": {
+        "selectors": [
+          "glossary:escalation-floor"
+        ]
+      },
+      "provenance": "not_asked",
+      "requested_verified": false,
+      "resolved": [
+        {
+          "selector": "glossary:escalation-floor",
+          "kind": "strand",
+          "scope": "project",
+          "path": "sase/memory/glossary/escalation-floor.md",
+          "type": "strand",
+          "exists": false
+        }
+      ]
+    }
+  ]
+}
