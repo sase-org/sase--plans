@@ -2,15 +2,13 @@
 tier: tale
 size: medium
 title: Private prompt captures never reach a public sidecar
-goal:
-  Files referenced from a launch prompt reach a public agents sidecar only when their
-  exact bytes are already public, and the user is told at launch which files stay on
-  this machine.
+goal: Files referenced from a launch prompt reach a public agents sidecar only when
+  their exact bytes are already public, and the user is told at launch which files
+  stay on this machine.
 proposed_by: bbugyi200.athena.sase-1xe.1
 proposed_with: claude/opus
 bead: sase-1xe.1
-create_time: 2026-12-12 10:21:43
-status: wip
+status: done
 ---
 
 - **PARENT:**
