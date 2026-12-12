@@ -1,131 +1,122 @@
 ---
 tier: epic
 title: Ten verified bug beads, fixed one phase at a time
-goal: "The ten ranked ready bug beads (sase-1wz, sase-11k, sase-1x5, sase-1t4, sase-1ud,
-  sase-1ub, sase-1so, sase-1j7, sase-1nl, sase-1cg) are fixed, regression-tested, and
-  closed by nine phases that run strictly one after the other.
+goal: 'The ten ranked ready bug beads (sase-1wz, sase-11k, sase-1x5, sase-1t4, sase-1ud,
+  sase-1ub, sase-1so, sase-1j7, sase-1nl, sase-1cg) are fixed, regression-tested,
+  and closed by nine phases that run strictly one after the other.
 
-  "
+  '
 decisions:
   capture_policy:
     ask: Which prompt captures may still be published to a public agents sidecar?
     choices:
-      public_evidence:
-        Only bytes already public in a tracked repo; everything else stays on this
-        machine
-      clean_workspace_text:
-        Also clean-scanned text from the agent's workspace or scratch directories
+      public_evidence: Only bytes already public in a tracked repo; everything else
+        stays on this machine
+      clean_workspace_text: Also clean-scanned text from the agent's workspace or
+        scratch directories
     default: public_evidence
     why: A clean secret scan does not prove that a personal file was meant to be public
     answer: public_evidence
   published_audit:
-    ask:
-      Should phase 1 also audit which already-published captures the new rule would have
-      withheld?
+    ask: Should phase 1 also audit which already-published captures the new rule would
+      have withheld?
     default: true
-    why:
-      The gate only stops new leaks; the report stays on this machine and removes
+    why: The gate only stops new leaks; the report stays on this machine and removes
       nothing
     answer: true
   sudo_output:
-    ask:
-      How should a finished sudo run settle when its output contains credential-shaped
+    ask: How should a finished sudo run settle when its output contains credential-shaped
       text?
     choices:
-      redact_value: Replace only the matched value and keep the rest of the output tail
+      redact_value: Replace only the matched value and keep the rest of the output
+        tail
       omit_tail: Drop that command's whole output tail and say it was omitted
     default: redact_value
-    why: The successor agent needs the remaining output to judge what the commands did
+    why: The successor agent needs the remaining output to judge what the commands
+      did
     answer: redact_value
 phases:
-  - id: capture_privacy
-    title: Private prompt captures never reach a public sidecar (sase-1wz)
-    depends_on: []
-    size: large
-    description:
-      "capture_privacy: gate pooled prompt captures on source provenance and the
-      verified visibility of the destination sidecar, withhold unscannable binaries,
-      cover records pooled before the fix, and tell the user what stayed local
-      (sase-1wz)."
-  - id: rust_swap
-    title: Rust dev install replaces the extension atomically (sase-1ud)
-    depends_on:
-      - capture_privacy
-    size: medium
-    description:
-      "rust_swap: make rust-dev-install build to staging and rename sase_core_rs into
-      place so concurrent importers always see a whole old or new extension (sase-1ud)."
-  - id: wait_settlement
-    title: Same-plan waits resolve when the producer settles (sase-11k)
-    depends_on:
-      - rust_swap
-    size: medium
-    description:
-      "wait_settlement: make logical same-plan waits on proc and agent units resolve at
-      terminal settlement instead of launch, in sase-core plus the Python wait resolver,
-      without hanging older callers (sase-11k)."
-  - id: provenance_id
-    title: Long config paths no longer fail finalizer planning (sase-1t4)
-    depends_on:
-      - wait_settlement
-    size: small
-    description:
-      "provenance_id: add one core rule for a bounded, deterministic finalizer
-      provenance id and use it in both Python producers, keeping today's id for paths
-      that already fit (sase-1t4)."
-  - id: helper_guard
-    title: Helper guard sees through wrapper commands (sase-1x5)
-    depends_on:
-      - provenance_id
-    size: medium
-    description:
-      "helper_guard: deny root-only sase commands behind known wrappers and nested shell
-      strings in the Claude helper guard, without blocking commands that only mention
-      them (sase-1x5)."
-  - id: monitor_recovery
-    title: Dead monitors always settle exactly once (sase-1ub, sase-1so)
-    depends_on:
-      - helper_guard
-    size: large
-    description:
-      "monitor_recovery: reconcile terminal-but-unsettled monitors and PID-less running
-      monitors whose supervisor is gone, with at most one follow-up and no stale
-      relaunches (sase-1ub, sase-1so)."
-  - id: attachment_key
-    title: Attachment stores resolve from managed workspaces (sase-1j7)
-    depends_on:
-      - monitor_recovery
-    size: medium
-    description:
-      'attachment_key: resolve the canonical project key before looking up attachment
-      stores and the outbox, and report an invalid key instead of "no store" (sase-1j7).'
-  - id: sudo_receipt
-    title: Sudo runs settle when output looks like a credential (sase-1nl)
-    depends_on:
-      - attachment_key
-    size: medium
-    description:
-      "sudo_receipt: sanitize credential-shaped text in sudo command output before the
-      ledger is fitted and stored, while still refusing credential-shaped request data
-      and receipt fields (sase-1nl)."
-  - id: restart_draft
-    title: A failed draft stash cancels the TUI restart (sase-1cg)
-    depends_on:
-      - sudo_receipt
-    size: small
-    description:
-      "restart_draft: stash the open prompt before any restart side effect and cancel
-      the restart with the existing error toast when the stash write fails (sase-1cg)."
+- id: capture_privacy
+  title: Private prompt captures never reach a public sidecar (sase-1wz)
+  depends_on: []
+  size: large
+  description: 'capture_privacy: gate pooled prompt captures on source provenance
+    and the verified visibility of the destination sidecar, withhold unscannable binaries,
+    cover records pooled before the fix, and tell the user what stayed local (sase-1wz).'
+- id: rust_swap
+  title: Rust dev install replaces the extension atomically (sase-1ud)
+  depends_on:
+  - capture_privacy
+  size: medium
+  description: 'rust_swap: make rust-dev-install build to staging and rename sase_core_rs
+    into place so concurrent importers always see a whole old or new extension (sase-1ud).'
+- id: wait_settlement
+  title: Same-plan waits resolve when the producer settles (sase-11k)
+  depends_on:
+  - rust_swap
+  size: medium
+  description: 'wait_settlement: make logical same-plan waits on proc and agent units
+    resolve at terminal settlement instead of launch, in sase-core plus the Python
+    wait resolver, without hanging older callers (sase-11k).'
+- id: provenance_id
+  title: Long config paths no longer fail finalizer planning (sase-1t4)
+  depends_on:
+  - wait_settlement
+  size: small
+  description: 'provenance_id: add one core rule for a bounded, deterministic finalizer
+    provenance id and use it in both Python producers, keeping today''s id for paths
+    that already fit (sase-1t4).'
+- id: helper_guard
+  title: Helper guard sees through wrapper commands (sase-1x5)
+  depends_on:
+  - provenance_id
+  size: medium
+  description: 'helper_guard: deny root-only sase commands behind known wrappers and
+    nested shell strings in the Claude helper guard, without blocking commands that
+    only mention them (sase-1x5).'
+- id: monitor_recovery
+  title: Dead monitors always settle exactly once (sase-1ub, sase-1so)
+  depends_on:
+  - helper_guard
+  size: large
+  description: 'monitor_recovery: reconcile terminal-but-unsettled monitors and PID-less
+    running monitors whose supervisor is gone, with at most one follow-up and no stale
+    relaunches (sase-1ub, sase-1so).'
+- id: attachment_key
+  title: Attachment stores resolve from managed workspaces (sase-1j7)
+  depends_on:
+  - monitor_recovery
+  size: medium
+  description: 'attachment_key: resolve the canonical project key before looking up
+    attachment stores and the outbox, and report an invalid key instead of "no store"
+    (sase-1j7).'
+- id: sudo_receipt
+  title: Sudo runs settle when output looks like a credential (sase-1nl)
+  depends_on:
+  - attachment_key
+  size: medium
+  description: 'sudo_receipt: sanitize credential-shaped text in sudo command output
+    before the ledger is fitted and stored, while still refusing credential-shaped
+    request data and receipt fields (sase-1nl).'
+- id: restart_draft
+  title: A failed draft stash cancels the TUI restart (sase-1cg)
+  depends_on:
+  - sudo_receipt
+  size: small
+  description: 'restart_draft: stash the open prompt before any restart side effect
+    and cancel the restart with the existing error toast when the stash write fails
+    (sase-1cg).'
 proposed_by: bbugyi200.athena.research.6j.plan
 proposed_with: claude/opus
 decided_by: reviewer
 decided_via: tui
 create_time: 2026-12-12 10:08:55
 status: wip
+bead_id: sase-1xe
 ---
 
-- **PROMPT:**
-  [prompts/202612/ready_bug_beads_sequential_fix.md](https://github.com/sase-org/sase--agents/blob/main/prompts/202612/ready_bug_beads_sequential_fix.md)
+- **PROMPT:** [prompts/202612/ready_bug_beads_sequential_fix.md](https://github.com/sase-org/sase--agents/blob/main/prompts/202612/ready_bug_beads_sequential_fix.md)
+- **BEAD:** [sase-1xe](https://github.com/sase-org/sase--beads/blob/main/pages/sase-1xe/README.md)
 
 <!-- sase:links:start -->
 
