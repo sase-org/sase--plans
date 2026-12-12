@@ -1,0 +1,100 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "close_order",
+      "kind": "choice",
+      "ask": "Should the post end on the pride line instead of the job ask?",
+      "why": "Your 2026-12-11 cue made the job ask the closer, and your annotation did not reorder it.",
+      "choices": [
+        {
+          "key": "ask_last",
+          "label": "The job ask stays the final sentence, and \"even if I'm one of the last\" lands just before it"
+        },
+        {
+          "key": "pride_last",
+          "label": "The job ask moves up, and \"even if I'm one of the last\" becomes the final line as its own paragraph"
+        }
+      ],
+      "default": "ask_last",
+      "effective_default": "ask_last",
+      "requested_verified": false
+    },
+    {
+      "id": "hopeful_bridge",
+      "kind": "choice",
+      "ask": "Should a hopeful line come right before the job ask?",
+      "why": "You did not ask for it, and extra cheer dilutes \"one of the last\".",
+      "choices": [
+        {
+          "key": "omit",
+          "label": "Nothing sits between the pride line and the ask, so the close stays short and a little bleak"
+        },
+        {
+          "key": "add",
+          "label": "Adds \"The good news is that there are plenty of factories left to build.\" before the ask"
+        }
+      ],
+      "default": "omit",
+      "effective_default": "omit",
+      "requested_verified": false
+    },
+    {
+      "id": "length",
+      "kind": "choice",
+      "ask": "Should the section be cut slightly?",
+      "why": "That sentence explains the jelly metaphor, which is not a common idiom.",
+      "choices": [
+        {
+          "key": "full",
+          "label": "Keeps the full draft, about 640 words against about 150 today"
+        },
+        {
+          "key": "trim",
+          "label": "Drops \"Some people knock the fruit loose; others turn it into something that keeps.\""
+        }
+      ],
+      "default": "full",
+      "effective_default": "full",
+      "requested_verified": false
+    },
+    {
+      "id": "scion_name",
+      "kind": "choice",
+      "ask": "Should the body name Anthropic's tool \"Scion\"?",
+      "why": "The description tells most readers more than the codename does.",
+      "choices": [
+        {
+          "key": "unnamed",
+          "label": "Says \"Anthropic's in-house replacement for git\" and leaves the codename to the linked post"
+        },
+        {
+          "key": "named",
+          "label": "Says \"Scion (Anthropic's in-house replacement for git)\""
+        }
+      ],
+      "default": "unnamed",
+      "effective_default": "unnamed",
+      "requested_verified": false
+    },
+    {
+      "id": "laugh_emoji",
+      "kind": "choice",
+      "ask": "Should the RSI joke use the softer grin emoji?",
+      "why": "You wrote \"laugh_emoji\", and \ud83d\ude02 is the literal match.",
+      "choices": [
+        {
+          "key": "tears",
+          "label": "Uses \ud83d\ude02, the literal laugh"
+        },
+        {
+          "key": "grin",
+          "label": "Uses \ud83d\ude04, a milder smile"
+        }
+      ],
+      "default": "tears",
+      "effective_default": "tears",
+      "requested_verified": false
+    }
+  ]
+}
