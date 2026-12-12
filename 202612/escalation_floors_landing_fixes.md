@@ -1,85 +1,78 @@
 ---
 tier: epic
-title:
-  Finish escalation floors - exactly-once boundaries, truthful outcomes, and working
-  strand recovery
-goal: "Every withheld question or plan boundary from epic sase-1x4 reaches the human
+title: Finish escalation floors - exactly-once boundaries, truthful outcomes, and
+  working strand recovery
+goal: 'Every withheld question or plan boundary from epic sase-1x4 reaches the human
   exactly once as an actionable gate when its escalation fails, stops, or is never
   adopted. Strand escalations launched by the chop or the stranded-resolve modal are
   tracked by their real successor and recorded truthfully. Incident outcomes (resolved,
   forwarded, failed, cancelled) mean what the outcomes report claims.
 
-  "
+  '
 parent_bead: sase-1x4
 decisions:
   memory_decision_metadata:
-    ask:
-      Add the missing accepted-status metadata to the escalation-floors decision record?
+    ask: Add the missing accepted-status metadata to the escalation-floors decision
+      record?
     memory:
-      - decisions:escalation-floors
+    - decisions:escalation-floors
     default: false
     answer: false
 phases:
-  - id: boundary-publisher
-    title: Shared exactly-once withheld-boundary publisher
-    depends_on: []
-    size: medium
-    description:
-      "boundary-publisher: one non-TUI publisher that turns a failed, stopped, or
-      never-adopted escalation back into the original actionable question or plan gate
-      exactly once, used by the adoption fallback, Ask now, and the chop; replay-safe
-      fallback and voluntary payload routing."
-  - id: outcome-recording
-    title: Truthful incident outcomes and complete adoption delivery
-    depends_on:
-      - boundary-publisher
-    size: medium
-    description:
-      "outcome-recording: resolve only through lineage, forward only after a
-      human-facing handoff is written, persist lineage on detached delivery, keep pipe
-      depth on reserved replays, never fall back after a successor launched, and record
-      the decision that actually applied on gate records."
-  - id: incident-reconciliation
-    title:
-      Chop reconciliation of reserved, lost, and chained question and plan incidents
-    depends_on:
-      - boundary-publisher
-    size: medium
-    description:
-      "incident-reconciliation: the escalation chop settles never-adopted reserved
-      incidents, lost successors, and crashes further down a successor chain, counts
-      outcomes apart from chop errors, and reconciles fairly with a cursor."
-  - id: strand-recovery-fixes
-    title: Working strand escalation identity, failure handling, and re-strand semantics
-    depends_on:
-      - incident-reconciliation
-    size: medium
-    description:
-      "strand-recovery-fixes: give strand successors a discoverable identity, reuse the
-      stranded continue prompt, fail manual launches cleanly, resolve or forward strand
-      incidents from bead state, and make episode reservation atomic."
-  - id: surfaces-and-records
-    title: Agents tab chip and ledger reads, voluntary routes, esc suffix, and records
-    depends_on:
-      - outcome-recording
-      - strand-recovery-fixes
-    size: medium
-    description:
-      "surfaces-and-records: show the escalation chip on the compact load path, read the
-      ledger without a per-load lock, surface voluntary incidents, register the --esc
-      suffix in sase-core and the TUI, list sase_escalate in the helper template, and
-      update docs."
+- id: boundary-publisher
+  title: Shared exactly-once withheld-boundary publisher
+  depends_on: []
+  size: medium
+  description: 'boundary-publisher: one non-TUI publisher that turns a failed, stopped,
+    or never-adopted escalation back into the original actionable question or plan
+    gate exactly once, used by the adoption fallback, Ask now, and the chop; replay-safe
+    fallback and voluntary payload routing.'
+- id: outcome-recording
+  title: Truthful incident outcomes and complete adoption delivery
+  depends_on:
+  - boundary-publisher
+  size: medium
+  description: 'outcome-recording: resolve only through lineage, forward only after
+    a human-facing handoff is written, persist lineage on detached delivery, keep
+    pipe depth on reserved replays, never fall back after a successor launched, and
+    record the decision that actually applied on gate records.'
+- id: incident-reconciliation
+  title: Chop reconciliation of reserved, lost, and chained question and plan incidents
+  depends_on:
+  - boundary-publisher
+  size: medium
+  description: 'incident-reconciliation: the escalation chop settles never-adopted
+    reserved incidents, lost successors, and crashes further down a successor chain,
+    counts outcomes apart from chop errors, and reconciles fairly with a cursor.'
+- id: strand-recovery-fixes
+  title: Working strand escalation identity, failure handling, and re-strand semantics
+  depends_on:
+  - incident-reconciliation
+  size: medium
+  description: 'strand-recovery-fixes: give strand successors a discoverable identity,
+    reuse the stranded continue prompt, fail manual launches cleanly, resolve or forward
+    strand incidents from bead state, and make episode reservation atomic.'
+- id: surfaces-and-records
+  title: Agents tab chip and ledger reads, voluntary routes, esc suffix, and records
+  depends_on:
+  - outcome-recording
+  - strand-recovery-fixes
+  size: medium
+  description: 'surfaces-and-records: show the escalation chip on the compact load
+    path, read the ledger without a per-load lock, surface voluntary incidents, register
+    the --esc suffix in sase-core and the TUI, list sase_escalate in the helper template,
+    and update docs.'
 proposed_by: bbugyi200.athena.sase-1x4.land
 proposed_with: claude/opus
 decided_by: auto
 create_time: 2026-12-12 03:52:17
 status: wip
+bead_id: sase-1x4.11
 ---
 
-- **PROMPT:**
-  [prompts/202612/escalation_floors_landing_fixes.md](https://github.com/sase-org/sase--agents/blob/main/prompts/202612/escalation_floors_landing_fixes.md)
-- **PARENT:**
-  [202612/escalation_floors.md](https://github.com/sase-org/sase--plans/blob/main/202612/escalation_floors.md)
+- **PROMPT:** [prompts/202612/escalation_floors_landing_fixes.md](https://github.com/sase-org/sase--agents/blob/main/prompts/202612/escalation_floors_landing_fixes.md)
+- **PARENT:** [202612/escalation_floors.md](https://github.com/sase-org/sase--plans/blob/main/202612/escalation_floors.md)
+- **BEAD:** [sase-1x4.11](https://github.com/sase-org/sase--beads/blob/main/pages/sase-1x4/sase-1x4.11.md)
 
 # Plan: Finish escalation floors (landing fixes for sase-1x4)
 
