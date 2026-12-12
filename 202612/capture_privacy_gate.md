@@ -2,10 +2,9 @@
 tier: tale
 size: medium
 title: Private prompt captures never reach a public sidecar
-goal:
-  Files referenced from a launch prompt reach a public agents sidecar only when their
-  exact bytes are already public, and the user is told at launch which files stay on
-  this machine.
+goal: Files referenced from a launch prompt reach a public agents sidecar only when
+  their exact bytes are already public, and the user is told at launch which files
+  stay on this machine.
 proposed_by: bbugyi200.athena.sase-1xe.1
 proposed_with: claude/opus
 bead: sase-1xe.1
@@ -16,11 +15,6 @@ status: done
   [202612/ready_bug_beads_sequential_fix.md](https://github.com/sase-org/sase--plans/blob/main/202612/ready_bug_beads_sequential_fix.md)
 - **BEAD:**
   [sase-1xe.1](https://github.com/sase-org/sase--beads/blob/main/pages/sase-1xe/sase-1xe.1.md)
-- **AGENTS:**
-  - [bbugyi200.athena.sase-1xe.1](https://github.com/sase-org/sase--agents/blob/main/sessions/bbugyi200.athena.sase-1xe.1.md)
-- **COMMITS:**
-  - [eb22ee7](https://github.com/sase-org/sase-core/commit/eb22ee7b9692816ac9bb0a7b0b7718606502a649)
-    — feat(note-attachment): decide whether prompt captures may be published
 
 # Plan: Private Prompt Captures Never Reach a Public Sidecar
 
