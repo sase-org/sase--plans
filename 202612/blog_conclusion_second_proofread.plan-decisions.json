@@ -1,0 +1,132 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "closing_line",
+      "kind": "choice",
+      "ask": "What should the post's last line be?",
+      "why": "Mirrors the post's first line and fixes the title contradiction the friend flagged",
+      "choices": [
+        {
+          "key": "next_title",
+          "label": "\"...and I'll be just as proud of whatever they call us next.\" Hopeful; accepts a new title"
+        },
+        {
+          "key": "build_factory",
+          "label": "\"...Whatever we call it next, someone still has to build the factory.\" Ends on the thesis"
+        },
+        {
+          "key": "not_done",
+          "label": "\"The title may change. I'm not done building.\" Drops the callback to the intro"
+        },
+        {
+          "key": "minimal",
+          "label": "\"I'm still proud to call myself a Software Engineer.\" Same line, no forecast"
+        },
+        {
+          "key": "keep_current",
+          "label": "\"...even if I'm one of the last.\" Stays as written"
+        }
+      ],
+      "default": "next_title",
+      "effective_default": "next_title",
+      "requested_verified": false
+    },
+    {
+      "id": "thesis_strength",
+      "kind": "choice",
+      "ask": "Should the bold thesis soften from \"is the ONLY job\" to \"may be the ONLY job\"?",
+      "why": "The section's own evidence is still in progress (\"is turning into\", \"not there yet\")",
+      "choices": [
+        {
+          "key": "hedge",
+          "label": "Change only \"is the\" to \"may be the\", as the friend suggested"
+        },
+        {
+          "key": "hedge_clean",
+          "label": "Same change, and cut \"I think\" from the lead-in so it hedges once"
+        },
+        {
+          "key": "keep_strong",
+          "label": "Leave the claim at full strength"
+        }
+      ],
+      "default": "hedge",
+      "effective_default": "hedge",
+      "requested_verified": false
+    },
+    {
+      "id": "section_split",
+      "kind": "choice",
+      "ask": "Should the factory argument become its own section ahead of a shorter Conclusion?",
+      "why": "\"Final Thoughts\" right before \"Conclusion\" reads like the same heading twice",
+      "choices": [
+        {
+          "key": "question_heading",
+          "label": "Two sections: \"6. What's left for Software Engineers?\" then \"7. Conclusion\""
+        },
+        {
+          "key": "final_thoughts",
+          "label": "Two sections: \"6. Final Thoughts\" (the friend's name) then \"7. Conclusion\""
+        },
+        {
+          "key": "no_split",
+          "label": "One section, \"6. Conclusion\", as now"
+        }
+      ],
+      "default": "question_heading",
+      "effective_default": "question_heading",
+      "requested_verified": false
+    },
+    {
+      "id": "self_hosting",
+      "kind": "choice",
+      "ask": "What should happen to \"SASE already works this way\" and its commit stat?",
+      "why": "SASE never built its own v2, but the 96% agent-commit stat is the post's best evidence",
+      "choices": [
+        {
+          "key": "reframe",
+          "label": "Claim \"a small version of this\" instead; the stat and its footnote stay"
+        },
+        {
+          "key": "remove",
+          "label": "Cut the sentence and footnote; leave a TODO in section 1 so the stat is not lost"
+        },
+        {
+          "key": "keep_as_is",
+          "label": "The claim stays; only \"last summer\" becomes \"June 2026\""
+        }
+      ],
+      "default": "reframe",
+      "effective_default": "reframe",
+      "requested_verified": false
+    },
+    {
+      "id": "jelly_metaphor",
+      "kind": "choice",
+      "ask": "What should the jelly stand for in the tree-shaker paragraph?",
+      "why": "Fixes the contradiction and still invites readers to borrow the ideas",
+      "choices": [
+        {
+          "key": "reader_jelly",
+          "label": "Whatever readers make from the ideas; SASE and the post are not jelly"
+        },
+        {
+          "key": "tree_shaker",
+          "label": "Something Bryan is fine not making; the paragraph ends on the fruit"
+        },
+        {
+          "key": "post_jelly",
+          "label": "This post, with the \"SASE isn't ready\" contradiction fixed"
+        },
+        {
+          "key": "keep_current",
+          "label": "The paragraph stays as written, including \"Take whichever ones you like.\""
+        }
+      ],
+      "default": "reader_jelly",
+      "effective_default": "reader_jelly",
+      "requested_verified": false
+    }
+  ]
+}
