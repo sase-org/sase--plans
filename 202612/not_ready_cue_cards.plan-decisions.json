@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "section_end",
+      "kind": "choice",
+      "ask": "Which fold should end the \"Why SASE is still NOT ready?\" section?",
+      "why": "It's the section's most memorable honest moment, and the article needs no edit.",
+      "choices": [
+        {
+          "key": "mentors",
+          "label": "End on the \"don't use this\" warning; matches the link order already in the article"
+        },
+        {
+          "key": "fighting_slop",
+          "label": "End on what you're doing about slop; also swaps two link lines in the article"
+        }
+      ],
+      "default": "mentors",
+      "effective_default": "mentors",
+      "requested_verified": false
+    },
+    {
+      "id": "bryan_notes",
+      "kind": "choice",
+      "ask": "Should I also hide the three short notes you wrote yourself?",
+      "why": "You asked for one consolidated note, and the Conclusion pass hid your own notes the same way.",
+      "choices": [
+        {
+          "key": "hide",
+          "label": "One visible note per record; each of your notes is carried into a card"
+        },
+        {
+          "key": "keep",
+          "label": "Your three notes stay visible next to the new cards"
+        }
+      ],
+      "default": "hide",
+      "effective_default": "hide",
+      "requested_verified": false
+    },
+    {
+      "id": "album_rule",
+      "kind": "choice",
+      "ask": "Should I also write the one-card-per-record rule into the album note?",
+      "why": "The format has been used for one finished section so far; try it on this one first.",
+      "choices": [
+        {
+          "key": "later",
+          "label": "Leave the album note alone until this section is written"
+        },
+        {
+          "key": "now",
+          "label": "Add one line to the album note so agents do this in every section"
+        }
+      ],
+      "default": "later",
+      "effective_default": "later",
+      "requested_verified": false
+    }
+  ]
+}
