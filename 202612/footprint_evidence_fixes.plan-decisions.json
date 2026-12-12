@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "unchanged_settings",
+      "kind": "choice",
+      "ask": "Should settings you never override stay in the deletion-candidate list?",
+      "why": "Footprint sees only overrides; a default is still read on every run",
+      "choices": [
+        {
+          "key": "drop",
+          "label": "They leave Cold and show as not measured; Cold shrinks by about 900 rows"
+        },
+        {
+          "key": "keep",
+          "label": "They stay candidates, so a third of the Cold list is unchanged settings"
+        }
+      ],
+      "default": "drop",
+      "effective_default": "drop",
+      "requested_verified": false
+    }
+  ]
+}
