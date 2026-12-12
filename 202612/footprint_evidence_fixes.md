@@ -1,11 +1,10 @@
 ---
 tier: epic
 title: Make Footprint's deletion list trustworthy before it opens on Dec 26
-goal:
-  Before 2026-12-26, every catalogued TUI key is recorded under its own catalog ID, the
-  Cold lens lists no feature whose use Footprint could not see, area cards show real
-  usage, macros in generated prompts stop counting as yours, and an agent that invents a
-  bead verb is told the right command.
+goal: Before 2026-12-26, every catalogued TUI key is recorded under its own catalog
+  ID, the Cold lens lists no feature whose use Footprint could not see, area cards
+  show real usage, macros in generated prompts stop counting as yours, and an agent
+  that invents a bead verb is told the right command.
 decisions:
   unchanged_settings:
     ask: Should settings you never override stay in the deletion-candidate list?
@@ -16,54 +15,51 @@ decisions:
     why: Footprint sees only overrides; a default is still read on every run
     answer: drop
 phases:
-  - id: core
-    title: Evidence rules and macro origin in sase-core
-    depends_on: []
-    size: medium
-    description:
-      "core: in sase-core, add a per-feature measured_from day to Footprint queries,
-      report features whose non-use cannot be observed as not_measured, count
-      prefix-mode keys as keyboard use in dead-paths, and expose prompt_origin on macro
-      usage rows."
-  - id: recorder
-    title: Record every TUI key under its catalog ID
-    depends_on: []
-    size: medium
-    description:
-      "recorder: replace class-name scope guessing with declared scopes, alias actions
-      whose names differ from their catalog IDs, record Copy-as picks and command-line
-      keys, fix colliding prefix-mode keys, skip Textual's own editing actions, and add
-      a parity test. Closes sase-1x7 and sase-1x9."
-  - id: cli
-    title: Real area cards and bead verb hints
-    depends_on: []
-    size: small
-    description:
-      "cli: make `sase footprint show <area>` render the area summary in rich and
-      markdown, and answer invented `sase bead` verbs with the right command. Closes
-      sase-1x8."
-  - id: evidence
-    title: Re-baseline broken evidence, complete the catalog, and prove the Dec 26 list
-    depends_on:
-      - core
-      - recorder
-      - cli
-    size: medium
-    description:
-      "evidence: mark features whose recording was broken with measured_from, fix the
-      modal catalog scan, classify generated-prompt macros as automation, explain the
-      new states, move the core pin, update the docs, and dry-run the Cold lens for
-      2026-12-26."
+- id: core
+  title: Evidence rules and macro origin in sase-core
+  depends_on: []
+  size: medium
+  description: 'core: in sase-core, add a per-feature measured_from day to Footprint
+    queries, report features whose non-use cannot be observed as not_measured, count
+    prefix-mode keys as keyboard use in dead-paths, and expose prompt_origin on macro
+    usage rows.'
+- id: recorder
+  title: Record every TUI key under its catalog ID
+  depends_on: []
+  size: medium
+  description: 'recorder: replace class-name scope guessing with declared scopes,
+    alias actions whose names differ from their catalog IDs, record Copy-as picks
+    and command-line keys, fix colliding prefix-mode keys, skip Textual''s own editing
+    actions, and add a parity test. Closes sase-1x7 and sase-1x9.'
+- id: cli
+  title: Real area cards and bead verb hints
+  depends_on: []
+  size: small
+  description: 'cli: make `sase footprint show <area>` render the area summary in
+    rich and markdown, and answer invented `sase bead` verbs with the right command.
+    Closes sase-1x8.'
+- id: evidence
+  title: Re-baseline broken evidence, complete the catalog, and prove the Dec 26 list
+  depends_on:
+  - core
+  - recorder
+  - cli
+  size: medium
+  description: 'evidence: mark features whose recording was broken with measured_from,
+    fix the modal catalog scan, classify generated-prompt macros as automation, explain
+    the new states, move the core pin, update the docs, and dry-run the Cold lens
+    for 2026-12-26.'
 proposed_by: bbugyi200.athena.1m6
 proposed_with: claude/opus
 decided_by: reviewer
 decided_via: tui
 create_time: 2026-12-12 09:54:45
 status: wip
+bead_id: sase-1xa
 ---
 
-- **PROMPT:**
-  [prompts/202612/footprint_evidence_fixes.md](https://github.com/sase-org/sase--agents/blob/main/prompts/202612/footprint_evidence_fixes.md)
+- **PROMPT:** [prompts/202612/footprint_evidence_fixes.md](https://github.com/sase-org/sase--agents/blob/main/prompts/202612/footprint_evidence_fixes.md)
+- **BEAD:** [sase-1xa](https://github.com/sase-org/sase--beads/blob/main/pages/sase-1xa/README.md)
 
 # Plan: Make Footprint's deletion list trustworthy before it opens
 
