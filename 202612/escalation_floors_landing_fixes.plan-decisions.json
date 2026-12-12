@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "memory_decision_metadata",
+      "kind": "toggle",
+      "ask": "Add the missing accepted-status metadata to the escalation-floors decision record?",
+      "default": false,
+      "effective_default": false,
+      "memory": {
+        "selectors": [
+          "decisions:escalation-floors"
+        ]
+      },
+      "provenance": "not_asked",
+      "requested_verified": false,
+      "resolved": [
+        {
+          "selector": "decisions:escalation-floors",
+          "kind": "web",
+          "scope": "project",
+          "path": "sase/memory/decisions.md",
+          "type": "web",
+          "exists": true,
+          "strands": [
+            "Below-Floor Human Boundaries Escalate Before a Human"
+          ]
+        }
+      ]
+    }
+  ]
+}
