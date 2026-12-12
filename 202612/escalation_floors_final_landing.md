@@ -1,24 +1,22 @@
 ---
 tier: tale
 size: medium
-title:
-  Finish the escalation-floors landing - republished gates, strand launches, and chop
-  verdicts
-goal:
-  A withheld question or plan that returns to the human continues correctly once it is
-  answered. Strand escalations start in the stranded bead's own project. The escalation
-  chop never fails a live successor and never resolves a strand early. Epics sase-1x4.11
-  and sase-1x4 are then closed.
+title: Finish the escalation-floors landing - republished gates, strand launches,
+  and chop verdicts
+goal: A withheld question or plan that returns to the human continues correctly once
+  it is answered. Strand escalations start in the stranded bead's own project. The
+  escalation chop never fails a live successor and never resolves a strand early.
+  Epics sase-1x4.11 and sase-1x4 are then closed.
 proposed_by: bbugyi200.athena.sase-1x4.11.land
 proposed_with: claude/opus
 bead: sase-1x4.11
-create_time: 2026-12-12 08:42:52
-status: wip
+status: done
 ---
 
 - **PARENT:**
   [202612/escalation_floors_landing_fixes.md](https://github.com/sase-org/sase--plans/blob/main/202612/escalation_floors_landing_fixes.md)
-- **BEAD:** sase-1x4.11
+- **BEAD:**
+  [sase-1x4.11](https://github.com/sase-org/sase--beads/blob/main/pages/sase-1x4/sase-1x4.11.md)
 
 # Plan: Finish the escalation-floors landing
 
