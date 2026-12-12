@@ -1,159 +1,148 @@
 ---
 tier: epic
 title: Escalation floors for questions, plan proposals, and stranded work
-goal: "A below-floor agent never reaches Bryan first. A question, plan proposal, or
-  judgment strand (`kept`/`unclosed`) from an agent below its configured size floor goes
-  to one bounded, durable, same-session successor at the floor. Bryan sees that boundary
-  only from an at-floor agent, from the successor itself, or with a stated reason when
-  no floor target exists. Every escalation records its outcome so the policy can be
-  re-judged on data.
+goal: 'A below-floor agent never reaches Bryan first. A question, plan proposal, or
+  judgment strand (`kept`/`unclosed`) from an agent below its configured size floor
+  goes to one bounded, durable, same-session successor at the floor. Bryan sees that
+  boundary only from an at-floor agent, from the successor itself, or with a stated
+  reason when no floor target exists. Every escalation records its outcome so the
+  policy can be re-judged on data.
 
-  "
+  '
 decisions:
   pinned_exemption:
-    ask:
-      Exempt sessions whose typed root prompt pinned a concrete model from automatic
+    ask: Exempt sessions whose typed root prompt pinned a concrete model from automatic
       escalation?
     default: true
-    why:
-      65 December prompts pinned models, often deliberate provider tests a silent swap
-      would ruin
+    why: 65 December prompts pinned models, often deliberate provider tests a silent
+      swap would ruin
     answer: true
   cross_provider:
     ask: How should a run whose provider has no candidate at the floor alias escalate?
     choices:
-      floor_alias_fallback:
-        Same provider first, else the floor alias routing; muse/agy runs may switch
-        provider
-      same_provider_only:
-        Fail open to the human with a reason; muse/agy alias-pool runs never escalate
+      floor_alias_fallback: Same provider first, else the floor alias routing; muse/agy
+        runs may switch provider
+      same_provider_only: Fail open to the human with a reason; muse/agy alias-pool
+        runs never escalate
     default: floor_alias_fallback
     why: Alias-pool runs never chose their provider, and pinned runs are already exempt
     answer: floor_alias_fallback
   epic_plan_floor:
     ask: Which size floor should epic plan proposals require?
     choices:
-      large:
-        "@large, the task's literal rule; every observed bad epic plan came from @medium"
-      xlarge: "@xlarge, matching /sase_plan's 'authoring an epic plan is xlarge work'"
+      large: '@large, the task''s literal rule; every observed bad epic plan came
+        from @medium'
+      xlarge: '@xlarge, matching /sase_plan''s ''authoring an epic plan is xlarge
+        work'''
     default: large
     why: 297 historical @large epic plans show no measured problem
     answer: large
   memory_decision_record:
-    ask:
-      Write a decisions record that below-floor human boundaries escalate before a
-      human?
+    ask: Write a decisions record that below-floor human boundaries escalate before
+      a human?
     memory:
-      - decisions:escalation-floors
+    - decisions:escalation-floors
     default: false
     answer: true
   memory_glossary_term:
-    ask:
-      Add a glossary term distinguishing escalation floors from the tool-run escalation
+    ask: Add a glossary term distinguishing escalation floors from the tool-run escalation
       block?
     memory:
-      - glossary:escalation-floor
+    - glossary:escalation-floor
     default: false
     answer: false
 phases:
-  - id: rung-policy-core
-    title: Shared capability-rung policy in sase-core (fixes sase-1x3)
-    depends_on: []
-    size: medium
-    description:
-      "rung-policy-core: generalize the hijack rung lookup into a shared sase-core
-      capability-rung module with effort dominance, top-model patterns, and a typed
-      floor decision; move hijack onto it and add PyO3 bindings."
-  - id: incident-ledger-core
-    title: Escalation incident transitions and strand eligibility in sase-core
-    depends_on:
-      - rung-policy-core
-    size: medium
-    description:
-      "incident-ledger-core: add the escalation incident wire, its pure state
-      transitions, and the stranded-episode eligibility function, with bindings."
-  - id: floor-facts-config
-    title: Python facade, escalation config section, and floor facts
-    depends_on:
-      - rung-policy-core
-    size: medium
-    description:
-      "floor-facts-config: add the Python facade, the permanent escalation config
-      section and schema, model-fact gathering from agent metadata, the escalation
-      lineage field, and the pinned-model launch fact; switch the hijack adapter and
-      move the sase-core pin."
-  - id: question-escalation
-    title: Stage-time escalation for sase questions
-    depends_on:
-      - floor-facts-config
-      - incident-ledger-core
-    size: medium
-    description:
-      "question-escalation: convert below-floor questions into a pipe-kind escalation
-      handoff with a durable incident, consent-bounded successor prompt, adoption-time
-      fail-open fallback, lineage, outcome recording, and asker rank on gate records."
-  - id: plan-escalation
-    title: Stage-time escalation for sase plan propose
-    depends_on:
-      - question-escalation
-    size: medium
-    description:
-      "plan-escalation: convert below-floor tale and epic proposals before %auto,
-      archive, and link side effects, carrying the draft to an at-floor successor that
-      reviews and re-proposes it."
-  - id: escalation-chop
-    title: Escalation chop for incident reconciliation and stranded recovery
-    depends_on:
-      - question-escalation
-    size: medium
-    description:
-      "escalation-chop: add a builtin chop that reconciles crashed incidents and, when
-      enabled by config, submits one at-floor recovery per eligible kept/unclosed strand
-      episode; teach wait_checks to hold and restore its alert."
-  - id: agents-tab-surfaces
-    title: Agents tab escalation chip and withheld-boundary routes
-    depends_on:
-      - plan-escalation
-    size: medium
-    description:
-      "agents-tab-surfaces: show escalated successors and their withheld questions or
-      plans in the TUI with Stop and Ask-now routes; viewing never launches."
-  - id: stranded-modal-escalate
-    title: Manual Escalate action in the stranded-resolve modal
-    depends_on:
-      - escalation-chop
-    size: small
-    description:
-      "stranded-modal-escalate: add an Escalate choice for any stranded cause, backlog
-      included, reusing the chop's launch helper, plus the already-escalated note."
-  - id: escalate-cli-skill
-    title: sase agent escalate CLI and /sase_escalate skill
-    depends_on:
-      - plan-escalation
-    size: medium
-    description:
-      "escalate-cli-skill: add the voluntary sase agent escalate command and the
-      /sase_escalate skill source, cross-link related skills, amend /sase_handoff's
-      restriction, and extend the helper guard."
-  - id: outcomes-report
-    title: Escalation outcomes report
-    depends_on:
-      - plan-escalation
-      - escalation-chop
-    size: small
-    description:
-      "outcomes-report: add a read-only per-trigger outcomes report over the incident
-      ledger with JSON output and docs."
+- id: rung-policy-core
+  title: Shared capability-rung policy in sase-core (fixes sase-1x3)
+  depends_on: []
+  size: medium
+  description: 'rung-policy-core: generalize the hijack rung lookup into a shared
+    sase-core capability-rung module with effort dominance, top-model patterns, and
+    a typed floor decision; move hijack onto it and add PyO3 bindings.'
+- id: incident-ledger-core
+  title: Escalation incident transitions and strand eligibility in sase-core
+  depends_on:
+  - rung-policy-core
+  size: medium
+  description: 'incident-ledger-core: add the escalation incident wire, its pure state
+    transitions, and the stranded-episode eligibility function, with bindings.'
+- id: floor-facts-config
+  title: Python facade, escalation config section, and floor facts
+  depends_on:
+  - rung-policy-core
+  size: medium
+  description: 'floor-facts-config: add the Python facade, the permanent escalation
+    config section and schema, model-fact gathering from agent metadata, the escalation
+    lineage field, and the pinned-model launch fact; switch the hijack adapter and
+    move the sase-core pin.'
+- id: question-escalation
+  title: Stage-time escalation for sase questions
+  depends_on:
+  - floor-facts-config
+  - incident-ledger-core
+  size: medium
+  description: 'question-escalation: convert below-floor questions into a pipe-kind
+    escalation handoff with a durable incident, consent-bounded successor prompt,
+    adoption-time fail-open fallback, lineage, outcome recording, and asker rank on
+    gate records.'
+- id: plan-escalation
+  title: Stage-time escalation for sase plan propose
+  depends_on:
+  - question-escalation
+  size: medium
+  description: 'plan-escalation: convert below-floor tale and epic proposals before
+    %auto, archive, and link side effects, carrying the draft to an at-floor successor
+    that reviews and re-proposes it.'
+- id: escalation-chop
+  title: Escalation chop for incident reconciliation and stranded recovery
+  depends_on:
+  - question-escalation
+  size: medium
+  description: 'escalation-chop: add a builtin chop that reconciles crashed incidents
+    and, when enabled by config, submits one at-floor recovery per eligible kept/unclosed
+    strand episode; teach wait_checks to hold and restore its alert.'
+- id: agents-tab-surfaces
+  title: Agents tab escalation chip and withheld-boundary routes
+  depends_on:
+  - plan-escalation
+  size: medium
+  description: 'agents-tab-surfaces: show escalated successors and their withheld
+    questions or plans in the TUI with Stop and Ask-now routes; viewing never launches.'
+- id: stranded-modal-escalate
+  title: Manual Escalate action in the stranded-resolve modal
+  depends_on:
+  - escalation-chop
+  size: small
+  description: 'stranded-modal-escalate: add an Escalate choice for any stranded cause,
+    backlog included, reusing the chop''s launch helper, plus the already-escalated
+    note.'
+- id: escalate-cli-skill
+  title: sase agent escalate CLI and /sase_escalate skill
+  depends_on:
+  - plan-escalation
+  size: medium
+  description: 'escalate-cli-skill: add the voluntary sase agent escalate command
+    and the /sase_escalate skill source, cross-link related skills, amend /sase_handoff''s
+    restriction, and extend the helper guard.'
+- id: outcomes-report
+  title: Escalation outcomes report
+  depends_on:
+  - plan-escalation
+  - escalation-chop
+  size: small
+  description: 'outcomes-report: add a read-only per-trigger outcomes report over
+    the incident ledger with JSON output and docs.'
 proposed_by: bbugyi200.athena.research.6f.plan
 proposed_with: claude/opus
 decided_by: reviewer
 decided_via: tui
 create_time: 2026-12-11 20:37:57
 status: wip
+bead_id: sase-1x4
 ---
 
-- **PROMPT:**
-  [prompts/202612/escalation_floors.md](https://github.com/sase-org/sase--agents/blob/main/prompts/202612/escalation_floors.md)
+- **PROMPT:** [prompts/202612/escalation_floors.md](https://github.com/sase-org/sase--agents/blob/main/prompts/202612/escalation_floors.md)
+- **BEAD:** [sase-1x4](https://github.com/sase-org/sase--beads/blob/main/pages/sase-1x4/README.md)
 
 <!-- sase:links:start -->
 
