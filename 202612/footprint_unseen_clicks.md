@@ -2,9 +2,10 @@
 tier: tale
 size: medium
 title: Record the clicks and picks Footprint still misses, then close epic sase-1xa
-goal: The Dec 26 Cold list holds no TUI command that a click, a picker, or a shared
-  key can run unseen, area cards stop calling unmeasured areas fully used, and epic
-  sase-1xa is closed.
+goal:
+  The Dec 26 Cold list holds no TUI command that a click, a picker, or a shared key can
+  run unseen, area cards stop calling unmeasured areas fully used, and epic sase-1xa is
+  closed.
 proposed_by: bbugyi200.athena.sase-1xa.land
 proposed_with: claude/opus
 bead: sase-1xa
@@ -15,6 +16,11 @@ status: done
   [202612/footprint_evidence_fixes.md](https://github.com/sase-org/sase--plans/blob/main/202612/footprint_evidence_fixes.md)
 - **BEAD:**
   [sase-1xa](https://github.com/sase-org/sase--beads/blob/main/pages/sase-1xa/README.md)
+- **AGENTS:**
+  - [bbugyi200.athena.sase-1xa.land](https://github.com/sase-org/sase--agents/blob/main/sessions/bbugyi200.athena.sase-1xa.land.md)
+- **COMMITS:**
+  - [5362956](https://github.com/sase-org/sase/commit/5362956b843682de440d085ec5bd848539d593b8)
+    — fix(footprint): record clicks, picks, and shared keys that run a command
 
 # Plan: Record the clicks and picks Footprint still misses, then close sase-1xa
 
