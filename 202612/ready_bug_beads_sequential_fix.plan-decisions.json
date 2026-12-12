@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "capture_policy",
+      "kind": "choice",
+      "ask": "Which prompt captures may still be published to a public agents sidecar?",
+      "why": "A clean secret scan does not prove that a personal file was meant to be public",
+      "choices": [
+        {
+          "key": "public_evidence",
+          "label": "Only bytes already public in a tracked repo; everything else stays on this machine"
+        },
+        {
+          "key": "clean_workspace_text",
+          "label": "Also clean-scanned text from the agent's workspace or scratch directories"
+        }
+      ],
+      "default": "public_evidence",
+      "effective_default": "public_evidence",
+      "requested_verified": false
+    },
+    {
+      "id": "published_audit",
+      "kind": "toggle",
+      "ask": "Should phase 1 also audit which already-published captures the new rule would have withheld?",
+      "why": "The gate only stops new leaks; the report stays on this machine and removes nothing",
+      "default": true,
+      "effective_default": true,
+      "requested_verified": false
+    },
+    {
+      "id": "sudo_output",
+      "kind": "choice",
+      "ask": "How should a finished sudo run settle when its output contains credential-shaped text?",
+      "why": "The successor agent needs the remaining output to judge what the commands did",
+      "choices": [
+        {
+          "key": "redact_value",
+          "label": "Replace only the matched value and keep the rest of the output tail"
+        },
+        {
+          "key": "omit_tail",
+          "label": "Drop that command's whole output tail and say it was omitted"
+        }
+      ],
+      "default": "redact_value",
+      "effective_default": "redact_value",
+      "requested_verified": false
+    }
+  ]
+}
