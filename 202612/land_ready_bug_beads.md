@@ -1,9 +1,8 @@
 ---
 tier: tale
 title: Finish and close the ten-bug epic (sase-1xe)
-goal:
-  Four gaps left by epic sase-1xe are fixed and tested, its ten task beads are closed,
-  and the epic is closed.
+goal: Four gaps left by epic sase-1xe are fixed and tested, its ten task beads are
+  closed, and the epic is closed.
 size: medium
 proposed_by: bbugyi200.athena.sase-1xe.land
 proposed_with: claude/opus
@@ -15,12 +14,6 @@ status: done
   [202612/ready_bug_beads_sequential_fix.md](https://github.com/sase-org/sase--plans/blob/main/202612/ready_bug_beads_sequential_fix.md)
 - **BEAD:**
   [sase-1xe](https://github.com/sase-org/sase--beads/blob/main/pages/sase-1xe/README.md)
-- **AGENTS:**
-  - [bbugyi200.athena.sase-1xe.land](https://github.com/sase-org/sase--agents/blob/main/sessions/bbugyi200.athena.sase-1xe.land.md)
-- **COMMITS:**
-  - [4d8d982](https://github.com/sase-org/sase/commit/4d8d9822f1abcae5c7eabcff69d2fe4c57ac2c1a)
-    — fix(sase-1xe): close four landing gaps across sudo, TUI restart, done-markers, and
-    hold admission
 
 # Plan: Finish and Close the Ten-Bug Epic (sase-1xe)
 
