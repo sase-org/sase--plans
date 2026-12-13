@@ -1,15 +1,13 @@
 ---
 tier: tale
 title: Finish and close the ten-bug epic (sase-1xe)
-goal:
-  Four gaps left by epic sase-1xe are fixed and tested, its ten task beads are closed,
-  and the epic is closed.
+goal: Four gaps left by epic sase-1xe are fixed and tested, its ten task beads are
+  closed, and the epic is closed.
 size: medium
 proposed_by: bbugyi200.athena.sase-1xe.land
 proposed_with: claude/opus
 bead: sase-1xe
-create_time: 2026-12-12 21:13:04
-status: wip
+status: done
 ---
 
 - **PARENT:**
