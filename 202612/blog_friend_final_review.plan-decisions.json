@@ -1,0 +1,100 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "pride_line",
+      "kind": "choice",
+      "ask": "Should the \"I'm still proud\" line move to the end of section 6?",
+      "why": "\"Whatever they call us next\" lands right after the \"Product Engineer\" title it answers",
+      "choices": [
+        {
+          "key": "end_of_6",
+          "label": "Section 6 ends on the pride line and the post ends on the job ask"
+        },
+        {
+          "key": "end_of_7",
+          "label": "The pride line stays the last line of the post, after the job ask"
+        }
+      ],
+      "default": "end_of_6",
+      "effective_default": "end_of_6",
+      "requested_verified": false
+    },
+    {
+      "id": "email_route",
+      "kind": "choice",
+      "ask": "How should logged-out readers reach you about a job?",
+      "why": "One profile edit makes the existing sentence true for everyone",
+      "choices": [
+        {
+          "key": "fix_profile",
+          "label": "Keep the sentence; you make your email public before publishing"
+        },
+        {
+          "key": "add_linkedin",
+          "label": "Add your LinkedIn link beside the GitHub profile link"
+        }
+      ],
+      "default": "fix_profile",
+      "effective_default": "fix_profile",
+      "requested_verified": false
+    },
+    {
+      "id": "response_wording",
+      "kind": "choice",
+      "ask": "How should the post promise to handle issues and PRs?",
+      "why": "It sets expectations without promising speed just as your time runs out",
+      "choices": [
+        {
+          "key": "best_effort",
+          "label": "I'll do my best to respond to issues and PRs, but I can't promise a timeline."
+        },
+        {
+          "key": "as_i_can",
+          "label": "I'll respond to issues and PRs as soon as I can, but I can't commit to a timeline."
+        }
+      ],
+      "default": "best_effort",
+      "effective_default": "best_effort",
+      "requested_verified": false
+    },
+    {
+      "id": "emphasize_us",
+      "kind": "choice",
+      "ask": "Should \"us\" in \"the work that used to need us\" go back to italics?",
+      "why": "His newest read asks for it, and the stress carries the us-versus-factory contrast",
+      "choices": [
+        {
+          "key": "italic",
+          "label": "Restores the italics that the 2026-12-12 review had you remove"
+        },
+        {
+          "key": "plain",
+          "label": "Leaves the word unstyled, as it is now"
+        }
+      ],
+      "default": "italic",
+      "effective_default": "italic",
+      "requested_verified": false
+    },
+    {
+      "id": "meantime",
+      "kind": "choice",
+      "ask": "Should \"Until then, the industry seems\" become \"In the meantime, the industry seems\"?",
+      "why": "\"Until then\" points forward, but \"seems to have taken a liking\" looks back",
+      "choices": [
+        {
+          "key": "in_the_meantime",
+          "label": "Fits something that has already happened"
+        },
+        {
+          "key": "until_then",
+          "label": "Keeps the current wording"
+        }
+      ],
+      "default": "in_the_meantime",
+      "effective_default": "in_the_meantime",
+      "requested_verified": false
+    }
+  ]
+}
