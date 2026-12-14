@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "option_key",
+      "kind": "choice",
+      "ask": "Which Option keys should kitty treat as Alt on the Mac?",
+      "why": "Works with either hand; the Mac's 6,600 lines of shell history use no Option characters.",
+      "choices": [
+        {
+          "key": "both",
+          "label": "Either Option key is Alt; kitty can no longer type characters such as \u0192 or \u2013"
+        },
+        {
+          "key": "left",
+          "label": "Left Option is Alt; right Option still types special characters"
+        },
+        {
+          "key": "none",
+          "label": "Leave kitty alone; Alt+F then works only in the project and model menus"
+        }
+      ],
+      "default": "both",
+      "effective_default": "both",
+      "requested_verified": false
+    }
+  ]
+}
