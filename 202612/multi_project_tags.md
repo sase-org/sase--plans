@@ -1,146 +1,134 @@
 ---
 tier: epic
 title: Run one prompt in several projects with side-by-side tags (+bob-cli +sase)
-goal: "Typing project tags side by side at the start of a prompt (`+bob-cli +sase do x`)
-  runs the whole prompt once in each project, with readable agent names, the true agent
-  count shown before launch, and clear errors for typos. In the composer, Ctrl+F still
-  replaces the project, and one new key adds a project or model instead.
+goal: 'Typing project tags side by side at the start of a prompt (`+bob-cli +sase
+  do x`) runs the whole prompt once in each project, with readable agent names, the
+  true agent count shown before launch, and clear errors for typos. In the composer,
+  Ctrl+F still replaces the project, and one new key adds a project or model instead.
 
-  "
+  '
 decisions:
   model_tags:
-    ask:
-      How should `%m` take several models, given that you removed repeated `%m` in June?
+    ask: How should `%m` take several models, given that you removed repeated `%m`
+      in June?
     choices:
-      add_key:
-        The add key turns `%m:opus` into `%m:%{opus | sonnet}`; `%m:a %m:b` stays an
-        error
-      typed:
-        Also let `%m:opus %m:sonnet` at the prompt start launch both, undoing the June
-        removal
+      add_key: The add key turns `%m:opus` into `%m:%{opus | sonnet}`; `%m:a %m:b`
+        stays an error
+      typed: Also let `%m:opus %m:sonnet` at the prompt start launch both, undoing
+        the June removal
     default: add_key
-    why:
-      Macros carry their own `%m`, so two of them are usually a conflict worth catching
+    why: Macros carry their own `%m`, so two of them are usually a conflict worth
+      catching
     answer: add_key
   accept_key:
     ask: Which key adds a project or model without replacing the current one?
     choices:
-      alt_f:
-        Alt+F, next to Ctrl+F for replace; word-forward is off only while these menus
-        are open
-      ctrl_a:
-        Ctrl+A, the report's pick; your tmux prefix is C-a, so it takes a double press
-      plus:
-        A plain `+`, no modifier; you can't type a literal `+` while one of these menus
-        is open
+      alt_f: Alt+F, next to Ctrl+F for replace; word-forward is off only while these
+        menus are open
+      ctrl_a: Ctrl+A, the report's pick; your tmux prefix is C-a, so it takes a double
+        press
+      plus: A plain `+`, no modifier; you can't type a literal `+` while one of these
+        menus is open
     default: alt_f
-    why:
-      Your tmux claims both Ctrl+A and Alt+A as prefixes, so neither reaches sase in one
-      press
+    why: Your tmux claims both Ctrl+A and Alt+A as prefixes, so neither reaches sase
+      in one press
     answer: alt_f
   mixed_refs:
-    ask: "Also allow a Patch or other `#` ref beside a tag, as in `+sase #gh:my_pr`?"
+    ask: 'Also allow a Patch or other `#` ref beside a tag, as in `+sase #gh:my_pr`?'
     default: false
-    why:
-      "`%{+sase | #gh:my_pr}` already does this, and Patches carry extra launch rules"
+    why: '`%{+sase | #gh:my_pr}` already does this, and Patches carry extra launch
+      rules'
     answer: false
   launch_limit:
-    ask:
-      Always confirm when one prompt would start more than 8 agents, even with confirm
-      off?
+    ask: Always confirm when one prompt would start more than 8 agents, even with
+      confirm off?
     default: false
     why: The count is always shown first; add a limit only if real launches go wrong
     answer: false
   glossary_tag:
     ask: Update the Project Tag glossary entry to cover tags placed side by side?
     memory:
-      - glossary:project-tag
+    - glossary:project-tag
     default: true
     corrects: An anchored tag (first word on its line) must resolve.
     answer: true
 phases:
-  - id: names
-    title: Name fan-out agents by project
-    depends_on: []
-    size: small
-    description:
-      "names: name agents from a project alternation by project (audit.bob_cli,
-      audit.sase) instead of by number, composing with the model suffix and falling back
-      to numbers on a clash."
-  - id: core
-    title: Cluster rule in sase-core
-    depends_on: []
-    size: medium
-    description:
-      "core: in sase-core, add the shared prompt-start scanner, find side-by-side tags,
-      rewrite them to an alternation, leave them alone during plain tag expansion, and
-      report structured errors to Python and the LSP."
-  - id: axis
-    title: Split by project before swarms, repeats, and typed units
-    depends_on:
-      - names
-    size: medium
-    description:
-      "axis: for today's `%{+a | +b}` syntax, split the prompt by project before macro
-      swarms, `%repeat`, and typed units expand, so every agent runs in its own project;
-      fixes sase-1xv."
-  - id: accept
-    title: Add mode for project and model completion in sase-core
-    depends_on:
-      - core
-    size: medium
-    description:
-      "accept: in sase-core, add an Add mode beside Replace for the project and model
-      completion planners, and fix both planners corrupting `%m:%{a | b}` prompts."
-  - id: surfaces
-    title: History, recents, cycling, and prefix writers understand clusters
-    depends_on:
-      - core
-    size: medium
-    description:
-      "surfaces: move the sase-core pin and teach prompt history, project recents,
-      Ctrl+P cycling, tag readers, and every prefix writer to treat side-by-side tags as
-      one unit, before the syntax can launch."
-  - id: counts
-    title: Show the true agent count before launch
-    depends_on:
-      - axis
-    size: medium
-    description:
-      "counts: one side-effect-free slot planner feeds the submit chooser, composer
-      border, launch toast, approval preview, provider guard, and max_slots, replacing
-      today's wrong counts."
-  - id: launch
-    title: Turn the syntax on
-    depends_on:
-      - axis
-      - surfaces
-      - counts
-    size: medium
-    description:
-      "launch: rewrite clusters at the two shared planning points, validate authored
-      text and final agents, fail closed on any cluster that slips through, and document
-      the syntax."
-  - id: composer
-    title: Add key in the composer
-    depends_on:
-      - accept
-      - launch
-    size: medium
-    description:
-      "composer: add the configurable add key to the project and model menus, with check
-      marks, key hints, quiet notices, one-step undo, help text, docs, and PNG
-      snapshots."
+- id: names
+  title: Name fan-out agents by project
+  depends_on: []
+  size: small
+  description: 'names: name agents from a project alternation by project (audit.bob_cli,
+    audit.sase) instead of by number, composing with the model suffix and falling
+    back to numbers on a clash.'
+- id: core
+  title: Cluster rule in sase-core
+  depends_on: []
+  size: medium
+  description: 'core: in sase-core, add the shared prompt-start scanner, find side-by-side
+    tags, rewrite them to an alternation, leave them alone during plain tag expansion,
+    and report structured errors to Python and the LSP.'
+- id: axis
+  title: Split by project before swarms, repeats, and typed units
+  depends_on:
+  - names
+  size: medium
+  description: 'axis: for today''s `%{+a | +b}` syntax, split the prompt by project
+    before macro swarms, `%repeat`, and typed units expand, so every agent runs in
+    its own project; fixes sase-1xv.'
+- id: accept
+  title: Add mode for project and model completion in sase-core
+  depends_on:
+  - core
+  size: medium
+  description: 'accept: in sase-core, add an Add mode beside Replace for the project
+    and model completion planners, and fix both planners corrupting `%m:%{a | b}`
+    prompts.'
+- id: surfaces
+  title: History, recents, cycling, and prefix writers understand clusters
+  depends_on:
+  - core
+  size: medium
+  description: 'surfaces: move the sase-core pin and teach prompt history, project
+    recents, Ctrl+P cycling, tag readers, and every prefix writer to treat side-by-side
+    tags as one unit, before the syntax can launch.'
+- id: counts
+  title: Show the true agent count before launch
+  depends_on:
+  - axis
+  size: medium
+  description: 'counts: one side-effect-free slot planner feeds the submit chooser,
+    composer border, launch toast, approval preview, provider guard, and max_slots,
+    replacing today''s wrong counts.'
+- id: launch
+  title: Turn the syntax on
+  depends_on:
+  - axis
+  - surfaces
+  - counts
+  size: medium
+  description: 'launch: rewrite clusters at the two shared planning points, validate
+    authored text and final agents, fail closed on any cluster that slips through,
+    and document the syntax.'
+- id: composer
+  title: Add key in the composer
+  depends_on:
+  - accept
+  - launch
+  size: medium
+  description: 'composer: add the configurable add key to the project and model menus,
+    with check marks, key hints, quiet notices, one-step undo, help text, docs, and
+    PNG snapshots.'
 proposed_by: bbugyi200.athena.research.6l.plan
 proposed_with: claude/opus
 decided_by: reviewer
 decided_via: tui
 create_time: 2026-12-13 19:18:28
 status: wip
+bead_id: sase-1xx
 ---
 
-- **PROMPT:**
-  [prompts/202612/multi_project_tags.md](https://github.com/sase-org/sase--agents/blob/main/prompts/202612/multi_project_tags.md)
+- **PROMPT:** [prompts/202612/multi_project_tags.md](https://github.com/sase-org/sase--agents/blob/main/prompts/202612/multi_project_tags.md)
+- **BEAD:** [sase-1xx](https://github.com/sase-org/sase--beads/blob/main/pages/sase-1xx/README.md)
 
 <!-- sase:links:start -->
 
