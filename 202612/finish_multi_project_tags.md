@@ -1,22 +1,22 @@
 ---
 tier: tale
 title: Fix the last side-by-side project tag gaps, then close sase-1xx
-goal: "Agents no longer die because a macro's text contains a `+word`, every prompt that
-  would give one agent two projects is refused before launch with a clear message, every
-  launch path has side-by-side tag tests, and epic sase-1xx is closed.
+goal: 'Agents no longer die because a macro''s text contains a `+word`, every prompt
+  that would give one agent two projects is refused before launch with a clear message,
+  every launch path has side-by-side tag tests, and epic sase-1xx is closed.
 
-  "
+  '
 size: medium
 bead: sase-1xx
 proposed_by: bbugyi200.athena.sase-1xx.land
 proposed_with: claude/opus
-create_time: 2026-12-14 10:07:22
-status: wip
+status: done
 ---
 
 - **PARENT:**
   [202612/multi_project_tags.md](https://github.com/sase-org/sase--plans/blob/main/202612/multi_project_tags.md)
-- **BEAD:** sase-1xx
+- **BEAD:**
+  [sase-1xx](https://github.com/sase-org/sase--beads/blob/main/pages/sase-1xx/README.md)
 
 # Plan: Fix the last side-by-side project tag gaps, then close sase-1xx
 
