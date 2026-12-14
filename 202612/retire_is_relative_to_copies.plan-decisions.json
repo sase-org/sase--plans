@@ -1,0 +1,90 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "followups",
+      "kind": "choice",
+      "ask": "Should the coder file task beads for the other duplicated helper families?",
+      "why": "You asked for other examples, and several of these copies have real bugs",
+      "choices": [
+        {
+          "key": "families",
+          "label": "File the six beads in \"Follow-up beads\""
+        },
+        {
+          "key": "families_and_clone_check",
+          "label": "File those six plus one for a repo-wide structural-clone check"
+        },
+        {
+          "key": "none",
+          "label": "File nothing; the research report stays the only record"
+        }
+      ],
+      "default": "families",
+      "effective_default": "families",
+      "requested_verified": false
+    },
+    {
+      "id": "renamed_copies",
+      "kind": "choice",
+      "ask": "Should this also retire the copies that go by other names?",
+      "why": "They are the same function, and a name-only gate invites more renamed copies",
+      "choices": [
+        {
+          "key": "include",
+          "label": "All 14 renamed copies go too, and the gate matches by shape"
+        },
+        {
+          "key": "exact_name_only",
+          "label": "Only the 13 named `is_relative_to` (plus the test copy) go, and the gate matches by name"
+        }
+      ],
+      "default": "include",
+      "effective_default": "include",
+      "requested_verified": false
+    },
+    {
+      "id": "disk_scan",
+      "kind": "choice",
+      "ask": "Should the disk-footprint scan switch to a prebuilt prefix test?",
+      "why": "A real home scan went from timing out at 5.0s to finishing in 0.8s with the same rows",
+      "choices": [
+        {
+          "key": "prefix",
+          "label": "The stray scan gets faster and its helper is deleted"
+        },
+        {
+          "key": "keep",
+          "label": "The `commonpath` helper stays under a new name, and the scan keeps hitting its 5-second limit"
+        }
+      ],
+      "default": "prefix",
+      "effective_default": "prefix",
+      "requested_verified": false
+    },
+    {
+      "id": "gate_memory_pointer",
+      "kind": "toggle",
+      "ask": "Should the `lint_and_test` memory note also describe the new gate and path helpers?",
+      "default": false,
+      "effective_default": false,
+      "memory": {
+        "selectors": [
+          "lint_and_test.md"
+        ]
+      },
+      "provenance": "not_asked",
+      "requested_verified": false,
+      "resolved": [
+        {
+          "selector": "lint_and_test.md",
+          "kind": "note",
+          "scope": "project",
+          "path": "lint_and_test.md",
+          "type": "reference",
+          "exists": true
+        }
+      ]
+    }
+  ]
+}
