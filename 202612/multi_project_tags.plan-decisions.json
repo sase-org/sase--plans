@@ -1,0 +1,106 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "model_tags",
+      "kind": "choice",
+      "ask": "How should `%m` take several models, given that you removed repeated `%m` in June?",
+      "why": "Macros carry their own `%m`, so two of them are usually a conflict worth catching",
+      "choices": [
+        {
+          "key": "add_key",
+          "label": "The add key turns `%m:opus` into `%m:%{opus | sonnet}`; `%m:a %m:b` stays an error"
+        },
+        {
+          "key": "typed",
+          "label": "Also let `%m:opus %m:sonnet` at the prompt start launch both, undoing the June removal"
+        }
+      ],
+      "default": "add_key",
+      "effective_default": "add_key",
+      "requested_verified": false
+    },
+    {
+      "id": "accept_key",
+      "kind": "choice",
+      "ask": "Which key adds a project or model without replacing the current one?",
+      "why": "Your tmux claims both Ctrl+A and Alt+A as prefixes, so neither reaches sase in one press",
+      "choices": [
+        {
+          "key": "alt_f",
+          "label": "Alt+F, next to Ctrl+F for replace; word-forward is off only while these menus are open"
+        },
+        {
+          "key": "ctrl_a",
+          "label": "Ctrl+A, the report's pick; your tmux prefix is C-a, so it takes a double press"
+        },
+        {
+          "key": "plus",
+          "label": "A plain `+`, no modifier; you can't type a literal `+` while one of these menus is open"
+        }
+      ],
+      "default": "alt_f",
+      "effective_default": "alt_f",
+      "requested_verified": false
+    },
+    {
+      "id": "mixed_refs",
+      "kind": "toggle",
+      "ask": "Also allow a Patch or other `#` ref beside a tag, as in `+sase #gh:my_pr`?",
+      "why": "`%{+sase | #gh:my_pr}` already does this, and Patches carry extra launch rules",
+      "default": false,
+      "effective_default": false,
+      "requested_verified": false
+    },
+    {
+      "id": "launch_limit",
+      "kind": "toggle",
+      "ask": "Always confirm when one prompt would start more than 8 agents, even with confirm off?",
+      "why": "The count is always shown first; add a limit only if real launches go wrong",
+      "default": false,
+      "effective_default": false,
+      "requested_verified": false
+    },
+    {
+      "id": "glossary_tag",
+      "kind": "toggle",
+      "ask": "Update the Project Tag glossary entry to cover tags placed side by side?",
+      "default": true,
+      "effective_default": true,
+      "memory": {
+        "selectors": [
+          "glossary:project-tag"
+        ]
+      },
+      "corrects": "An anchored tag (first word on its line) must resolve.",
+      "provenance": "correction",
+      "requested_verified": true,
+      "resolved": [
+        {
+          "selector": "glossary:project-tag",
+          "kind": "web",
+          "scope": "project",
+          "path": "sase/memory/glossary.md",
+          "type": "web",
+          "exists": true,
+          "strands": [
+            "Project Tag",
+            "Sase Project",
+            "Sase Agent",
+            "Macro Invocation",
+            "Patch",
+            "Macro",
+            "Sase Agent Session",
+            "Sase Turn",
+            "Agent Turn",
+            "Sase Workspace",
+            "Stitch",
+            "Sase Monitor",
+            "Gate Turn",
+            "Sase Gate"
+          ]
+        }
+      ]
+    }
+  ]
+}
