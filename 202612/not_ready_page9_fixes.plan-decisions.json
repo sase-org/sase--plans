@@ -1,0 +1,85 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "heading",
+      "kind": "choice",
+      "ask": "Should \u00a74 take the heading you proposed on page 9?",
+      "why": "It's your idea, and it gives the master factory a job between the intro and \u00a75.",
+      "choices": [
+        {
+          "key": "falls_short",
+          "label": "\"Why SASE falls short of the master factory\"; the intro must define the term before you publish"
+        },
+        {
+          "key": "falls_short_question",
+          "label": "The same words ending in \"?\", as you typed it; it reads as a statement with a question mark"
+        },
+        {
+          "key": "still_not_ready",
+          "label": "\"Why SASE still isn't ready\"; plainer, and nothing in \u00a74 waits on the intro"
+        }
+      ],
+      "default": "falls_short",
+      "effective_default": "falls_short",
+      "requested_verified": false
+    },
+    {
+      "id": "quality_claim",
+      "kind": "choice",
+      "ask": "How should the \u00a71 claim stop contradicting \u00a74?",
+      "why": "It keeps your wording, and admitting the slop in \u00a71 makes \u00a74 read as the answer.",
+      "choices": [
+        {
+          "key": "admit_the_slop",
+          "label": "Keep \"code quality\", then say it's a priority, not a guarantee, and that SASE still has slop"
+        },
+        {
+          "key": "per_change_rigor",
+          "label": "Say \"operator control and per-change rigor\" and never promise quality at all"
+        }
+      ],
+      "default": "admit_the_slop",
+      "effective_default": "admit_the_slop",
+      "requested_verified": false
+    },
+    {
+      "id": "timing",
+      "kind": "choice",
+      "ask": "When should this run, given the bob-cli-xs epic is about to migrate the same album?",
+      "why": "The writes take seconds, and a note on the bead tells the migration to wait for them.",
+      "choices": [
+        {
+          "key": "next_safe_gap",
+          "label": "As soon as neither migration phase is active; probably within a day, maybe before the migration"
+        },
+        {
+          "key": "after_epic",
+          "label": "Only after the whole epic closes; no overlap, but you may wait days for the new cards"
+        }
+      ],
+      "default": "next_safe_gap",
+      "effective_default": "next_safe_gap",
+      "requested_verified": false
+    },
+    {
+      "id": "summary_line",
+      "kind": "choice",
+      "ask": "Should the post's summary line use the new heading's wording too?",
+      "why": "Link previews reach people who haven't met the term yet.",
+      "choices": [
+        {
+          "key": "keep",
+          "label": "Stays \"why it still isn't ready\", so link previews keep the plain warning"
+        },
+        {
+          "key": "match",
+          "label": "Becomes \"why it falls short of the master factory\", which means nothing before the post is read"
+        }
+      ],
+      "default": "keep",
+      "effective_default": "keep",
+      "requested_verified": false
+    }
+  ]
+}
