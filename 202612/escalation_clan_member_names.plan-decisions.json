@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "enable_strand_recovery",
+      "kind": "choice",
+      "ask": "Should this also turn on automatic recovery of newly stranded beads on athena?",
+      "why": "No live escalation has succeeded yet, and turning it on spends @xlarge runs automatically",
+      "choices": [
+        {
+          "key": "later",
+          "label": "Stranded beads keep waiting for you until you turn recovery on yourself"
+        },
+        {
+          "key": "now",
+          "label": "Each new below-floor strand starts one @xlarge agent unasked; the backlog is untouched"
+        }
+      ],
+      "default": "later",
+      "effective_default": "later",
+      "requested_verified": false
+    }
+  ]
+}
