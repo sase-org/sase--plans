@@ -1,0 +1,80 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "timing",
+      "kind": "choice",
+      "ask": "When should the merge happen, relative to the bob-cli-xs migration?",
+      "why": "The migration reads the arrow lines, so it simply picks up the new layout.",
+      "choices": [
+        {
+          "key": "now",
+          "label": "As soon as this is approved, unless a migration phase is already running"
+        },
+        {
+          "key": "after_epic",
+          "label": "Only after bob-cli-xs.13 closes, through the new prose-album commands"
+        }
+      ],
+      "default": "now",
+      "effective_default": "now",
+      "requested_verified": false
+    },
+    {
+      "id": "presentation",
+      "kind": "choice",
+      "ask": "How should the writing cue tell you to format this beat?",
+      "why": "This beat is the point of the example, and a box tells readers they can skip it.",
+      "choices": [
+        {
+          "key": "prose",
+          "label": "Ordinary closing paragraphs; a box is the backup if it reads badly"
+        },
+        {
+          "key": "callout",
+          "label": "One open note box; you can't draft it until sase-1xw is fixed"
+        }
+      ],
+      "default": "prose",
+      "effective_default": "prose",
+      "requested_verified": false
+    },
+    {
+      "id": "goals_fold",
+      "kind": "toggle",
+      "ask": "Keep Goals in this beat, as one clause that is first to go if it runs long?",
+      "why": "It's an honest admission that costs one clause. Cutting it now also changes the counts.",
+      "default": true,
+      "effective_default": true,
+      "requested_verified": false
+    },
+    {
+      "id": "cancel_review_task",
+      "kind": "toggle",
+      "ask": "Cancel the sase_pre_blog task \"Review all post-blog tasks for the Future Work section\"?",
+      "why": "The section it feeds will no longer exist.",
+      "default": true,
+      "effective_default": true,
+      "requested_verified": false
+    },
+    {
+      "id": "launch_stat",
+      "kind": "choice",
+      "ask": "What should the cue say about the share of launches that point at a Bob task?",
+      "why": "The trend is a good receipt, but it was measured on one machine only.",
+      "choices": [
+        {
+          "key": "remeasure",
+          "label": "Use it only after re-measuring on both apollo and athena"
+        },
+        {
+          "key": "drop",
+          "label": "Leave the number out of the post entirely"
+        }
+      ],
+      "default": "remeasure",
+      "effective_default": "remeasure",
+      "requested_verified": false
+    }
+  ]
+}
