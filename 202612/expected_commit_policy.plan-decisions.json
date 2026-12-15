@@ -1,0 +1,60 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "flag_lifecycle",
+      "kind": "choice",
+      "ask": "When the epic lands, should the expected_commit_policy beta flag be removed?",
+      "why": "sase_flags.md makes agent-created epic beta flags scaffolding the epic removes",
+      "choices": [
+        {
+          "key": "scaffold",
+          "label": "Last phase deletes the Off branch; policy is on for everyone at land"
+        },
+        {
+          "key": "soak",
+          "label": "Flag stays default-off past land; enable per machine, remove via flag bead"
+        }
+      ],
+      "default": "scaffold",
+      "effective_default": "scaffold",
+      "requested_verified": false
+    },
+    {
+      "id": "notify_loud",
+      "kind": "toggle",
+      "ask": "Send a notification when a session settles blocked, incomplete, or unexplained?",
+      "why": "Making missed commits obvious is the task's stated goal; neutral kinds stay quiet",
+      "default": true,
+      "effective_default": true,
+      "requested_verified": false
+    },
+    {
+      "id": "bead_note",
+      "kind": "toggle",
+      "ask": "Append a \"NO COMMIT (<kind>): <detail>\" note to the assigned bead on no-commit?",
+      "why": "Land agents and bead readers already audit child notes; the var panel is below the fold",
+      "default": true,
+      "effective_default": true,
+      "requested_verified": false
+    },
+    {
+      "id": "stamp_task_workers",
+      "kind": "toggle",
+      "ask": "Expect commits from work_task_bead launches as well as phases and coders?",
+      "why": "Task workers are launched to land work; the report saw only 2 such sessions",
+      "default": true,
+      "effective_default": true,
+      "requested_verified": false
+    },
+    {
+      "id": "land_epic_audit",
+      "kind": "toggle",
+      "ask": "Add a bd/land_epic sentence telling landers to audit no-commit phase notes?",
+      "why": "Unrequested agent-instruction change; the bead note is visible without it",
+      "default": false,
+      "effective_default": false,
+      "requested_verified": false
+    }
+  ]
+}
