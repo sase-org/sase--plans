@@ -1,0 +1,89 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "size_aliases",
+      "kind": "choice",
+      "ask": "Should @large, @xlarge, and the bare `codex` default run Codex on GPT-6.3-Astra?",
+      "why": "The task wants 6.3 Astra as the Codex flagship; Codex now calls gpt-6.1-sol previous-gen.",
+      "choices": [
+        {
+          "key": "both",
+          "label": "@large, @xlarge, and the Codex `large` tier all move from gpt-6.1-sol to gpt-6.3-astra"
+        },
+        {
+          "key": "xlarge_only",
+          "label": "Only @xlarge's Codex fallback moves; @large and the bare `codex` default stay on gpt-6.1-sol"
+        }
+      ],
+      "default": "both",
+      "effective_default": "both",
+      "requested_verified": false
+    },
+    {
+      "id": "astra_alias",
+      "kind": "choice",
+      "ask": "Should the `astra` short alias move to gpt-6.3-astra?",
+      "why": "`astra` should reach the current Astra; versioned names match the other Codex aliases.",
+      "choices": [
+        {
+          "key": "move",
+          "label": "`astra` means gpt-6.3-astra, and gpt-6-astra becomes `gpt6astra`"
+        },
+        {
+          "key": "keep",
+          "label": "`astra` stays on gpt-6-astra, and gpt-6.3-astra gets `gpt63astra`"
+        }
+      ],
+      "default": "move",
+      "effective_default": "move",
+      "requested_verified": false
+    },
+    {
+      "id": "research_defaults",
+      "kind": "choice",
+      "ask": "Should the research-swarm plugin's Codex defaults move to GPT-6.3-Astra?",
+      "why": "Your own `rsa` macro already overrides both the Codex researcher and the image agent to Astra.",
+      "choices": [
+        {
+          "key": "all",
+          "label": "codex_model, the @image alias, and the @audio alias all use gpt-6.3-astra at their current efforts"
+        },
+        {
+          "key": "codex_only",
+          "label": "Only the codex_model default moves; @image and @audio keep gpt-6.1-sol"
+        },
+        {
+          "key": "none",
+          "label": "The plugin is untouched; only your chezmoi `rsa` macro switches to 6.3 Astra"
+        }
+      ],
+      "default": "all",
+      "effective_default": "all",
+      "requested_verified": false
+    },
+    {
+      "id": "sol_alias",
+      "kind": "choice",
+      "ask": "Should the chezmoi `sol_or_grok` custom alias be renamed `astra_or_grok` as its Codex member moves to gpt-6.3-astra?",
+      "why": "Nothing references the alias, so renaming it costs nothing and keeps the name accurate.",
+      "choices": [
+        {
+          "key": "rename",
+          "label": "Becomes astra_or_grok on codex/gpt-6.3-astra@xhigh; @sol_or_grok stops resolving"
+        },
+        {
+          "key": "update",
+          "label": "Keeps the sol_or_grok name on codex/gpt-6.3-astra@xhigh, so the name stops matching"
+        },
+        {
+          "key": "delete",
+          "label": "Removes the unreferenced sol_or_grok and opus_or_grok aliases"
+        }
+      ],
+      "default": "rename",
+      "effective_default": "rename",
+      "requested_verified": false
+    }
+  ]
+}
