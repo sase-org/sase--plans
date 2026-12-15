@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "existing_lineage",
+      "kind": "choice",
+      "ask": "Should the coder file a follow-up that hand-renames the dev store's beads-1 lineage to dev-1 once that epic lands?",
+      "why": "The request asks for the name fixed; sase-ez.4 proved a one-off rename works",
+      "choices": [
+        {
+          "key": "rename",
+          "label": "Large follow-up renames beads-1 and its agents, plan link, and pages to dev-1"
+        },
+        {
+          "key": "prefix_only",
+          "label": "Small follow-up only resets dev's prefix; beads-1 keeps its name, routable only from dev"
+        }
+      ],
+      "default": "rename",
+      "effective_default": "rename",
+      "requested_verified": false
+    }
+  ]
+}
