@@ -1,8 +1,7 @@
 ---
 tier: epic
 title: Expected-commit policy — coders must stitch or explain
-goal:
-  A commit-expected agent session that ends without a qualifying host-owned stitch
+goal: A commit-expected agent session that ends without a qualifying host-owned stitch
   settles as a visible, typed outcome (explained or unexplained) instead of a silent
   green DONE, with a plan-level opt-out for phases and tales that are not meant to
   commit.
@@ -11,23 +10,22 @@ decisions:
     ask: When the epic lands, should the expected_commit_policy beta flag be removed?
     choices:
       scaffold: Last phase deletes the Off branch; policy is on for everyone at land
-      soak: Flag stays default-off past land; enable per machine, remove via flag bead
+      soak: Flag stays default-off past land; enable per machine, remove via flag
+        bead
     default: scaffold
     why: sase_flags.md makes agent-created epic beta flags scaffolding the epic removes
     answer: scaffold
   notify_loud:
     ask: Send a notification when a session settles blocked, incomplete, or unexplained?
     default: true
-    why:
-      Making missed commits obvious is the task's stated goal; neutral kinds stay quiet
+    why: Making missed commits obvious is the task's stated goal; neutral kinds stay
+      quiet
     answer: true
   bead_note:
-    ask:
-      'Append a "NO COMMIT (<kind>): <detail>" note to the assigned bead on no-commit?'
+    ask: 'Append a "NO COMMIT (<kind>): <detail>" note to the assigned bead on no-commit?'
     default: true
-    why:
-      Land agents and bead readers already audit child notes; the var panel is below the
-      fold
+    why: Land agents and bead readers already audit child notes; the var panel is
+      below the fold
     answer: true
   stamp_task_workers:
     ask: Expect commits from work_task_bead launches as well as phases and coders?
@@ -40,97 +38,89 @@ decisions:
     why: Unrequested agent-instruction change; the bead note is visible without it
     answer: true
 phases:
-  - id: core-projection
-    title: sase-core commit-expectation projection, reason validator, and binding
-    depends_on: []
-    size: medium
-    description:
-      "core-projection: add the pure sase-core qualifying-commit classifier,
-      NO_COMMIT_REASON parser, and session status projection, with a PyO3 binding, a pin
-      bump, and a thin Python adapter; no behavior change."
-  - id: launch-stamp
-    title: Beta flag plus host-stamped commit_expectation launch fact and inheritance
-    depends_on: []
-    size: medium
-    description:
-      "launch-stamp: create the expected_commit_policy beta flag and stamp an
-      always-truthy commit_expectation object at launch for coders, phase workers, and
-      task workers, inherited by follow-ups and cleared on retry."
-  - id: settlement
-    title: Settle commit expectation in both completion paths
-    depends_on:
-      - core-projection
-      - launch-stamp
-    size: medium
-    description:
-      "settlement: gather session-span facts, call the core projection once per settled
-      assignment in the finalize and prepared-monitor paths (including dead monitor
-      chains), and persist an idempotent, fail-open status record."
-  - id: tui-chip
-    title: Agents-row commit-expectation chip and detail line
-    depends_on:
-      - settlement
-    size: small
-    description:
-      "tui-chip: render an amber or dim Agents-row chip and a prompt-panel detail line
-      from the persisted status record."
-  - id: notify-and-records
-    title: Notification, bead note, receipt line, and CLI status text
-    depends_on:
-      - settlement
-    size: medium
-    description:
-      "notify-and-records: notify on loud statuses, note the assigned bead, and add a
-      commit-expectation line to the FINAL receipt, sase agent show, and sase final
-      status."
-  - id: agent-guidance
-    title: Live sase final context advisory, reserved var, and skill guidance
-    depends_on:
-      - settlement
-    size: medium
-    description:
-      "agent-guidance: publish a commit_expectation advisory with the fix-or-gate ladder
-      in sase final context and document NO_COMMIT_REASON in the sase_var and sase_final
-      skills and docs."
-  - id: optout-core
-    title: sase-core expect_commit field on phases and tales
-    depends_on:
-      - core-projection
-    size: medium
-    description:
-      "optout-core: add the optional expect_commit boolean to sase-core plan validation,
-      bead wire, events, and work-plan wire, with a binding and a pin bump."
-  - id: optout-launch
-    title: Plan opt-out reaches the launch stamp, plus planner guidance
-    depends_on:
-      - optout-core
-      - launch-stamp
-    size: small
-    description:
-      "optout-launch: carry expect_commit from approved plans to the launch stamp as
-      mode optional, and instruct planners through plan-format docs and the sase_plan
-      skill."
-  - id: acceptance-and-flag
-    title: End-to-end acceptance sweep and flag lifecycle
-    depends_on:
-      - tui-chip
-      - notify-and-records
-      - agent-guidance
-      - optout-launch
-    size: small
-    description:
-      "acceptance-and-flag: add cross-phase regression tests for the acceptance anchors,
-      then apply the flag_lifecycle decision."
+- id: core-projection
+  title: sase-core commit-expectation projection, reason validator, and binding
+  depends_on: []
+  size: medium
+  description: 'core-projection: add the pure sase-core qualifying-commit classifier,
+    NO_COMMIT_REASON parser, and session status projection, with a PyO3 binding, a
+    pin bump, and a thin Python adapter; no behavior change.'
+- id: launch-stamp
+  title: Beta flag plus host-stamped commit_expectation launch fact and inheritance
+  depends_on: []
+  size: medium
+  description: 'launch-stamp: create the expected_commit_policy beta flag and stamp
+    an always-truthy commit_expectation object at launch for coders, phase workers,
+    and task workers, inherited by follow-ups and cleared on retry.'
+- id: settlement
+  title: Settle commit expectation in both completion paths
+  depends_on:
+  - core-projection
+  - launch-stamp
+  size: medium
+  description: 'settlement: gather session-span facts, call the core projection once
+    per settled assignment in the finalize and prepared-monitor paths (including dead
+    monitor chains), and persist an idempotent, fail-open status record.'
+- id: tui-chip
+  title: Agents-row commit-expectation chip and detail line
+  depends_on:
+  - settlement
+  size: small
+  description: 'tui-chip: render an amber or dim Agents-row chip and a prompt-panel
+    detail line from the persisted status record.'
+- id: notify-and-records
+  title: Notification, bead note, receipt line, and CLI status text
+  depends_on:
+  - settlement
+  size: medium
+  description: 'notify-and-records: notify on loud statuses, note the assigned bead,
+    and add a commit-expectation line to the FINAL receipt, sase agent show, and sase
+    final status.'
+- id: agent-guidance
+  title: Live sase final context advisory, reserved var, and skill guidance
+  depends_on:
+  - settlement
+  size: medium
+  description: 'agent-guidance: publish a commit_expectation advisory with the fix-or-gate
+    ladder in sase final context and document NO_COMMIT_REASON in the sase_var and
+    sase_final skills and docs.'
+- id: optout-core
+  title: sase-core expect_commit field on phases and tales
+  depends_on:
+  - core-projection
+  size: medium
+  description: 'optout-core: add the optional expect_commit boolean to sase-core plan
+    validation, bead wire, events, and work-plan wire, with a binding and a pin bump.'
+- id: optout-launch
+  title: Plan opt-out reaches the launch stamp, plus planner guidance
+  depends_on:
+  - optout-core
+  - launch-stamp
+  size: small
+  description: 'optout-launch: carry expect_commit from approved plans to the launch
+    stamp as mode optional, and instruct planners through plan-format docs and the
+    sase_plan skill.'
+- id: acceptance-and-flag
+  title: End-to-end acceptance sweep and flag lifecycle
+  depends_on:
+  - tui-chip
+  - notify-and-records
+  - agent-guidance
+  - optout-launch
+  size: small
+  description: 'acceptance-and-flag: add cross-phase regression tests for the acceptance
+    anchors, then apply the flag_lifecycle decision.'
 proposed_by: bbugyi200.athena.research.6w.plan
 proposed_with: claude/opus
 decided_by: reviewer
 decided_via: tui
 create_time: 2026-12-15 13:01:22
 status: wip
+bead_id: sase-1yu
 ---
 
-- **PROMPT:**
-  [prompts/202612/expected_commit_policy.md](https://github.com/sase-org/sase--agents/blob/main/prompts/202612/expected_commit_policy.md)
+- **PROMPT:** [prompts/202612/expected_commit_policy.md](https://github.com/sase-org/sase--agents/blob/main/prompts/202612/expected_commit_policy.md)
+- **BEAD:** [sase-1yu](https://github.com/sase-org/sase--beads/blob/main/pages/sase-1yu/README.md)
 
 <!-- sase:links:start -->
 
