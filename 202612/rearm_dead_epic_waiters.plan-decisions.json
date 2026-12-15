@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "cutoff_basis",
+      "kind": "choice",
+      "ask": "Should a waiter already running when the job was installed also be re-armed after a later reboot?",
+      "why": "The umbrella's own waiters started before the install and are what this protects",
+      "choices": [
+        {
+          "key": "observed",
+          "label": "Waiters seen alive after the cutoff also qualify; epics running at install are covered"
+        },
+        {
+          "key": "started",
+          "label": "Only runners started after the cutoff qualify; epics running at install stay uncovered"
+        }
+      ],
+      "default": "observed",
+      "effective_default": "observed",
+      "requested_verified": false
+    }
+  ]
+}
