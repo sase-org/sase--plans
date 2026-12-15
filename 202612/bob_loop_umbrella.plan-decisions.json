@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "child_plans",
+      "kind": "choice",
+      "ask": "Should the xlarge phases' child epic plans auto-approve with their defaults, as standard autonomy does today?",
+      "why": "No child epic can reach a live system without a rollout gate, and review pauses every sase epic",
+      "choices": [
+        {
+          "key": "auto",
+          "label": "Child epics start at once; you are asked only at install and go-live gates"
+        },
+        {
+          "key": "review",
+          "label": "Sets autonomy.roles.epic_phase to tale globally; every sase epic's child plans wait for you"
+        }
+      ],
+      "default": "auto",
+      "effective_default": "auto",
+      "requested_verified": false
+    },
+    {
+      "id": "dev_dispatch",
+      "kind": "toggle",
+      "ask": "Should dev tasks become dispatchable, as public beads, once tailnet-34 has finished the dev rename and publish?",
+      "why": "dev is your main coding area, and the go-live gate labels it \ud83c\udf10 public before it turns on",
+      "default": true,
+      "effective_default": true,
+      "requested_verified": false
+    },
+    {
+      "id": "delight",
+      "kind": "toggle",
+      "ask": "Should this epic also build epic 5 (answer gates from the Agent Card, status-bar counts, goal binding)?",
+      "why": "You asked for every remaining epic, and its own go-live gate still lets you keep it off",
+      "default": true,
+      "effective_default": true,
+      "requested_verified": false
+    },
+    {
+      "id": "rails",
+      "kind": "toggle",
+      "ask": "Should a rails phase fix the reboot stall and the swallowed gate-failure bugs before enforcement builds on them?",
+      "why": "One reboot or one swallowed gate failure could otherwise stall a multi-week run unseen",
+      "default": true,
+      "effective_default": true,
+      "requested_verified": false
+    }
+  ]
+}
