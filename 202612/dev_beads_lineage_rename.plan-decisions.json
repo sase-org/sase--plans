@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "actstat_prefix",
+      "kind": "toggle",
+      "ask": "Also fix actstat's key-leaked bead prefix (no beads minted yet) in the same gated push?",
+      "why": "Same bug class, no beads to rename, one config line",
+      "default": true,
+      "effective_default": true,
+      "requested_verified": false
+    }
+  ]
+}
