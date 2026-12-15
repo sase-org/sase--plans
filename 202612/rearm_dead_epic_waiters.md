@@ -1,62 +1,54 @@
 ---
 tier: epic
 title: Rearm · relaunch epic waiters a reboot killed
-goal:
-  After a reboot, every open epic whose waiters died with the old boot runs again within
-  a few scheduler ticks, with no human, under its original agent names, with exactly one
-  notice per re-arm
+goal: After a reboot, every open epic whose waiters died with the old boot runs again
+  within a few scheduler ticks, with no human, under its original agent names, with
+  exactly one notice per re-arm
 phases:
-  - id: core-reducer
-    title: sase-core epic re-arm reducer and its Python facade
-    depends_on: []
-    size: medium
-    description:
-      "core-reducer: a pure sase-core reducer classifies each open epic's waiter facts
-      into rearm, notify-live-owner, or skip with a stable reason, exposed as the
-      epic_rearm_evaluate binding and the sase epic_rearm_facade; the pin moves."
-  - id: rearm-submit
-    title: Re-arm fact collection, durable submission, and launch guard
-    depends_on:
-      - core-reducer
-    size: medium
-    description:
-      "rearm-submit: sase collects one epic's slot facts, submits one durable `sase bead
-      work <epic> --yes-to-all` proc per (epic, boot) through the shared recovery claim,
-      and bead work re-checks the re-arm verdict before any cleanup or launch."
-  - id: rearm-job
-    title: The epic_rearm scheduler job, notices, report mode, and docs
-    depends_on:
-      - rearm-submit
-    size: medium
-    description:
-      "rearm-job: a host-owned epic_rearm job arms a cutoff on its first pass, then
-      re-arms each eligible epic once per boot, posts one notice per re-arm, live-owner
-      skip, or failure, reports counts under `sase axe job run epic_rearm -n`, and is
-      documented."
-  - id: crash-notices
-    title: Same-boot crash notices and the land-agent jump
-    depends_on:
-      - rearm-job
-    size: small
-    description:
-      "crash-notices: a waiter of an open epic that died in the current boot without a
-      user kill gets one notice naming the recovery command, and re-arm notices jump to
-      the land agent by name."
+- id: core-reducer
+  title: sase-core epic re-arm reducer and its Python facade
+  depends_on: []
+  size: medium
+  description: 'core-reducer: a pure sase-core reducer classifies each open epic''s
+    waiter facts into rearm, notify-live-owner, or skip with a stable reason, exposed
+    as the epic_rearm_evaluate binding and the sase epic_rearm_facade; the pin moves.'
+- id: rearm-submit
+  title: Re-arm fact collection, durable submission, and launch guard
+  depends_on:
+  - core-reducer
+  size: medium
+  description: 'rearm-submit: sase collects one epic''s slot facts, submits one durable
+    `sase bead work <epic> --yes-to-all` proc per (epic, boot) through the shared
+    recovery claim, and bead work re-checks the re-arm verdict before any cleanup
+    or launch.'
+- id: rearm-job
+  title: The epic_rearm scheduler job, notices, report mode, and docs
+  depends_on:
+  - rearm-submit
+  size: medium
+  description: 'rearm-job: a host-owned epic_rearm job arms a cutoff on its first
+    pass, then re-arms each eligible epic once per boot, posts one notice per re-arm,
+    live-owner skip, or failure, reports counts under `sase axe job run epic_rearm
+    -n`, and is documented.'
+- id: crash-notices
+  title: Same-boot crash notices and the land-agent jump
+  depends_on:
+  - rearm-job
+  size: small
+  description: 'crash-notices: a waiter of an open epic that died in the current boot
+    without a user kill gets one notice naming the recovery command, and re-arm notices
+    jump to the land agent by name.'
 decisions:
   cutoff_basis:
-    ask:
-      Should a waiter already running when the job was installed also be re-armed after
-      a later reboot?
+    ask: Should a waiter already running when the job was installed also be re-armed
+      after a later reboot?
     choices:
-      observed:
-        Waiters seen alive after the cutoff also qualify; epics running at install are
-        covered
-      started:
-        Only runners started after the cutoff qualify; epics running at install stay
-        uncovered
+      observed: Waiters seen alive after the cutoff also qualify; epics running at
+        install are covered
+      started: Only runners started after the cutoff qualify; epics running at install
+        stay uncovered
     default: observed
-    why:
-      The umbrella's own waiters started before the install and are what this protects
+    why: The umbrella's own waiters started before the install and are what this protects
     answer: observed
 proposed_by: bbugyi200.athena.sase-1yx.2.1.1
 proposed_with: claude/opus
@@ -64,12 +56,12 @@ parent_bead: sase-1yx.2.1.1
 decided_by: auto
 create_time: 2026-12-15 17:46:28
 status: wip
+bead_id: sase-1yx.2.1.1.1
 ---
 
-- **PROMPT:**
-  [prompts/202612/rearm_dead_epic_waiters.md](https://github.com/sase-org/sase--agents/blob/main/prompts/202612/rearm_dead_epic_waiters.md)
-- **PARENT:**
-  [202612/rails_reboot_and_gate_fixes.md](https://github.com/sase-org/sase--plans/blob/main/202612/rails_reboot_and_gate_fixes.md)
+- **PROMPT:** [prompts/202612/rearm_dead_epic_waiters.md](https://github.com/sase-org/sase--agents/blob/main/prompts/202612/rearm_dead_epic_waiters.md)
+- **PARENT:** [202612/rails_reboot_and_gate_fixes.md](https://github.com/sase-org/sase--plans/blob/main/202612/rails_reboot_and_gate_fixes.md)
+- **BEAD:** [sase-1yx.2.1.1.1](https://github.com/sase-org/sase--beads/blob/main/pages/sase-1yx/sase-1yx.2.1.1.1.md)
 
 # Rearm · relaunch epic waiters a reboot killed
 
