@@ -1,92 +1,85 @@
 ---
 tier: epic
 title: Rails · survive reboots and failed gates for a multi-week run
-goal:
-  A reboot or a failed gate can no longer stall a multi-week unattended epic run
+goal: A reboot or a failed gate can no longer stall a multi-week unattended epic run
   silently, and the fixes reach the live host only through one install gate
 phases:
-  - id: rearm
-    title: Re-arm dead epic waiters after a reboot
-    depends_on: []
-    size: large
-    description:
-      "rearm: a host-owned scheduler job relaunches, once per boot and per epic, the
-      dead waiters of open epics whose runners died in a reboot, through the durable
-      recovery submission, posting one notice per re-arm; names and phase rows survive."
-  - id: lost-monitors
-    title: Reboot-lost monitors notify, and pure sleep monitors re-arm
-    depends_on:
-      - rearm
-    size: medium
-    description:
-      "lost-monitors: every monitor lost to a reboot posts one notice naming its
-      recovery; a pure `sleep <duration>` monitor settles completed at its original
-      deadline and launches its follow-up once."
-  - id: gate-failed-branch
-    title: An accepted_failed gate takes its declared failed branch
-    depends_on: []
-    size: medium
-    description:
-      "gate-failed-branch: dev-f half b; when an accepted option's command fails and the
-      gate declares branches.failed, settle the gate turn as failed and launch that
-      follow-up exactly once; undeclared gates keep today's recoverable state."
-  - id: gate-kill-guard
-    title: Killing an agent row never kills a live gate turn
-    depends_on:
-      - gate-failed-branch
-    size: large
-    description:
-      "gate-kill-guard: dev-f half a; no kill of an agent, session, clan, group, or
-      marked set signals a gate turn's decision run, its option command, or the
-      follow-up it launched."
-  - id: core-freshness
-    title: Agent-opened sase checkouts build a current sase_core_rs
-    depends_on: []
-    size: medium
-    description:
-      "core-freshness: dev-6; install-venv in an agent-opened sase checkout builds
-      sase_core_rs from sase-core at or past sase-core-revision.txt, or fails loudly;
-      never silently installs an older binding."
-  - id: plugin-sources
-    title: install-dev keeps git, URL, and path plugin sources
-    depends_on: []
-    size: small
-    description:
-      "plugin-sources: dev-e; dev-mode install planning keeps a plugin's explicit git,
-      URL, or path source instead of rewriting it to a bare PyPI requirement."
-  - id: bead-wait-docs
-    title: Bead-wait docs describe cross-project routing
-    depends_on: []
-    size: small
-    description:
-      "bead-wait-docs: correct every doc that says `bead=` waits read only the waiter's
-      own store; full IDs route to their owning enabled project."
-  - id: install-gate
-    title: Rollout manifest and the install gate
-    depends_on:
-      - rearm
-      - lost-monitors
-      - gate-failed-branch
-      - gate-kill-guard
-      - core-freshness
-      - plugin-sources
-      - bead-wait-docs
-    size: small
-    description:
-      'install-gate: record the ROLLOUT MANIFEST on sase-1yx.2, close this phase, then
-      stage one non-blocking gate "Install sase with the rails fixes" whose follow-up
-      verifies the installed build and posts one ✅.'
+- id: rearm
+  title: Re-arm dead epic waiters after a reboot
+  depends_on: []
+  size: large
+  description: 'rearm: a host-owned scheduler job relaunches, once per boot and per
+    epic, the dead waiters of open epics whose runners died in a reboot, through the
+    durable recovery submission, posting one notice per re-arm; names and phase rows
+    survive.'
+- id: lost-monitors
+  title: Reboot-lost monitors notify, and pure sleep monitors re-arm
+  depends_on:
+  - rearm
+  size: medium
+  description: 'lost-monitors: every monitor lost to a reboot posts one notice naming
+    its recovery; a pure `sleep <duration>` monitor settles completed at its original
+    deadline and launches its follow-up once.'
+- id: gate-failed-branch
+  title: An accepted_failed gate takes its declared failed branch
+  depends_on: []
+  size: medium
+  description: 'gate-failed-branch: dev-f half b; when an accepted option''s command
+    fails and the gate declares branches.failed, settle the gate turn as failed and
+    launch that follow-up exactly once; undeclared gates keep today''s recoverable
+    state.'
+- id: gate-kill-guard
+  title: Killing an agent row never kills a live gate turn
+  depends_on:
+  - gate-failed-branch
+  size: large
+  description: 'gate-kill-guard: dev-f half a; no kill of an agent, session, clan,
+    group, or marked set signals a gate turn''s decision run, its option command,
+    or the follow-up it launched.'
+- id: core-freshness
+  title: Agent-opened sase checkouts build a current sase_core_rs
+  depends_on: []
+  size: medium
+  description: 'core-freshness: dev-6; install-venv in an agent-opened sase checkout
+    builds sase_core_rs from sase-core at or past sase-core-revision.txt, or fails
+    loudly; never silently installs an older binding.'
+- id: plugin-sources
+  title: install-dev keeps git, URL, and path plugin sources
+  depends_on: []
+  size: small
+  description: 'plugin-sources: dev-e; dev-mode install planning keeps a plugin''s
+    explicit git, URL, or path source instead of rewriting it to a bare PyPI requirement.'
+- id: bead-wait-docs
+  title: Bead-wait docs describe cross-project routing
+  depends_on: []
+  size: small
+  description: 'bead-wait-docs: correct every doc that says `bead=` waits read only
+    the waiter''s own store; full IDs route to their owning enabled project.'
+- id: install-gate
+  title: Rollout manifest and the install gate
+  depends_on:
+  - rearm
+  - lost-monitors
+  - gate-failed-branch
+  - gate-kill-guard
+  - core-freshness
+  - plugin-sources
+  - bead-wait-docs
+  size: small
+  description: 'install-gate: record the ROLLOUT MANIFEST on sase-1yx.2, close this
+    phase, then stage one non-blocking gate "Install sase with the rails fixes" whose
+    follow-up verifies the installed build and posts one ✅.'
 proposed_by: bbugyi200.athena.sase-1yx.2
 proposed_with: claude/opus
 parent_bead: sase-1yx.2
 create_time: 2026-12-15 16:01:23
 status: wip
+bead_id: sase-1yx.2.1
 ---
 
-- **PROMPT:**
-  [prompts/202612/rails_reboot_and_gate_fixes.md](https://github.com/sase-org/sase--agents/blob/main/prompts/202612/rails_reboot_and_gate_fixes.md)
-- **PARENT:**
-  [202612/bob_loop_umbrella.md](https://github.com/sase-org/sase--plans/blob/main/202612/bob_loop_umbrella.md)
+- **PROMPT:** [prompts/202612/rails_reboot_and_gate_fixes.md](https://github.com/sase-org/sase--agents/blob/main/prompts/202612/rails_reboot_and_gate_fixes.md)
+- **PARENT:** [202612/bob_loop_umbrella.md](https://github.com/sase-org/sase--plans/blob/main/202612/bob_loop_umbrella.md)
+- **BEAD:** [sase-1yx.2.1](https://github.com/sase-org/sase--beads/blob/main/pages/sase-1yx/sase-1yx.2.1.md)
 
 # Rails · survive reboots and failed gates for a multi-week run
 
