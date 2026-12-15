@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "member_hint",
+      "kind": "toggle",
+      "ask": "Should the \"parent not found\" attach error name the session when the parent is an existing member?",
+      "why": "today's wording calls a live, existing agent \"not found\", which misleads triage",
+      "default": true,
+      "effective_default": true,
+      "requested_verified": false
+    }
+  ]
+}
