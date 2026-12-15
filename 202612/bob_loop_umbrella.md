@@ -1,159 +1,140 @@
 ---
 tier: epic
 title: Bob → SASE agent loop · epics 2–5
-goal:
-  "#agent on an open Bob task yields one named SASE worker and a truthful 20-second
+goal: '#agent on an open Bob task yields one named SASE worker and a truthful 20-second
   review; each loop epic is built unattended and goes live only through its own rollout
-  gate"
+  gate'
 decisions:
   child_plans:
-    ask:
-      Should the xlarge phases' child epic plans auto-approve with their defaults, as
-      standard autonomy does today?
+    ask: Should the xlarge phases' child epic plans auto-approve with their defaults,
+      as standard autonomy does today?
     choices:
       auto: Child epics start at once; you are asked only at install and go-live gates
-      review:
-        Sets autonomy.roles.epic_phase to tale globally; every sase epic's child plans
-        wait for you
+      review: Sets autonomy.roles.epic_phase to tale globally; every sase epic's child
+        plans wait for you
     default: auto
-    why:
-      No child epic can reach a live system without a rollout gate, and review pauses
-      every sase epic
+    why: No child epic can reach a live system without a rollout gate, and review
+      pauses every sase epic
     answer: auto
   dev_dispatch:
-    ask:
-      Should dev tasks become dispatchable, as public beads, once tailnet-34 has
+    ask: Should dev tasks become dispatchable, as public beads, once tailnet-34 has
       finished the dev rename and publish?
     default: true
-    why:
-      dev is your main coding area, and the go-live gate labels it 🌐 public before it
-      turns on
+    why: dev is your main coding area, and the go-live gate labels it 🌐 public before
+      it turns on
     answer: true
   delight:
-    ask:
-      Should this epic also build epic 5 (answer gates from the Agent Card, status-bar
+    ask: Should this epic also build epic 5 (answer gates from the Agent Card, status-bar
       counts, goal binding)?
     default: true
-    why:
-      You asked for every remaining epic, and its own go-live gate still lets you keep
-      it off
+    why: You asked for every remaining epic, and its own go-live gate still lets you
+      keep it off
     answer: true
   rails:
-    ask:
-      Should a rails phase fix the reboot stall and the swallowed gate-failure bugs
-      before enforcement builds on them?
+    ask: Should a rails phase fix the reboot stall and the swallowed gate-failure
+      bugs before enforcement builds on them?
     default: true
-    why:
-      One reboot or one swallowed gate failure could otherwise stall a multi-week run
-      unseen
+    why: One reboot or one swallowed gate failure could otherwise stall a multi-week
+      run unseen
     answer: true
 phases:
-  - id: prep
-    title: Prep · supersede the dev hop-3 planner and give this epic one Bob chip
-    depends_on: []
-    size: small
-    description:
-      "prep: stop tailnet-34.4's +dev epic-2 planner request (note, or cancel its
-      pending gate), confirm the watcher is retired, bind this epic's land agent to the
-      sase:bob task once, and apply child_plans."
-  - id: rails
-    title: Rails · survive reboots and failed gates for a multi-week run
-    depends_on: []
-    size: large
-    description:
-      "rails: re-arm dead WAITING epic runners after a reboot, fix dev-f (killed rows
-      and swallowed failed branches), dev-6 (stale sase_core_rs), dev-e (install-dev
-      rewrites plugins), and the cross-project bead-wait docs."
-  - id: pilot
-    title: Pilot · identity live on every host, stuck agent notes settled
-    depends_on: []
-    size: medium
-    description:
-      "pilot: verify epic 1 is installed on athena, apollo, and the Mac, settle the
-      stuck running agent notes with sase bob refresh, take an aggregate-only scan, and
-      gate any missing install (dev-h)."
-  - id: dispatch
-    title: "Epic 2 · #agent dispatch: one tag becomes one named, gated worker"
-    depends_on:
-      - prep
-    size: xlarge
-    description:
-      "dispatch: plan and land loop epic 2 as a child epic in bob-cli, sase-bob,
-      bob-plugins, and chezmoi only; anchored identity, claim-before-launch, a human
-      launch gate per request, harvest, inline refusals, view-only card."
-  - id: rollout-2
-    title: Go live · epic 2 dispatch on athena
-    depends_on:
-      - dispatch
-      - pilot
-    size: medium
-    description:
-      "rollout-2: one gate installs epic 2, enables the athena routine, and sets
-      dispatch_ok; the follow-up runs the live checks and posts one confirmation."
-  - id: enforcement
-    title: Epic 3 · enforcement, approved launch, honest review, Agent Card actions
-    depends_on:
-      - dispatch
-      - rails
-    size: xlarge
-    description:
-      "enforcement: plan and land loop epic 3; approved launch with core admission in
-      sase-core, the return contract and close.require_evidence, Review only after host
-      completion, and Agent Card accept, redo, and drop."
-  - id: rollout-3
-    title: Go live · epic 3 approved launch and the Agent Card
-    depends_on:
-      - enforcement
-      - rollout-2
-    size: medium
-    description:
-      "rollout-3: one gate installs epic 3, drains pending launch gates, then hands
-      launch authority to core admission exactly once."
-  - id: real-mix
-    title: Epic 4 · real mix, plan and research delegation, Delegate, Agents dash
-    depends_on:
-      - enforcement
-    size: xlarge
-    description:
-      "real-mix: plan and land loop epic 4; #agent_plan through epic land,
-      #agent_research through the swarm lead's report, the Delegate action with a route
-      preview, the Agents dash, and per-area private opt-in."
-  - id: rollout-4
-    title: Go live · epic 4 plan and research modes
-    depends_on:
-      - real-mix
-      - rollout-3
-    size: small
-    description:
-      "rollout-4: one gate installs epic 4 and offers private life areas as explicit
-      opt-ins (default none)."
-  - id: delight
-    title: Epic 5 · delight, answer from the card, status counts, goals
-    depends_on:
-      - real-mix
-    size: xlarge
-    description:
-      "delight: per the delight decision, plan and land loop epic 5 (gateway answers
-      from the card, status-bar counts, goal binding only if host binding exists), or
-      record the deferral and close."
-  - id: rollout-5
-    title: Go live · epic 5 delight
-    depends_on:
-      - delight
-      - rollout-4
-    size: small
-    description:
-      "rollout-5: one gate installs epic 5; closes as a no-op if delight was deferred."
+- id: prep
+  title: Prep · supersede the dev hop-3 planner and give this epic one Bob chip
+  depends_on: []
+  size: small
+  description: 'prep: stop tailnet-34.4''s +dev epic-2 planner request (note, or cancel
+    its pending gate), confirm the watcher is retired, bind this epic''s land agent
+    to the sase:bob task once, and apply child_plans.'
+- id: rails
+  title: Rails · survive reboots and failed gates for a multi-week run
+  depends_on: []
+  size: large
+  description: 'rails: re-arm dead WAITING epic runners after a reboot, fix dev-f
+    (killed rows and swallowed failed branches), dev-6 (stale sase_core_rs), dev-e
+    (install-dev rewrites plugins), and the cross-project bead-wait docs.'
+- id: pilot
+  title: Pilot · identity live on every host, stuck agent notes settled
+  depends_on: []
+  size: medium
+  description: 'pilot: verify epic 1 is installed on athena, apollo, and the Mac,
+    settle the stuck running agent notes with sase bob refresh, take an aggregate-only
+    scan, and gate any missing install (dev-h).'
+- id: dispatch
+  title: 'Epic 2 · #agent dispatch: one tag becomes one named, gated worker'
+  depends_on:
+  - prep
+  size: xlarge
+  description: 'dispatch: plan and land loop epic 2 as a child epic in bob-cli, sase-bob,
+    bob-plugins, and chezmoi only; anchored identity, claim-before-launch, a human
+    launch gate per request, harvest, inline refusals, view-only card.'
+- id: rollout-2
+  title: Go live · epic 2 dispatch on athena
+  depends_on:
+  - dispatch
+  - pilot
+  size: medium
+  description: 'rollout-2: one gate installs epic 2, enables the athena routine, and
+    sets dispatch_ok; the follow-up runs the live checks and posts one confirmation.'
+- id: enforcement
+  title: Epic 3 · enforcement, approved launch, honest review, Agent Card actions
+  depends_on:
+  - dispatch
+  - rails
+  size: xlarge
+  description: 'enforcement: plan and land loop epic 3; approved launch with core
+    admission in sase-core, the return contract and close.require_evidence, Review
+    only after host completion, and Agent Card accept, redo, and drop.'
+- id: rollout-3
+  title: Go live · epic 3 approved launch and the Agent Card
+  depends_on:
+  - enforcement
+  - rollout-2
+  size: medium
+  description: 'rollout-3: one gate installs epic 3, drains pending launch gates,
+    then hands launch authority to core admission exactly once.'
+- id: real-mix
+  title: Epic 4 · real mix, plan and research delegation, Delegate, Agents dash
+  depends_on:
+  - enforcement
+  size: xlarge
+  description: 'real-mix: plan and land loop epic 4; #agent_plan through epic land,
+    #agent_research through the swarm lead''s report, the Delegate action with a route
+    preview, the Agents dash, and per-area private opt-in.'
+- id: rollout-4
+  title: Go live · epic 4 plan and research modes
+  depends_on:
+  - real-mix
+  - rollout-3
+  size: small
+  description: 'rollout-4: one gate installs epic 4 and offers private life areas
+    as explicit opt-ins (default none).'
+- id: delight
+  title: Epic 5 · delight, answer from the card, status counts, goals
+  depends_on:
+  - real-mix
+  size: xlarge
+  description: 'delight: per the delight decision, plan and land loop epic 5 (gateway
+    answers from the card, status-bar counts, goal binding only if host binding exists),
+    or record the deferral and close.'
+- id: rollout-5
+  title: Go live · epic 5 delight
+  depends_on:
+  - delight
+  - rollout-4
+  size: small
+  description: 'rollout-5: one gate installs epic 5; closes as a no-op if delight
+    was deferred.'
 proposed_by: bbugyi200.athena.1n5
 proposed_with: claude/opus
 decided_by: reviewer
 decided_via: tui
 create_time: 2026-12-15 15:40:05
 status: wip
+bead_id: sase-1yx
 ---
 
-- **PROMPT:**
-  [prompts/202612/bob_loop_umbrella.md](https://github.com/sase-org/sase--agents/blob/main/prompts/202612/bob_loop_umbrella.md)
+- **PROMPT:** [prompts/202612/bob_loop_umbrella.md](https://github.com/sase-org/sase--agents/blob/main/prompts/202612/bob_loop_umbrella.md)
+- **BEAD:** [sase-1yx](https://github.com/sase-org/sase--beads/blob/main/pages/sase-1yx/README.md)
 
 # Bob → SASE agent loop · epics 2–5
 
