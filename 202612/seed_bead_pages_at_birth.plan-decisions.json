@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "backfill",
+      "kind": "choice",
+      "ask": "Should the coder backfill pages for beads that already exist without one?",
+      "why": "bob-cli-z1 itself and ~2.4k existing lineages across sase and bob-cli stay 404 without a backfill",
+      "choices": [
+        {
+          "key": "everywhere",
+          "label": "Refresh sase's beads sidecar now, then gate one refresh per other beads-sidecar project"
+        },
+        {
+          "key": "sase_only",
+          "label": "Refresh only sase's beads sidecar; other projects' old beads stay 404"
+        },
+        {
+          "key": "skip",
+          "label": "Ship only the code fix; every bead that exists today keeps its dead link"
+        }
+      ],
+      "default": "everywhere",
+      "effective_default": "everywhere",
+      "requested_verified": false
+    }
+  ]
+}
