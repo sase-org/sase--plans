@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "subtask2_reuse",
+      "kind": "toggle",
+      "ask": "Should the subtask-2 planner build on the approved dev_beads_lineage_rename plan instead of re-planning?",
+      "why": "Its rename rule and surfaces are already approved; only its precondition predates beads-3..beads-f",
+      "default": true,
+      "effective_default": true,
+      "requested_verified": false
+    },
+    {
+      "id": "p3_launch",
+      "kind": "toggle",
+      "ask": "Should subtask 2's final vehicle request the dev epic-planner launch via /sase_run instead of asking Bryan to?",
+      "why": "Keeps the chain self-advancing; LaunchApproval preserves the approval gate",
+      "default": true,
+      "effective_default": true,
+      "requested_verified": false
+    },
+    {
+      "id": "bind_bob",
+      "kind": "toggle",
+      "ask": "Should each chain agent bind itself to the ^bob task line with sase bob bind when a health check passes?",
+      "why": "Dogfoods the loop beads-2 just built; skipped silently when unhealthy",
+      "default": true,
+      "effective_default": true,
+      "requested_verified": false
+    }
+  ]
+}
