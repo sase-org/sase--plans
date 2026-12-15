@@ -1,141 +1,124 @@
 ---
 tier: epic
-title: "Bob loop epic 2 · #agent dispatch: one tag becomes one named, gated worker"
-goal:
-  '#agent on an open Bob task in a dispatchable project becomes one anchored request,
+title: 'Bob loop epic 2 · #agent dispatch: one tag becomes one named, gated worker'
+goal: '#agent on an open Bob task in a dispatchable project becomes one anchored request,
   one draft bead, one claimed agent note and one "Launch <bead>?" gate; the chip tracks
   it truthfully; everything lands inert until rollout-2'
 phases:
-  - id: bob-anchor
-    title:
-      bob-cli · agents.writer pin, intent digest, twin-safe anchor verb, fault points
-    depends_on: []
-    size: medium
-    description:
-      "bob-anchor: add the fail-closed agents.writer pin through one shared check_writer
-      helper, additive requests fields (occurrence, note_revision, intent_digest), the
-      writer-pinned `bob agents anchor` verb, and debug-only fault points for agents
-      writes."
-  - id: bob-guard
-    title:
-      "bob-cli · refuse #agent family adds from every remaining direct writer (dev-a)"
-    depends_on: []
-    size: medium
-    description:
-      "bob-guard: route every remaining vault writer that can add an #agent family tag
-      under an agent signature through the existing refusal, including task restore
-      --reopen; record DEV-CLOSE for dev-a."
-  - id: bridge-ledger
-    title:
-      sase-bob · dispatch config, athena ledger, bob task type, strict routing and
-      exposure
-    depends_on: []
-    size: medium
-    description:
-      "bridge-ledger: add default-off dispatch config keys, the sqlite request ledger
-      with durable New York-day budgets, the `bob` task type through sase_task_types,
-      ambiguity-refusing routing, and fail-closed exposure checks."
-  - id: bob-claim
-    title:
-      bob-cli · claim mode, request adoption, reserved states, true run facts (dev-c)
-    depends_on:
-      - bob-anchor
-    size: medium
-    description:
-      "bob-claim: extend bind with --state claimed --origin dispatch --request --bead
-      and adoption, let update write reserved states with reason, observed_at and
-      host-attested facts, and make run facts true (dev-c)."
-  - id: bob-refuse
-    title: bob-cli · bob agents refuse and the marker-parameterized warning row
-    depends_on:
-      - bob-anchor
-    size: medium
-    description:
-      "bob-refuse: parameterize the Gmail route warning helper by marker and add
-      writer-pinned `bob agents refuse --task --reason --fix [--clear]` that writes one
-      self-clearing ⚠️ AGENT row."
-  - id: chip-states
-    title: bob-plugins · reserved-state chip words, Checking, reasons; dev-d and dev-g
-    depends_on:
-      - bob-claim
-    size: medium
-    description:
-      "chip-states: render Queued, Needs you, Held · reason, Failed · reason and
-      Checking · seen Nm ago from agent-note data only dispatch writes, guard the
-      sibling-layout tests (dev-d), and strip agent links from task-status-cycler text
-      (dev-g)."
-  - id: bridge-intake
-    title:
-      "sase-bob · default-off routine tick: observe, settle, qualify, anchor, reserve,
-      refuse"
-    depends_on:
-      - bridge-ledger
-      - bob-anchor
-      - bob-refuse
-    size: medium
-    description:
-      "bridge-intake: ship the default-off axe routine and single-instance tick runner,
-      and implement observe, settle with first-enable baseline, qualify, anchor,
-      reserve, caps, kill switch and self-clearing refusal rows."
-  - id: bridge-draft
-    title: sase-bob · draft the bob bead and claim the task
-    depends_on:
-      - bridge-intake
-      - bob-claim
-    size: medium
-    description:
-      "bridge-draft: create the `bob` task bead through the Python API with the bob:req
-      external ref, permanent dedupe, snapshot and return instructions the worker reads,
-      then claim the task through bob with --expect."
-  - id: agent-card
-    title: bob-plugins · the view-only Agent Card
-    depends_on:
-      - chip-states
-    size: medium
-    description:
-      "agent-card: open a keyboard-first, view-only Agent Card from the chip that reads
-      cached note facts only and separates host-attested facts from agent claims."
-  - id: launch-gate
-    title:
-      sase-bob · one "Launch <bead>?" gate per request, drift re-check, Drop, revoke
-    depends_on:
-      - bridge-draft
-    size: medium
-    description:
-      "launch-gate: stage one custom gate per claimed request (or one batch gate), whose
-      Launch command re-checks drift and calls submit_task_launch_for_project, plus Drop
-      and the 24 h or 2-failure revoke to ordinary triage."
-  - id: harvest
-    title:
-      sase-bob · harvest, closed-task reconciliation, notifications, auto intake trip
-    depends_on:
-      - launch-gate
-    size: medium
-    description:
-      "harvest: map named-agent records to note states every tick (manual binds
-      included), reconcile closed tasks, post one notification per failure, trip intake
-      off on incidents, and extend status and doctor."
-  - id: crash-suite
-    title:
-      sase-bob · crash-boundary, privacy-sentinel and timing suite against a real bob
-    depends_on:
-      - harvest
-    size: large
-    description:
-      "crash-suite: prove every crash boundary converges to one bead and one worker with
-      zero cross-task claims, prove the privacy sentinels on every output surface, and
-      prove tag-to-link timing, on fixture vaults with a real bob build."
+- id: bob-anchor
+  title: bob-cli · agents.writer pin, intent digest, twin-safe anchor verb, fault
+    points
+  depends_on: []
+  size: medium
+  description: 'bob-anchor: add the fail-closed agents.writer pin through one shared
+    check_writer helper, additive requests fields (occurrence, note_revision, intent_digest),
+    the writer-pinned `bob agents anchor` verb, and debug-only fault points for agents
+    writes.'
+- id: bob-guard
+  title: 'bob-cli · refuse #agent family adds from every remaining direct writer (dev-a)'
+  depends_on: []
+  size: medium
+  description: 'bob-guard: route every remaining vault writer that can add an #agent
+    family tag under an agent signature through the existing refusal, including task
+    restore --reopen; record DEV-CLOSE for dev-a.'
+- id: bridge-ledger
+  title: sase-bob · dispatch config, athena ledger, bob task type, strict routing
+    and exposure
+  depends_on: []
+  size: medium
+  description: 'bridge-ledger: add default-off dispatch config keys, the sqlite request
+    ledger with durable New York-day budgets, the `bob` task type through sase_task_types,
+    ambiguity-refusing routing, and fail-closed exposure checks.'
+- id: bob-claim
+  title: bob-cli · claim mode, request adoption, reserved states, true run facts (dev-c)
+  depends_on:
+  - bob-anchor
+  size: medium
+  description: 'bob-claim: extend bind with --state claimed --origin dispatch --request
+    --bead and adoption, let update write reserved states with reason, observed_at
+    and host-attested facts, and make run facts true (dev-c).'
+- id: bob-refuse
+  title: bob-cli · bob agents refuse and the marker-parameterized warning row
+  depends_on:
+  - bob-anchor
+  size: medium
+  description: 'bob-refuse: parameterize the Gmail route warning helper by marker
+    and add writer-pinned `bob agents refuse --task --reason --fix [--clear]` that
+    writes one self-clearing ⚠️ AGENT row.'
+- id: chip-states
+  title: bob-plugins · reserved-state chip words, Checking, reasons; dev-d and dev-g
+  depends_on:
+  - bob-claim
+  size: medium
+  description: 'chip-states: render Queued, Needs you, Held · reason, Failed · reason
+    and Checking · seen Nm ago from agent-note data only dispatch writes, guard the
+    sibling-layout tests (dev-d), and strip agent links from task-status-cycler text
+    (dev-g).'
+- id: bridge-intake
+  title: 'sase-bob · default-off routine tick: observe, settle, qualify, anchor, reserve,
+    refuse'
+  depends_on:
+  - bridge-ledger
+  - bob-anchor
+  - bob-refuse
+  size: medium
+  description: 'bridge-intake: ship the default-off axe routine and single-instance
+    tick runner, and implement observe, settle with first-enable baseline, qualify,
+    anchor, reserve, caps, kill switch and self-clearing refusal rows.'
+- id: bridge-draft
+  title: sase-bob · draft the bob bead and claim the task
+  depends_on:
+  - bridge-intake
+  - bob-claim
+  size: medium
+  description: 'bridge-draft: create the `bob` task bead through the Python API with
+    the bob:req external ref, permanent dedupe, snapshot and return instructions the
+    worker reads, then claim the task through bob with --expect.'
+- id: agent-card
+  title: bob-plugins · the view-only Agent Card
+  depends_on:
+  - chip-states
+  size: medium
+  description: 'agent-card: open a keyboard-first, view-only Agent Card from the chip
+    that reads cached note facts only and separates host-attested facts from agent
+    claims.'
+- id: launch-gate
+  title: sase-bob · one "Launch <bead>?" gate per request, drift re-check, Drop, revoke
+  depends_on:
+  - bridge-draft
+  size: medium
+  description: 'launch-gate: stage one custom gate per claimed request (or one batch
+    gate), whose Launch command re-checks drift and calls submit_task_launch_for_project,
+    plus Drop and the 24 h or 2-failure revoke to ordinary triage.'
+- id: harvest
+  title: sase-bob · harvest, closed-task reconciliation, notifications, auto intake
+    trip
+  depends_on:
+  - launch-gate
+  size: medium
+  description: 'harvest: map named-agent records to note states every tick (manual
+    binds included), reconcile closed tasks, post one notification per failure, trip
+    intake off on incidents, and extend status and doctor.'
+- id: crash-suite
+  title: sase-bob · crash-boundary, privacy-sentinel and timing suite against a real
+    bob
+  depends_on:
+  - harvest
+  size: large
+  description: 'crash-suite: prove every crash boundary converges to one bead and
+    one worker with zero cross-task claims, prove the privacy sentinels on every output
+    surface, and prove tag-to-link timing, on fixture vaults with a real bob build.'
 proposed_by: bbugyi200.athena.sase-1yx.4
 proposed_with: claude/opus
 parent_bead: sase-1yx.4
 create_time: 2026-12-15 16:19:56
 status: wip
+bead_id: sase-1yx.4.1
 ---
 
-- **PROMPT:**
-  [prompts/202612/bob_loop_epic2_dispatch.md](https://github.com/sase-org/sase--agents/blob/main/prompts/202612/bob_loop_epic2_dispatch.md)
-- **PARENT:**
-  [202612/bob_loop_umbrella.md](https://github.com/sase-org/sase--plans/blob/main/202612/bob_loop_umbrella.md)
+- **PROMPT:** [prompts/202612/bob_loop_epic2_dispatch.md](https://github.com/sase-org/sase--agents/blob/main/prompts/202612/bob_loop_epic2_dispatch.md)
+- **PARENT:** [202612/bob_loop_umbrella.md](https://github.com/sase-org/sase--plans/blob/main/202612/bob_loop_umbrella.md)
+- **BEAD:** [sase-1yx.4.1](https://github.com/sase-org/sase--beads/blob/main/pages/sase-1yx/sase-1yx.4.1.md)
 
 # Bob loop epic 2 · `#agent` dispatch
 
