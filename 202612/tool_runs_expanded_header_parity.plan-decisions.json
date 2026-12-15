@@ -1,0 +1,100 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "settled_typ",
+      "kind": "choice",
+      "ask": "Should settled expanded entries also show `typ`, beyond what the collapsed chip shows?",
+      "why": "Exact chip parity keeps the anti-drift invariant a plain prefix check",
+      "choices": [
+        {
+          "key": "omit",
+          "label": "Settled entries equal the chip text exactly; the Runs card still shows settled typ"
+        },
+        {
+          "key": "show",
+          "label": "Settled entries add ` \u00b7 typ {typical}` before the id; parity test allows that segment"
+        }
+      ],
+      "default": "omit",
+      "effective_default": "omit",
+      "requested_verified": false
+    },
+    {
+      "id": "dedupe_stageless_age",
+      "kind": "choice",
+      "ask": "Should this patch drop the repeated age on stage-less live chips (`\u2692 check \u00b7 2m \u00b7 2m13s`)?",
+      "why": "This patch promises to leave collapsed chip output unchanged",
+      "choices": [
+        {
+          "key": "defer",
+          "label": "Collapsed chip text stays byte-identical; file a small cosmetic task bead"
+        },
+        {
+          "key": "fix",
+          "label": "Changes header_chip_text for both header states; updates pinned chip tests"
+        }
+      ],
+      "default": "defer",
+      "effective_default": "defer",
+      "requested_verified": false
+    },
+    {
+      "id": "admin_runs_detail",
+      "kind": "choice",
+      "ask": "Should this patch also fix Admin Center Runs detail showing `? untriaged` for live runs?",
+      "why": "Different surface and blast radius; the bead already records the root cause",
+      "choices": [
+        {
+          "key": "separate",
+          "label": "Leave it to the existing small bug bead sase-1yp"
+        },
+        {
+          "key": "include",
+          "label": "Also overlay the live glance there and rebaseline its admin runs golden"
+        }
+      ],
+      "default": "separate",
+      "effective_default": "separate",
+      "requested_verified": false
+    },
+    {
+      "id": "typ_on_non_running",
+      "kind": "choice",
+      "ask": "Should waiting, silent, starting, and stopping entries show `typ`?",
+      "why": "All five researchers agreed; typ without a running elapsed means nothing",
+      "choices": [
+        {
+          "key": "none",
+          "label": "These entries keep the chip wording with no typ segment"
+        },
+        {
+          "key": "show",
+          "label": "Adds a typ segment with no running elapsed to compare it against"
+        }
+      ],
+      "default": "none",
+      "effective_default": "none",
+      "requested_verified": false
+    },
+    {
+      "id": "structural_header_nudge",
+      "kind": "choice",
+      "ask": "Should the expanded header also refresh on structural glance changes, not just the 30 s lane?",
+      "why": "Plan D6 and the TUI perf rules forbid a header repaint loop",
+      "choices": [
+        {
+          "key": "out_of_scope",
+          "label": "Header times stay render-time snapshots, matching the collapsed chip today"
+        },
+        {
+          "key": "nudge",
+          "label": "Adds a structural-change refresh trigger; a separate perf-sensitive change"
+        }
+      ],
+      "default": "out_of_scope",
+      "effective_default": "out_of_scope",
+      "requested_verified": false
+    }
+  ]
+}
