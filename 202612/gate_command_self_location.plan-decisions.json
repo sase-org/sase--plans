@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "creation_check",
+      "kind": "choice",
+      "ask": "Should `sase gate create` reject shell command resources that find sibling resources through `$0`?",
+      "why": "Agents read creation errors immediately; nobody reads docs until after the failure",
+      "choices": [
+        {
+          "key": "reject",
+          "label": "The authoring agent gets a line-numbered error at creation, before any reviewer approves"
+        },
+        {
+          "key": "document",
+          "label": "Only skill and docs change; such a gate still fails after the reviewer approves"
+        }
+      ],
+      "default": "reject",
+      "effective_default": "reject",
+      "requested_verified": false
+    }
+  ]
+}
