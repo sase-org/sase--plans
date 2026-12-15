@@ -1,0 +1,100 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "fix_quote",
+      "kind": "choice",
+      "ask": "Fix the quote in the teach_to_learn_quote claim to \"You teach best what you most need to learn.\"?",
+      "why": "\"We\" is Keep-capture drift; every transcription of Burkeman, the credited source, reads \"You\"",
+      "choices": [
+        {
+          "key": "fix",
+          "label": "Claim reads \"You \u2026 most need\" with matched quotes; the card keeps a VERIFY-on-publish"
+        },
+        {
+          "key": "keep",
+          "label": "Claim keeps \"We\" and its mismatched quote marks; only the card carries the correction"
+        }
+      ],
+      "default": "fix",
+      "effective_default": "fix",
+      "requested_verified": false
+    },
+    {
+      "id": "companion_cards",
+      "kind": "choice",
+      "ask": "Append refreshed cue cards to ai_slop and mentors that account for the new SASE v2 Rewrite fold?",
+      "why": "Both current cards become false the moment the rewrite fold lands after Mentors",
+      "choices": [
+        {
+          "key": "refresh",
+          "label": "Two more notes keep the not_ready track accurate for the ^v1-why-sase-not-ready sitting"
+        },
+        {
+          "key": "skip",
+          "label": "Only the seeds change; ai_slop and mentors still claim Mentors ends the section"
+        }
+      ],
+      "default": "refresh",
+      "effective_default": "refresh",
+      "requested_verified": false
+    },
+    {
+      "id": "hide_superseded",
+      "kind": "choice",
+      "ask": "Append \" #hide\" to each superseded note lead line, per the album's one-visible-card precedent?",
+      "why": "Every earlier superseded card in this album, including Bryan's own notes, was hidden this way",
+      "choices": [
+        {
+          "key": "hide",
+          "label": "Raw one-token edits on 2-4 note lead lines; each touched record shows one current card"
+        },
+        {
+          "key": "keep_visible",
+          "label": "No raw record edits; old and new notes stay visible side by side"
+        }
+      ],
+      "default": "hide",
+      "effective_default": "hide",
+      "requested_verified": false
+    },
+    {
+      "id": "narrow_topics",
+      "kind": "choice",
+      "ask": "Narrow the claim's \"any of the topics discussed in this post\" to \"building software factories\"?",
+      "why": "A voice and positioning call, not a factual fix, so the card suggests it instead",
+      "choices": [
+        {
+          "key": "keep",
+          "label": "Blanket disclaimer stays; Card 1 suggests narrowing and leaves the call to Bryan"
+        },
+        {
+          "key": "narrow",
+          "label": "Claim disclaims only software-factory expertise, protecting the Conclusion's ask"
+        }
+      ],
+      "default": "keep",
+      "effective_default": "keep",
+      "requested_verified": false
+    },
+    {
+      "id": "close_task",
+      "kind": "choice",
+      "ask": "Mark ^triage-seed-records done in sase_blog_v1_draft.md once verification passes?",
+      "why": "The task's acceptance criteria are fully checkable once step 6 passes",
+      "choices": [
+        {
+          "key": "close",
+          "label": "Task becomes [x] with a completion date, matching the file's done-task convention"
+        },
+        {
+          "key": "leave_open",
+          "label": "Task stays [/] for Bryan to close after reading the new cards"
+        }
+      ],
+      "default": "close",
+      "effective_default": "close",
+      "requested_verified": false
+    }
+  ]
+}
