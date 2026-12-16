@@ -1,7 +1,8 @@
 ---
 tier: tale
 title: Finish gate kill protection and land sase-1yx.2.1.4.1
-goal: Keep gate decisions and their follow-ups alive through unrelated kills, preserve
+goal:
+  Keep gate decisions and their follow-ups alive through unrelated kills, preserve
   skipped rows and close the epic and its parent phase.
 size: medium
 proposed_by: bbugyi200.athena.sase-1yx.2.1.4.1.land
@@ -14,6 +15,11 @@ status: done
   [202612/gate_kill_guard.md](https://github.com/sase-org/sase--plans/blob/main/202612/gate_kill_guard.md)
 - **BEAD:**
   [sase-1yx.2.1.4.1](https://github.com/sase-org/sase--beads/blob/main/pages/sase-1yx/sase-1yx.2.1.4.1.md)
+- **AGENTS:**
+  - [bbugyi200.athena.sase-1yx.2.1.4.1.land](https://github.com/sase-org/sase--agents/blob/main/sessions/bbugyi200.athena.sase-1yx.2.1.4.1.land.md)
+- **COMMITS:**
+  - [6eef040](https://github.com/sase-org/sase--plans/commit/6eef040d9cfb2f236de11e215080f46f01ef898e)
+    — docs(plan): mark gate kill guard plan complete
 
 # Finish gate kill protection and land sase-1yx.2.1.4.1
 
