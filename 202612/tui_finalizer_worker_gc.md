@@ -1,15 +1,13 @@
 ---
 tier: tale
 title: Release the prompt finalizer worker before the next refresh
-goal:
-  Prevent pooled threads from retaining completed finalizer results and verify the fix
-  under eight-worker xdist load.
+goal: Prevent pooled threads from retaining completed finalizer results and verify
+  the fix under eight-worker xdist load.
 size: medium
 proposed_by: bbugyi200.athena.sase-1zk.5
 proposed_with: codex/gpt-6.3-astra
 bead: sase-1zk.5
-create_time: 2026-12-16 15:08:05
-status: wip
+status: done
 ---
 
 - **PARENT:**
