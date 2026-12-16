@@ -1,15 +1,13 @@
 ---
 tier: tale
 title: Prevent temp file collisions in four atomic writers
-goal:
-  Concurrent SDD, checkpoint, declaration and file-hook saves each publish complete JSON
-  without collisions, and lint rejects new copies.
+goal: Concurrent SDD, checkpoint, declaration and file-hook saves each publish complete
+  JSON without collisions, and lint rejects new copies.
 size: medium
 proposed_by: bbugyi200.athena.sase-1zk.8
 proposed_with: codex/gpt-6.3-astra
 bead: sase-1zk.8
-create_time: 2026-12-16 18:11:51
-status: wip
+status: done
 ---
 
 - **PARENT:**
