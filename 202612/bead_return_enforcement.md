@@ -1,63 +1,57 @@
 ---
 tier: epic
 title: Record bead returns and enforce them before completion
-goal:
-  Workers can record a return and fix a missing one before a done close or a staged
+goal: Workers can record a return and fix a missing one before a done close or a staged
   completion is accepted.
 parent_bead: sase-1yx.6.1.7
 phases:
-  - id: core-update
-    title: Enforce the return contract on status updates in sase-core
-    depends_on: []
-    description:
-      "core-update: guard every transition to a done close in the locked Rust update
-      mutation, verify evidence syntax on new returns and test atomic refusal and
-      exemptions."
-    size: medium
-  - id: return-command
-    title: Record and display returns through the SASE CLI and Python API
-    depends_on:
-      - core-update
-    description:
-      "return-command: advance the core pin, expose return and stamp on reads, add the
-      attributed return mutation and CLI, and document and test the round trip."
-    size: medium
-  - id: task-close
-    title: Stamp plugin and CLI tasks and teach workers how to fix a refused close
-    depends_on:
-      - return-command
-    description:
-      "task-close: stamp the resolved close policy on every typed create, propagate
-      direct close refusals with exit 2, and prove clean-tree, delegated and exempt
-      closes on temporary stores."
-    size: medium
-  - id: preaccept
-    title: Check the live bead before final submit and prepare
-    depends_on:
-      - task-close
-    description:
-      "preaccept: share a trusted read of bead status and return facts, feed Rust at
-      submission and before sealing, and prove refusal and retry on both paths."
-    size: medium
-  - id: recovery
-    title: Carry the return check through commit and checkpoint recovery
-    depends_on:
-      - preaccept
-    description:
-      "recovery: use the same facts for stitch actions and prove a checkpoint-resumed
-      close refusal reaches Failed without consuming the step or disturbing failed-close
-      recovery."
-    size: medium
+- id: core-update
+  title: Enforce the return contract on status updates in sase-core
+  depends_on: []
+  description: 'core-update: guard every transition to a done close in the locked
+    Rust update mutation, verify evidence syntax on new returns and test atomic refusal
+    and exemptions.'
+  size: medium
+- id: return-command
+  title: Record and display returns through the SASE CLI and Python API
+  depends_on:
+  - core-update
+  description: 'return-command: advance the core pin, expose return and stamp on reads,
+    add the attributed return mutation and CLI, and document and test the round trip.'
+  size: medium
+- id: task-close
+  title: Stamp plugin and CLI tasks and teach workers how to fix a refused close
+  depends_on:
+  - return-command
+  description: 'task-close: stamp the resolved close policy on every typed create,
+    propagate direct close refusals with exit 2, and prove clean-tree, delegated and
+    exempt closes on temporary stores.'
+  size: medium
+- id: preaccept
+  title: Check the live bead before final submit and prepare
+  depends_on:
+  - task-close
+  description: 'preaccept: share a trusted read of bead status and return facts, feed
+    Rust at submission and before sealing, and prove refusal and retry on both paths.'
+  size: medium
+- id: recovery
+  title: Carry the return check through commit and checkpoint recovery
+  depends_on:
+  - preaccept
+  description: 'recovery: use the same facts for stitch actions and prove a checkpoint-resumed
+    close refusal reaches Failed without consuming the step or disturbing failed-close
+    recovery.'
+  size: medium
 proposed_by: bbugyi200.athena.sase-1yx.6.1.7
 proposed_with: codex/gpt-6.3-astra
 create_time: 2026-12-16 12:20:25
 status: wip
+bead_id: sase-1yx.6.1.7.1
 ---
 
-- **PROMPT:**
-  [prompts/202612/bead_return_enforcement.md](https://github.com/sase-org/sase--agents/blob/main/prompts/202612/bead_return_enforcement.md)
-- **PARENT:**
-  [202612/bob_loop_epic3_enforcement.md](https://github.com/sase-org/sase--plans/blob/main/202612/bob_loop_epic3_enforcement.md)
+- **PROMPT:** [prompts/202612/bead_return_enforcement.md](https://github.com/sase-org/sase--agents/blob/main/prompts/202612/bead_return_enforcement.md)
+- **PARENT:** [202612/bob_loop_epic3_enforcement.md](https://github.com/sase-org/sase--plans/blob/main/202612/bob_loop_epic3_enforcement.md)
+- **BEAD:** [sase-1yx.6.1.7.1](https://github.com/sase-org/sase--beads/blob/main/pages/sase-1yx/sase-1yx.6.1.7.1.md)
 
 # Record bead returns and enforce them before completion
 
