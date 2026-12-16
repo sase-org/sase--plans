@@ -2,9 +2,10 @@
 tier: tale
 size: medium
 title: Finish the expected-commit policy, then close epic sase-1yu
-goal: A commit-expected chain that dies at a gate settles as a visible, typed outcome.
-  A clean agent that stages a monitor with no follow-up sees the advisory before it
-  ends. Epic sase-1yu is then closed.
+goal:
+  A commit-expected chain that dies at a gate settles as a visible, typed outcome. A
+  clean agent that stages a monitor with no follow-up sees the advisory before it ends.
+  Epic sase-1yu is then closed.
 proposed_by: bbugyi200.athena.sase-1yu.land
 proposed_with: claude/opus
 bead: sase-1yu
@@ -15,6 +16,11 @@ status: done
   [202612/expected_commit_policy.md](https://github.com/sase-org/sase--plans/blob/main/202612/expected_commit_policy.md)
 - **BEAD:**
   [sase-1yu](https://github.com/sase-org/sase--beads/blob/main/pages/sase-1yu/README.md)
+- **AGENTS:**
+  - [bbugyi200.athena.sase-1yu.land](https://github.com/sase-org/sase--agents/blob/main/sessions/bbugyi200.athena.sase-1yu.land.md)
+- **COMMITS:**
+  - [1ba03c6](https://github.com/sase-org/sase--plans/commit/1ba03c6f594f5803983f79c23426588572ce09a6)
+    — chore(plans): mark expected_commit_policy epic plan done
 
 # Finish the expected-commit policy, then close epic sase-1yu
 
