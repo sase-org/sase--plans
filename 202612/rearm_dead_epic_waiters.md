@@ -55,7 +55,7 @@ proposed_with: claude/opus
 parent_bead: sase-1yx.2.1.1
 decided_by: auto
 create_time: 2026-12-15 17:46:28
-status: wip
+status: done
 bead_id: sase-1yx.2.1.1.1
 ---
 
