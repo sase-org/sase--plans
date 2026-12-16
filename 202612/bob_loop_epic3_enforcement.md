@@ -1,148 +1,127 @@
 ---
 tier: epic
-title:
-  "Bob loop epic 3 · enforcement: approved launch, the return contract, honest Review,
-  Agent Card actions"
-goal:
-  "#agent launches with no per-launch gate under caps Bryan controls, a close without a
-  return is refused while the worker is alive, Review appears only after host
-  completion, and the Agent Card can accept, request changes and drop; everything lands
-  inert until rollout-3"
+title: 'Bob loop epic 3 · enforcement: approved launch, the return contract, honest
+  Review, Agent Card actions'
+goal: '#agent launches with no per-launch gate under caps Bryan controls, a close
+  without a return is refused while the worker is alive, Review appears only after
+  host completion, and the Agent Card can accept, request changes and drop; everything
+  lands inert until rollout-3'
 phases:
-  - id: launch-blockers
-    title: sase-core + sase · refuse blocked task beads on every launch surface
-    depends_on: []
-    size: medium
-    description:
-      "launch-blockers: expose the core active-blocker computation through sase_core_rs
-      and refuse a task bead with an open dependency in sase bead work, the launch
-      submitter, the TUI and TaskTriage, with one teaching message."
-  - id: core-admission
-    title:
-      sase-core · approved-launch grants, the host-local journal, and the admission
-      evaluator
-    depends_on: []
-    size: medium
-    description:
-      "core-admission: add the approved-launch domain in sase-core: grant and
-      source-report wires, a host-local sqlite journal with idempotent (project,
-      request) reservations, and a pure admission evaluator with typed hold reasons,
-      plus PyO3 bindings."
-  - id: core-return
-    title: sase-core · the bead return record and close.require_evidence
-    depends_on: []
-    size: medium
-    description:
-      "core-return: add the bead return record, the task-type close.require_evidence
-      policy stamped on the bead at create, done-close refusal without a return on every
-      close path including the cascade, and return facts in the finalizer bead decision."
-  - id: host-completion
-    title: sase-core + sase · one host-completion verdict plugins can read
-    depends_on: []
-    size: medium
-    description:
-      "host-completion: compute one verdict per named agent session in sase-core
-      (running, needs you, settled, finalizer failed, failed, unknown) from host
-      records, following staged-handoff successors, and expose it as a stable sase
-      Python API."
-  - id: bob-verbs
-    title:
-      bob-cli · human-only accept, drop and redo verbs, redo claims, sparse size and
-      visibility keys
-    depends_on: []
-    size: medium
-    description:
-      "bob-verbs: add bob agents accept (settles the task through the task-complete
-      engine), drop and redo, all refused under an agent signature and idempotent on
-      exact retry, plus an additive redo claim and sparse size and visibility keys."
-  - id: sase-admission
-    title:
-      sase · approved_launch beta flag, admission on the TaskTriage tick, grant and
-      source-report API, CLI
-    depends_on:
-      - core-admission
-      - launch-blockers
-    size: medium
-    description:
-      "sase-admission: create the approved_launch beta flag, run admission on the
-      TaskTriage tick, add the agent-refusing grant and source-report Python API and the
-      sase bead approved-launch CLI, document it, and move the core pin."
-  - id: sase-return
-    title:
-      sase · sase bead return and pre-acceptance return validation on every close path
-    depends_on:
-      - core-return
-    size: large
-    description:
-      "sase-return: add sase bead return, validate the return before sase final submit
-      and prepare accept a close, and prove the commit, no-code, staged-handoff,
-      delegated-land and recovery paths refuse a done-close without a return."
-  - id: card-actions
-    title:
-      bob-plugins · Agent Card Accept & close, Request changes and Drop behind an off
-      switch
-    depends_on:
-      - bob-verbs
-    size: medium
-    description:
-      "card-actions: add keyboard-first Accept & close, Request changes (feedback modal
-      showing the destination and its visibility) and Drop to the Agent Card through the
-      new bob verbs, with coalesced double presses, behind an off-by-default switch."
-  - id: bridge-returns
-    title:
-      sase-bob · the return contract and Review only after host completion, behind
-      enforcement.enabled
-    depends_on:
-      - sase-return
-      - host-completion
-    size: medium
-    description:
-      "bridge-returns: behind a default-off bob_sase.enforcement.enabled key, declare
-      close.require_evidence on the bob type, tell workers to run sase bead return, and
-      map notes from the host-completion verdict and the bead return."
-  - id: bridge-authority
-    title:
-      sase-bob · approved-launch authority, source reports, and the one-time handoff
-      command and runbook
-    depends_on:
-      - sase-admission
-      - bridge-returns
-    size: large
-    description:
-      "bridge-authority: add a ledger-held launch authority (gate by default), grant
-      instead of gating under approved, report intake and backlog to core each tick, and
-      ship sase bob dispatch handoff with a runbook and replay tests."
-  - id: bridge-actions
-    title: sase-bob · react to accept, drop and redo, and mint derives-from generations
-    depends_on:
-      - bob-verbs
-      - bridge-authority
-    size: medium
-    description:
-      "bridge-actions: settle the ledger from accepted and dropped notes, mint
-      generation N+1 from a redo request with the feedback as inert data and a
-      derives-from link, and write the size and visibility keys."
-  - id: prove
-    title: sase-bob e2e · exit proofs across repos with real bob and real sase
-    depends_on:
-      - bridge-actions
-      - card-actions
-    size: large
-    description:
-      "prove: prove no close without a return, no false Review on finalizer failure, one
-      launch authority under replay, and redo history on fixture vaults with a real bob
-      and source sase, and extend the privacy sentinels."
+- id: launch-blockers
+  title: sase-core + sase · refuse blocked task beads on every launch surface
+  depends_on: []
+  size: medium
+  description: 'launch-blockers: expose the core active-blocker computation through
+    sase_core_rs and refuse a task bead with an open dependency in sase bead work,
+    the launch submitter, the TUI and TaskTriage, with one teaching message.'
+- id: core-admission
+  title: sase-core · approved-launch grants, the host-local journal, and the admission
+    evaluator
+  depends_on: []
+  size: medium
+  description: 'core-admission: add the approved-launch domain in sase-core: grant
+    and source-report wires, a host-local sqlite journal with idempotent (project,
+    request) reservations, and a pure admission evaluator with typed hold reasons,
+    plus PyO3 bindings.'
+- id: core-return
+  title: sase-core · the bead return record and close.require_evidence
+  depends_on: []
+  size: medium
+  description: 'core-return: add the bead return record, the task-type close.require_evidence
+    policy stamped on the bead at create, done-close refusal without a return on every
+    close path including the cascade, and return facts in the finalizer bead decision.'
+- id: host-completion
+  title: sase-core + sase · one host-completion verdict plugins can read
+  depends_on: []
+  size: medium
+  description: 'host-completion: compute one verdict per named agent session in sase-core
+    (running, needs you, settled, finalizer failed, failed, unknown) from host records,
+    following staged-handoff successors, and expose it as a stable sase Python API.'
+- id: bob-verbs
+  title: bob-cli · human-only accept, drop and redo verbs, redo claims, sparse size
+    and visibility keys
+  depends_on: []
+  size: medium
+  description: 'bob-verbs: add bob agents accept (settles the task through the task-complete
+    engine), drop and redo, all refused under an agent signature and idempotent on
+    exact retry, plus an additive redo claim and sparse size and visibility keys.'
+- id: sase-admission
+  title: sase · approved_launch beta flag, admission on the TaskTriage tick, grant
+    and source-report API, CLI
+  depends_on:
+  - core-admission
+  - launch-blockers
+  size: medium
+  description: 'sase-admission: create the approved_launch beta flag, run admission
+    on the TaskTriage tick, add the agent-refusing grant and source-report Python
+    API and the sase bead approved-launch CLI, document it, and move the core pin.'
+- id: sase-return
+  title: sase · sase bead return and pre-acceptance return validation on every close
+    path
+  depends_on:
+  - core-return
+  size: large
+  description: 'sase-return: add sase bead return, validate the return before sase
+    final submit and prepare accept a close, and prove the commit, no-code, staged-handoff,
+    delegated-land and recovery paths refuse a done-close without a return.'
+- id: card-actions
+  title: bob-plugins · Agent Card Accept & close, Request changes and Drop behind
+    an off switch
+  depends_on:
+  - bob-verbs
+  size: medium
+  description: 'card-actions: add keyboard-first Accept & close, Request changes (feedback
+    modal showing the destination and its visibility) and Drop to the Agent Card through
+    the new bob verbs, with coalesced double presses, behind an off-by-default switch.'
+- id: bridge-returns
+  title: sase-bob · the return contract and Review only after host completion, behind
+    enforcement.enabled
+  depends_on:
+  - sase-return
+  - host-completion
+  size: medium
+  description: 'bridge-returns: behind a default-off bob_sase.enforcement.enabled
+    key, declare close.require_evidence on the bob type, tell workers to run sase
+    bead return, and map notes from the host-completion verdict and the bead return.'
+- id: bridge-authority
+  title: sase-bob · approved-launch authority, source reports, and the one-time handoff
+    command and runbook
+  depends_on:
+  - sase-admission
+  - bridge-returns
+  size: large
+  description: 'bridge-authority: add a ledger-held launch authority (gate by default),
+    grant instead of gating under approved, report intake and backlog to core each
+    tick, and ship sase bob dispatch handoff with a runbook and replay tests.'
+- id: bridge-actions
+  title: sase-bob · react to accept, drop and redo, and mint derives-from generations
+  depends_on:
+  - bob-verbs
+  - bridge-authority
+  size: medium
+  description: 'bridge-actions: settle the ledger from accepted and dropped notes,
+    mint generation N+1 from a redo request with the feedback as inert data and a
+    derives-from link, and write the size and visibility keys.'
+- id: prove
+  title: sase-bob e2e · exit proofs across repos with real bob and real sase
+  depends_on:
+  - bridge-actions
+  - card-actions
+  size: large
+  description: 'prove: prove no close without a return, no false Review on finalizer
+    failure, one launch authority under replay, and redo history on fixture vaults
+    with a real bob and source sase, and extend the privacy sentinels.'
 proposed_by: bbugyi200.athena.sase-1yx.6
 proposed_with: claude/opus
 parent_bead: sase-1yx.6
 create_time: 2026-12-16 10:48:32
 status: wip
+bead_id: sase-1yx.6.1
 ---
 
-- **PROMPT:**
-  [prompts/202612/bob_loop_epic3_enforcement.md](https://github.com/sase-org/sase--agents/blob/main/prompts/202612/bob_loop_epic3_enforcement.md)
-- **PARENT:**
-  [202612/bob_loop_umbrella.md](https://github.com/sase-org/sase--plans/blob/main/202612/bob_loop_umbrella.md)
+- **PROMPT:** [prompts/202612/bob_loop_epic3_enforcement.md](https://github.com/sase-org/sase--agents/blob/main/prompts/202612/bob_loop_epic3_enforcement.md)
+- **PARENT:** [202612/bob_loop_umbrella.md](https://github.com/sase-org/sase--plans/blob/main/202612/bob_loop_umbrella.md)
+- **BEAD:** [sase-1yx.6.1](https://github.com/sase-org/sase--beads/blob/main/pages/sase-1yx/sase-1yx.6.1.md)
 
 # Bob loop epic 3 · enforcement
 
