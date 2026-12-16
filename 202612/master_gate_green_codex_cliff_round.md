@@ -1,173 +1,152 @@
 ---
 tier: epic
-title:
-  "High-impact task bead round: Master Gate green, Codex cliff, and silent-loss fixes"
-goal: "Master Gate passes on push again, the Codex catalog survives the 2026-12-23 model
-  retirement, the two top check-lane flakes and triage starvation stop burning agent
-  time, human decisions and concurrent writes are no longer silently lost, and Full CI
-  visual-test is green. The epic lander verifies every fix and closes 15 task beads,
-  plus up to 6 already-fixed hygiene beads.
+title: 'High-impact task bead round: Master Gate green, Codex cliff, and silent-loss
+  fixes'
+goal: 'Master Gate passes on push again, the Codex catalog survives the 2026-12-23
+  model retirement, the two top check-lane flakes and triage starvation stop burning
+  agent time, human decisions and concurrent writes are no longer silently lost, and
+  Full CI visual-test is green. The epic lander verifies every fix and closes 15 task
+  beads, plus up to 6 already-fixed hygiene beads.
 
-  "
+  '
 decisions:
   gate_omitted_timeout:
-    ask:
-      Should a turn-backed gate that omits gate_timeout_seconds wait until answered (no
-      24 h default)?
+    ask: Should a turn-backed gate that omits gate_timeout_seconds wait until answered
+      (no 24 h default)?
     choices:
-      wait_forever:
-        Omitted timeout stores None and waits; explicit timeouts and sudo's 1-day window
-        stay
-      document_24h:
-        Keep the 24 h default; /sase_gate skill and gate docs state it and how to extend
-        it
+      wait_forever: Omitted timeout stores None and waits; explicit timeouts and sudo's
+        1-day window stay
+      document_24h: Keep the 24 h default; /sase_gate skill and gate docs state it
+        and how to extend it
     default: wait_forever
-    why:
-      Matches the /sase_gate contract and decisions:gates-never-block; sase-1z6 accepts
-      either fix
+    why: Matches the /sase_gate contract and decisions:gates-never-block; sase-1z6
+      accepts either fix
     answer: wait_forever
   v2_fix_shape:
     ask: Should sase-1v2 be fixed by breaking the Textual worker pin at its source?
     choices:
-      source_first:
-        Break the active_worker pin; type-specific GC exclusion only if pin is proven
-        Textual's
-      exclusion_ok:
-        Allow a documented type-specific _sase_garbage exclusion as the first fix
+      source_first: Break the active_worker pin; type-specific GC exclusion only if
+        pin is proven Textual's
+      exclusion_ok: Allow a documented type-specific _sase_garbage exclusion as the
+        first fix
     default: source_first
-    why:
-      Wider drain waits already failed (sase-1vb.4); an exclusion first could hide a
-      real sase leak
+    why: Wider drain waits already failed (sase-1vb.4); an exclusion first could hide
+      a real sase leak
     answer: source_first
   yj_writer_scope:
-    ask:
-      Should phase 8 fix only the four named atomic writers and file the ~41-writer long
-      tail?
+    ask: Should phase 8 fix only the four named atomic writers and file the ~41-writer
+      long tail?
     choices:
-      four_writers:
-        Fix the four writers plus a lint guard; the lander files a long-tail follow-up
-        bead
-      all_writers:
-        Migrate every copied atomic writer now; phase 8 likely becomes an epic of its
-        own
+      four_writers: Fix the four writers plus a lint guard; the lander files a long-tail
+        follow-up bead
+      all_writers: Migrate every copied atomic writer now; phase 8 likely becomes
+        an epic of its own
     default: four_writers
-    why:
-      Keeps the one data-loss phase bounded; the four named writers carry the measured
+    why: Keeps the one data-loss phase bounded; the four named writers carry the measured
       loss
     answer: four_writers
   ci_dep_float:
-    ask:
-      Should CI keep floating dev deps while the tests are fixed to support both xdist
-      versions?
+    ask: Should CI keep floating dev deps while the tests are fixed to support both
+      xdist versions?
     choices:
-      tests_only:
-        Fix tests for xdist 3.8 and 3.9; the lander files a bead on installing CI from
-        uv.lock
-      pin_ci_now: Also switch CI installs to uv.lock in phase 1; touches workflow files
+      tests_only: Fix tests for xdist 3.8 and 3.9; the lander files a bead on installing
+        CI from uv.lock
+      pin_ci_now: Also switch CI installs to uv.lock in phase 1; touches workflow
+        files
     default: tests_only
-    why:
-      The red gate needs the test fix either way; CI install changes deserve their own
-      review
+    why: The red gate needs the test fix either way; CI install changes deserve their
+      own review
     answer: tests_only
   w5_closure:
-    ask:
-      Should the lander close sase-1w5 with a note on its remaining ~1-year date bomb?
+    ask: Should the lander close sase-1w5 with a note on its remaining ~1-year date
+      bomb?
     choices:
-      close_with_note:
-        Close; the note records the 2027-12-01 expiry and the 2026-12-01 reject-test
-        literal
-      leave_open:
-        Leave open because the date bump is the workaround the bead said not to use
+      close_with_note: Close; the note records the 2027-12-01 expiry and the 2026-12-01
+        reject-test literal
+      leave_open: Leave open because the date bump is the workaround the bead said
+        not to use
     default: close_with_note
     why: The bead no longer fails CI; the note keeps the residual risk visible
     answer: close_with_note
 phases:
-  - id: ci-reds
-    title: Remove every deterministic Master Gate red
-    depends_on: []
-    size: small
-    description:
-      "ci-reds: test-side fixes for sase-1xs (xdist 3.9 group_names), sase-1xt (3.12
-      argparse help), sase-1yg (3.12 closed-stdin communicate), and sase-1w6 (overlong
-      AF_UNIX path)."
-  - id: order-leak
-    title: Stop the sase_subdir monkeypatch leaking into typed launches
-    depends_on:
-      - ci-reds
-    size: medium
-    description:
-      "order-leak: fix sase-1vj, where the hijack-recover Flow patch of
-      paths.sase_subdir is captured by module-level importers, with a regression test in
-      the failing order."
-  - id: codex-catalog
-    title: Reconcile the Codex catalog before the 2026-12-23 retirement
-    depends_on:
-      - order-leak
-    size: medium
-    description:
-      "codex-catalog: sase-1yr and sase-1l0 — add the live gpt-6.x models, drop the
-      retiring gpt-5.6-sol/terra, move fixtures and docs, and re-point codex tiers.small
-      off codex-mini-latest."
-  - id: triage-owners
-    title: Triage names the owning bead under load
-    depends_on:
-      - codex-catalog
-    size: medium
-    description:
-      "triage-owners: sase-1zd gives owner-candidate lookup its own budget or runs
-      gatherers concurrently; sase-1yt adds bob-sase-* to the tmp-leak guard."
-  - id: tui-gc-flake
-    title: Break the Textual worker pin behind the TUI GC flakes
-    depends_on:
-      - triage-owners
-    size: large
-    description:
-      "tui-gc-flake: fix sase-1v2 at the active_worker ContextVar pin, fix sase-1vx too
-      only if it shares the root cause, and prove it with a loaded xdist repeat loop."
-  - id: worker-sigterm
-    title: Service-host registry test never kills its xdist worker
-    depends_on:
-      - tui-gc-flake
-    size: small
-    description:
-      "worker-sigterm: fix sase-1vm so _stopper only signals an armed host and a timeout
-      fails as a normal assertion; stress under -n 8."
-  - id: gate-decisions
-    title: No silently lost human decisions
-    depends_on:
-      - worker-sigterm
-    size: medium
-    description:
-      "gate-decisions: sase-1z6 omitted-timeout semantics for turn-backed gates, and
-      sase-1xd bounded retry plus inbox fallback when escalation gate creation fails
-      once."
-  - id: atomic-writers
-    title: Unique temp names for the four colliding atomic writers
-    depends_on:
-      - gate-decisions
-    size: large
-    description:
-      "atomic-writers: sase-1yj moves the four fixed- or PID-named writers onto the
-      shared unique-temp atomic writer, adds multi-process and multi-thread stress
-      tests, and guards against new copies."
-  - id: visual-monitor-turn
-    title: Restore the MONITOR TURN heading in the Full CI visual test
-    depends_on:
-      - atomic-writers
-    size: large
-    description:
-      "visual-monitor-turn: sase-1yf — bisect to the first bad commit, fix a real
-      regression in code or recapture the golden only when the change was intended."
+- id: ci-reds
+  title: Remove every deterministic Master Gate red
+  depends_on: []
+  size: small
+  description: 'ci-reds: test-side fixes for sase-1xs (xdist 3.9 group_names), sase-1xt
+    (3.12 argparse help), sase-1yg (3.12 closed-stdin communicate), and sase-1w6 (overlong
+    AF_UNIX path).'
+- id: order-leak
+  title: Stop the sase_subdir monkeypatch leaking into typed launches
+  depends_on:
+  - ci-reds
+  size: medium
+  description: 'order-leak: fix sase-1vj, where the hijack-recover Flow patch of paths.sase_subdir
+    is captured by module-level importers, with a regression test in the failing order.'
+- id: codex-catalog
+  title: Reconcile the Codex catalog before the 2026-12-23 retirement
+  depends_on:
+  - order-leak
+  size: medium
+  description: 'codex-catalog: sase-1yr and sase-1l0 — add the live gpt-6.x models,
+    drop the retiring gpt-5.6-sol/terra, move fixtures and docs, and re-point codex
+    tiers.small off codex-mini-latest.'
+- id: triage-owners
+  title: Triage names the owning bead under load
+  depends_on:
+  - codex-catalog
+  size: medium
+  description: 'triage-owners: sase-1zd gives owner-candidate lookup its own budget
+    or runs gatherers concurrently; sase-1yt adds bob-sase-* to the tmp-leak guard.'
+- id: tui-gc-flake
+  title: Break the Textual worker pin behind the TUI GC flakes
+  depends_on:
+  - triage-owners
+  size: large
+  description: 'tui-gc-flake: fix sase-1v2 at the active_worker ContextVar pin, fix
+    sase-1vx too only if it shares the root cause, and prove it with a loaded xdist
+    repeat loop.'
+- id: worker-sigterm
+  title: Service-host registry test never kills its xdist worker
+  depends_on:
+  - tui-gc-flake
+  size: small
+  description: 'worker-sigterm: fix sase-1vm so _stopper only signals an armed host
+    and a timeout fails as a normal assertion; stress under -n 8.'
+- id: gate-decisions
+  title: No silently lost human decisions
+  depends_on:
+  - worker-sigterm
+  size: medium
+  description: 'gate-decisions: sase-1z6 omitted-timeout semantics for turn-backed
+    gates, and sase-1xd bounded retry plus inbox fallback when escalation gate creation
+    fails once.'
+- id: atomic-writers
+  title: Unique temp names for the four colliding atomic writers
+  depends_on:
+  - gate-decisions
+  size: large
+  description: 'atomic-writers: sase-1yj moves the four fixed- or PID-named writers
+    onto the shared unique-temp atomic writer, adds multi-process and multi-thread
+    stress tests, and guards against new copies.'
+- id: visual-monitor-turn
+  title: Restore the MONITOR TURN heading in the Full CI visual test
+  depends_on:
+  - atomic-writers
+  size: large
+  description: 'visual-monitor-turn: sase-1yf — bisect to the first bad commit, fix
+    a real regression in code or recapture the golden only when the change was intended.'
 proposed_by: bbugyi200.athena.research.6y.plan
 proposed_with: claude/opus
 decided_by: reviewer
 decided_via: tui
 create_time: 2026-12-16 10:36:55
 status: wip
+bead_id: sase-1zk
 ---
 
-- **PROMPT:**
-  [prompts/202612/master_gate_green_codex_cliff_round.md](https://github.com/sase-org/sase--agents/blob/main/prompts/202612/master_gate_green_codex_cliff_round.md)
+- **PROMPT:** [prompts/202612/master_gate_green_codex_cliff_round.md](https://github.com/sase-org/sase--agents/blob/main/prompts/202612/master_gate_green_codex_cliff_round.md)
+- **BEAD:** [sase-1zk](https://github.com/sase-org/sase--beads/blob/main/pages/sase-1zk/README.md)
 
 <!-- sase:links:start -->
 
