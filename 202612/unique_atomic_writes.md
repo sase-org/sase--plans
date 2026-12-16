@@ -1,8 +1,9 @@
 ---
 tier: tale
 title: Prevent temp file collisions in four atomic writers
-goal: Concurrent SDD, checkpoint, declaration and file-hook saves each publish complete
-  JSON without collisions, and lint rejects new copies.
+goal:
+  Concurrent SDD, checkpoint, declaration and file-hook saves each publish complete JSON
+  without collisions, and lint rejects new copies.
 size: medium
 proposed_by: bbugyi200.athena.sase-1zk.8
 proposed_with: codex/gpt-6.3-astra
@@ -14,6 +15,11 @@ status: done
   [202612/master_gate_green_codex_cliff_round.md](https://github.com/sase-org/sase--plans/blob/main/202612/master_gate_green_codex_cliff_round.md)
 - **BEAD:**
   [sase-1zk.8](https://github.com/sase-org/sase--beads/blob/main/pages/sase-1zk/sase-1zk.8.md)
+- **AGENTS:**
+  - [bbugyi200.athena.sase-1zk.8](https://github.com/sase-org/sase--agents/blob/main/sessions/bbugyi200.athena.sase-1zk.8.md)
+- **COMMITS:**
+  - [e70e3e9](https://github.com/sase-org/sase/commit/e70e3e933547e4eecaf2ec50ba43072dc8e1e37a)
+    — feat(atomic): give each concurrent writer its own temp file
 
 # Give each concurrent write its own temporary file
 
