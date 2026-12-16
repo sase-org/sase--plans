@@ -1,0 +1,100 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "gate_omitted_timeout",
+      "kind": "choice",
+      "ask": "Should a turn-backed gate that omits gate_timeout_seconds wait until answered (no 24 h default)?",
+      "why": "Matches the /sase_gate contract and decisions:gates-never-block; sase-1z6 accepts either fix",
+      "choices": [
+        {
+          "key": "wait_forever",
+          "label": "Omitted timeout stores None and waits; explicit timeouts and sudo's 1-day window stay"
+        },
+        {
+          "key": "document_24h",
+          "label": "Keep the 24 h default; /sase_gate skill and gate docs state it and how to extend it"
+        }
+      ],
+      "default": "wait_forever",
+      "effective_default": "wait_forever",
+      "requested_verified": false
+    },
+    {
+      "id": "v2_fix_shape",
+      "kind": "choice",
+      "ask": "Should sase-1v2 be fixed by breaking the Textual worker pin at its source?",
+      "why": "Wider drain waits already failed (sase-1vb.4); an exclusion first could hide a real sase leak",
+      "choices": [
+        {
+          "key": "source_first",
+          "label": "Break the active_worker pin; type-specific GC exclusion only if pin is proven Textual's"
+        },
+        {
+          "key": "exclusion_ok",
+          "label": "Allow a documented type-specific _sase_garbage exclusion as the first fix"
+        }
+      ],
+      "default": "source_first",
+      "effective_default": "source_first",
+      "requested_verified": false
+    },
+    {
+      "id": "yj_writer_scope",
+      "kind": "choice",
+      "ask": "Should phase 8 fix only the four named atomic writers and file the ~41-writer long tail?",
+      "why": "Keeps the one data-loss phase bounded; the four named writers carry the measured loss",
+      "choices": [
+        {
+          "key": "four_writers",
+          "label": "Fix the four writers plus a lint guard; the lander files a long-tail follow-up bead"
+        },
+        {
+          "key": "all_writers",
+          "label": "Migrate every copied atomic writer now; phase 8 likely becomes an epic of its own"
+        }
+      ],
+      "default": "four_writers",
+      "effective_default": "four_writers",
+      "requested_verified": false
+    },
+    {
+      "id": "ci_dep_float",
+      "kind": "choice",
+      "ask": "Should CI keep floating dev deps while the tests are fixed to support both xdist versions?",
+      "why": "The red gate needs the test fix either way; CI install changes deserve their own review",
+      "choices": [
+        {
+          "key": "tests_only",
+          "label": "Fix tests for xdist 3.8 and 3.9; the lander files a bead on installing CI from uv.lock"
+        },
+        {
+          "key": "pin_ci_now",
+          "label": "Also switch CI installs to uv.lock in phase 1; touches workflow files"
+        }
+      ],
+      "default": "tests_only",
+      "effective_default": "tests_only",
+      "requested_verified": false
+    },
+    {
+      "id": "w5_closure",
+      "kind": "choice",
+      "ask": "Should the lander close sase-1w5 with a note on its remaining ~1-year date bomb?",
+      "why": "The bead no longer fails CI; the note keeps the residual risk visible",
+      "choices": [
+        {
+          "key": "close_with_note",
+          "label": "Close; the note records the 2027-12-01 expiry and the 2026-12-01 reject-test literal"
+        },
+        {
+          "key": "leave_open",
+          "label": "Leave open because the date bump is the workaround the bead said not to use"
+        }
+      ],
+      "default": "close_with_note",
+      "effective_default": "close_with_note",
+      "requested_verified": false
+    }
+  ]
+}
