@@ -1,8 +1,9 @@
 ---
 tier: tale
 title: Release the prompt finalizer worker before the next refresh
-goal: Prevent pooled threads from retaining completed finalizer results and verify
-  the fix under eight-worker xdist load.
+goal:
+  Prevent pooled threads from retaining completed finalizer results and verify the fix
+  under eight-worker xdist load.
 size: medium
 proposed_by: bbugyi200.athena.sase-1zk.5
 proposed_with: codex/gpt-6.3-astra
@@ -14,6 +15,11 @@ status: done
   [202612/master_gate_green_codex_cliff_round.md](https://github.com/sase-org/sase--plans/blob/main/202612/master_gate_green_codex_cliff_round.md)
 - **BEAD:**
   [sase-1zk.5](https://github.com/sase-org/sase--beads/blob/main/pages/sase-1zk/sase-1zk.5.md)
+- **AGENTS:**
+  - [bbugyi200.athena.sase-1zk.5](https://github.com/sase-org/sase--agents/blob/main/sessions/bbugyi200.athena.sase-1zk.5.md)
+- **COMMITS:**
+  - [e5950cc](https://github.com/sase-org/sase/commit/e5950cc8bd9a404a09aa1eda6f0a02826e0b5d83)
+    — fix(tui): release prompt-finalizers worker from the pool thread
 
 # Release the prompt finalizer worker before the next refresh
 
