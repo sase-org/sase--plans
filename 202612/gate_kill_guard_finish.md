@@ -1,15 +1,13 @@
 ---
 tier: tale
 title: Finish gate kill protection and land sase-1yx.2.1.4.1
-goal:
-  Keep gate decisions and their follow-ups alive through unrelated kills, preserve
+goal: Keep gate decisions and their follow-ups alive through unrelated kills, preserve
   skipped rows and close the epic and its parent phase.
 size: medium
 proposed_by: bbugyi200.athena.sase-1yx.2.1.4.1.land
 proposed_with: codex/gpt-6.3-astra
 bead: sase-1yx.2.1.4.1
-create_time: 2026-12-16 08:10:44
-status: wip
+status: done
 ---
 
 - **PARENT:**
