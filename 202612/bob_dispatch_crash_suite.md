@@ -1,9 +1,10 @@
 ---
 tier: tale
 title: Test Bob dispatch recovery, privacy and tag-to-link timing
-goal: Prove one bead and one worker per approved request across all twelve cases,
-  zero cross-task claims or private sentinel leaks, and links within 120 simulated
-  seconds using a debug Bob build.
+goal:
+  Prove one bead and one worker per approved request across all twelve cases, zero
+  cross-task claims or private sentinel leaks, and links within 120 simulated seconds
+  using a debug Bob build.
 size: medium
 proposed_by: bbugyi200.athena.sase-1yx.4.1.12
 proposed_with: codex/gpt-6.3-astra
@@ -15,6 +16,11 @@ status: done
   [202612/bob_loop_epic2_dispatch.md](https://github.com/sase-org/sase--plans/blob/main/202612/bob_loop_epic2_dispatch.md)
 - **BEAD:**
   [sase-1yx.4.1.12](https://github.com/sase-org/sase--beads/blob/main/pages/sase-1yx/sase-1yx.4.1.12.md)
+- **AGENTS:**
+  - [bbugyi200.athena.sase-1yx.4.1.12](https://github.com/sase-org/sase--agents/blob/main/sessions/bbugyi200.athena.sase-1yx.4.1.12.md)
+- **COMMITS:**
+  - [17aa3b6](https://github.com/bobs-org/sase-bob/commit/17aa3b65b73bfed5b208f927cabc0f59806bd963)
+    — test(dispatch): prove crash recovery against a real debug bob
 
 # Prove Bob dispatch recovers safely with a real debug build
 
