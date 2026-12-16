@@ -1,51 +1,47 @@
 ---
 tier: epic
 title: Gate kill guard · killing an agent row never kills a live gate turn
-goal:
-  No kill of an agent, session, clan, group, panel, or marked set signals a gate turn's
-  decision run, its option command, or the follow-up it launched; a running gate
-  decision stops only through its own gate row
+goal: No kill of an agent, session, clan, group, panel, or marked set signals a gate
+  turn's decision run, its option command, or the follow-up it launched; a running
+  gate decision stops only through its own gate row
 phases:
-  - id: process-guard
-    title: Gate-owned processes are immune to non-gate kills
-    depends_on: []
-    size: medium
-    description:
-      "process-guard: gate members stop inheriting the creator's scratch key, decision
-      runs and option commands carry a gate marker instead, and request_user_kill plus
-      terminate_agent_processes never signal a gate-owned process (or anything below it)
-      unless the kill targets that gate; sase agent kill of a gate member never signals
-      the creator."
-  - id: row-guard
-    title: TUI kill selection never targets a live gate decision
-    depends_on: []
-    size: medium
-    description:
-      "row-guard: a live ace-gate claim no longer becomes a hidden killable STARTING
-      row, and focused, panel, group, clan, marked, tribe, custom, and kill-all
-      selections skip gates with a running decision the way they skip active named
-      procs, without aborting the rest of the batch; pending gates still cancel."
-  - id: exit-proof
-    title: End-to-end proof, docs sweep, and DEV-CLOSE for dev-f
-    depends_on:
-      - process-guard
-      - row-guard
-    size: small
-    description:
-      "exit-proof: one real-process test kills the creator by every path while a fixture
-      decision run, its option command, and a parented follow-up are live, and all three
-      survive; then record DEV-CLOSE: dev-f on sase-1yx.2."
+- id: process-guard
+  title: Gate-owned processes are immune to non-gate kills
+  depends_on: []
+  size: medium
+  description: 'process-guard: gate members stop inheriting the creator''s scratch
+    key, decision runs and option commands carry a gate marker instead, and request_user_kill
+    plus terminate_agent_processes never signal a gate-owned process (or anything
+    below it) unless the kill targets that gate; sase agent kill of a gate member
+    never signals the creator.'
+- id: row-guard
+  title: TUI kill selection never targets a live gate decision
+  depends_on: []
+  size: medium
+  description: 'row-guard: a live ace-gate claim no longer becomes a hidden killable
+    STARTING row, and focused, panel, group, clan, marked, tribe, custom, and kill-all
+    selections skip gates with a running decision the way they skip active named procs,
+    without aborting the rest of the batch; pending gates still cancel.'
+- id: exit-proof
+  title: End-to-end proof, docs sweep, and DEV-CLOSE for dev-f
+  depends_on:
+  - process-guard
+  - row-guard
+  size: small
+  description: 'exit-proof: one real-process test kills the creator by every path
+    while a fixture decision run, its option command, and a parented follow-up are
+    live, and all three survive; then record DEV-CLOSE: dev-f on sase-1yx.2.'
 proposed_by: bbugyi200.athena.sase-1yx.2.1.4
 proposed_with: claude/opus
 parent_bead: sase-1yx.2.1.4
 create_time: 2026-12-15 20:09:07
 status: wip
+bead_id: sase-1yx.2.1.4.1
 ---
 
-- **PROMPT:**
-  [prompts/202612/gate_kill_guard.md](https://github.com/sase-org/sase--agents/blob/main/prompts/202612/gate_kill_guard.md)
-- **PARENT:**
-  [202612/rails_reboot_and_gate_fixes.md](https://github.com/sase-org/sase--plans/blob/main/202612/rails_reboot_and_gate_fixes.md)
+- **PROMPT:** [prompts/202612/gate_kill_guard.md](https://github.com/sase-org/sase--agents/blob/main/prompts/202612/gate_kill_guard.md)
+- **PARENT:** [202612/rails_reboot_and_gate_fixes.md](https://github.com/sase-org/sase--plans/blob/main/202612/rails_reboot_and_gate_fixes.md)
+- **BEAD:** [sase-1yx.2.1.4.1](https://github.com/sase-org/sase--beads/blob/main/pages/sase-1yx/sase-1yx.2.1.4.1.md)
 
 # Gate kill guard · killing an agent row never kills a live gate turn
 
