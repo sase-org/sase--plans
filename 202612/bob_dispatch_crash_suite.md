@@ -1,16 +1,14 @@
 ---
 tier: tale
 title: Test Bob dispatch recovery, privacy and tag-to-link timing
-goal:
-  Prove one bead and one worker per approved request across all twelve cases, zero
-  cross-task claims or private sentinel leaks, and links within 120 simulated seconds
-  using a debug Bob build.
+goal: Prove one bead and one worker per approved request across all twelve cases,
+  zero cross-task claims or private sentinel leaks, and links within 120 simulated
+  seconds using a debug Bob build.
 size: medium
 proposed_by: bbugyi200.athena.sase-1yx.4.1.12
 proposed_with: codex/gpt-6.3-astra
 bead: sase-1yx.4.1.12
-create_time: 2026-12-16 08:31:09
-status: wip
+status: done
 ---
 
 - **PARENT:**
