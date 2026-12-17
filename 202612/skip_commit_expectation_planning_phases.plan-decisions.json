@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "skip_large_task_beads",
+      "kind": "toggle",
+      "ask": "Also leave large/xlarge task beads unstamped until a proposed tale launches a coder?",
+      "why": "large/xlarge task beads also add #plan and hit the same false unexplained outcome on epics",
+      "default": true,
+      "effective_default": true,
+      "requested_verified": false
+    }
+  ]
+}
