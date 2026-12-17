@@ -1,8 +1,9 @@
 ---
 tier: tale
 title: Finish Bob enforcement and land sase-1yx.6.1
-goal: Prevent duplicate or unauthorized submissions, recover card actions safely,
-  restore coverage and close the enforcement epic and its parent phase.
+goal:
+  Prevent duplicate or unauthorized submissions, recover card actions safely, restore
+  coverage and close the enforcement epic and its parent phase.
 size: medium
 proposed_by: bbugyi200.athena.sase-1yx.6.1.land
 proposed_with: codex/gpt-6.3-astra
@@ -12,6 +13,11 @@ status: done
 
 - **BEAD:**
   [sase-1yx.6.1](https://github.com/sase-org/sase--beads/blob/main/pages/sase-1yx/sase-1yx.6.1.md)
+- **AGENTS:**
+  - [bbugyi200.athena.sase-1yx.6.1.land](https://github.com/sase-org/sase--agents/blob/main/sessions/bbugyi200.athena.sase-1yx.6.1.land.md)
+- **COMMITS:**
+  - [35c3eca](https://github.com/bobs-org/sase-bob/commit/35c3eca5143ff03609d8cea06a296ed80c7a53f5)
+    — fix(dispatch): make Drop and redo retries safe
 
 # Finish Bob enforcement and land sase-1yx.6.1
 
