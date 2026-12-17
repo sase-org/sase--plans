@@ -1,15 +1,13 @@
 ---
 tier: tale
 title: Finish Bob enforcement and land sase-1yx.6.1
-goal:
-  Prevent duplicate or unauthorized submissions, recover card actions safely, restore
-  coverage and close the enforcement epic and its parent phase.
+goal: Prevent duplicate or unauthorized submissions, recover card actions safely,
+  restore coverage and close the enforcement epic and its parent phase.
 size: medium
 proposed_by: bbugyi200.athena.sase-1yx.6.1.land
 proposed_with: codex/gpt-6.3-astra
 bead: sase-1yx.6.1
-create_time: 2026-12-17 09:37:30
-status: wip
+status: done
 ---
 
 - **BEAD:**
