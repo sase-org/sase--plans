@@ -1,0 +1,135 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "routes",
+      "kind": "choice",
+      "ask": "Which Gemini tiers and research lead defaults should ship?",
+      "why": "Hydrogen protects routine quota and the opt-in trial limits exposure to premium models.",
+      "choices": [
+        {
+          "key": "balanced",
+          "label": "Hydrogen on medium and small, equal Fable and Carbon in rsa only, public lead @xlarge"
+        },
+        {
+          "key": "more_neon",
+          "label": "Extend Neon through small at higher quota cost and keep the equal pool private to rsa"
+        },
+        {
+          "key": "favor_fable",
+          "label": "Keep Hydrogen and weight rsa leads two to one toward Fable, public lead @xlarge"
+        },
+        {
+          "key": "ordered",
+          "label": "Keep Hydrogen and use Carbon only when Fable is unavailable in rsa, public lead @xlarge"
+        },
+        {
+          "key": "public_trial",
+          "label": "Keep Hydrogen and make the equal @xxl pool the public lead too, requiring premium access"
+        }
+      ],
+      "default": "balanced",
+      "effective_default": "balanced",
+      "requested_verified": false
+    },
+    {
+      "id": "rollout",
+      "kind": "choice",
+      "ask": "How should the effort guard and the separate size rename follow this release?",
+      "why": "A weekly sample tests quota and lead quality before a breaking rollout across four repositories.",
+      "choices": [
+        {
+          "key": "observe",
+          "label": "Track the guard separately and do a clean rename in a second epic after one weekly review"
+        },
+        {
+          "key": "chain",
+          "label": "Queue the clean rename as soon as routing passes on athena and track the guard separately"
+        },
+        {
+          "key": "guard_first",
+          "label": "Prioritize the guard before enabling rsa, then review a week before the clean rename"
+        },
+        {
+          "key": "gradual",
+          "label": "Track the guard separately and plan a sunset opt-out for the rename after the weekly review"
+        }
+      ],
+      "default": "observe",
+      "effective_default": "observe",
+      "requested_verified": false
+    },
+    {
+      "id": "size_guidance",
+      "kind": "toggle",
+      "ask": "At the rename, update sase_sizes.md, its generator and the monitor skill example to the new aliases?",
+      "default": false,
+      "effective_default": false,
+      "memory": {
+        "selectors": [
+          "sase_sizes.md"
+        ]
+      },
+      "provenance": "not_asked",
+      "requested_verified": false,
+      "resolved": [
+        {
+          "selector": "sase_sizes.md",
+          "kind": "note",
+          "scope": "project",
+          "path": "sase_sizes.md",
+          "type": "reference",
+          "exists": true
+        }
+      ]
+    },
+    {
+      "id": "effort_record",
+      "kind": "toggle",
+      "ask": "At the rename, write a Gemini successor to decisions:size-alias-effort-ladder?",
+      "default": false,
+      "effective_default": false,
+      "memory": {
+        "selectors": [
+          "decisions:gemini-size-alias-ladder"
+        ]
+      },
+      "provenance": "not_asked",
+      "requested_verified": false,
+      "resolved": [
+        {
+          "selector": "decisions:gemini-size-alias-ladder",
+          "kind": "strand",
+          "scope": "project",
+          "path": "sase/memory/decisions/gemini-size-alias-ladder.md",
+          "type": "strand",
+          "exists": false
+        }
+      ]
+    },
+    {
+      "id": "strand_record",
+      "kind": "toggle",
+      "ask": "At the rename, write a successor to decisions:below-floor-strands-escalate naming the new top alias?",
+      "default": false,
+      "effective_default": false,
+      "memory": {
+        "selectors": [
+          "decisions:short-strand-floor-alias"
+        ]
+      },
+      "provenance": "not_asked",
+      "requested_verified": false,
+      "resolved": [
+        {
+          "selector": "decisions:short-strand-floor-alias",
+          "kind": "strand",
+          "scope": "project",
+          "path": "sase/memory/decisions/short-strand-floor-alias.md",
+          "type": "strand",
+          "exists": false
+        }
+      ]
+    }
+  ]
+}
