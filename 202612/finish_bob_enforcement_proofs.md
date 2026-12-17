@@ -1,15 +1,13 @@
 ---
 tier: tale
 title: Finish the Bob enforcement proofs and land the delegated phase
-goal:
-  Deliver failure notifications and prove launch replay, finalizer outcomes and privacy
-  on real fixture data before closing the proof epic and its parent phase.
+goal: Deliver failure notifications and prove launch replay, finalizer outcomes and
+  privacy on real fixture data before closing the proof epic and its parent phase.
 size: medium
 proposed_by: bbugyi200.athena.sase-1yx.6.1.12.1.land
 proposed_with: codex/gpt-6.3-astra
 bead: sase-1yx.6.1.12.1
-create_time: 2026-12-17 07:29:27
-status: wip
+status: done
 ---
 
 - **BEAD:**
