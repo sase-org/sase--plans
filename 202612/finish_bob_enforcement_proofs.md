@@ -18,6 +18,8 @@ status: done
 - **COMMITS:**
   - [689f612](https://github.com/bobs-org/sase-bob/commit/689f612f3990a125332d7dc27d7868bf06207242)
     — test(e2e): harden Bob enforcement proofs for failure, replay and privacy
+  - [e46f9dd](https://github.com/bobs-org/sase-bob/commit/e46f9dd7b08063dd13bac2a4dddba02e06e4dcc2)
+    — test(e2e): correct proof assertions for grants, interrupts, and note feedback
 
 # Finish the Bob enforcement proofs and land the delegated phase
 
