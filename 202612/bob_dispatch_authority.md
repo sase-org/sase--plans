@@ -1,56 +1,51 @@
 ---
 tier: epic
 title: Hand Bob dispatch from launch gates to approved launch
-goal:
-  Give each request one launch authority across cutover, crashes and rollback while
-  harvest keeps running.
+goal: Give each request one launch authority across cutover, crashes and rollback
+  while harvest keeps running.
 parent_bead: sase-1yx.6.1.10
 phases:
-  - id: ledger-report
-    title: Store launch authority and report the source on each tick
-    depends_on: []
-    size: medium
-    description:
-      "ledger-report: append ledger v4 in sase-bob, add the injectable admission adapter
-      and report intake and review backlog under both authorities with isolated
-      migration and tick tests."
-  - id: grant-harvest
-    title: Grant claimed requests and reconcile launch proof
-    depends_on:
-      - ledger-report
-    size: medium
-    description:
-      "grant-harvest: route approved claims through core, refuse legacy gate commands,
-      and reconcile holds, launch proof, revocation and triage across restarts without
-      changing legacy harvest."
-  - id: handoff
-    title: Switch authority under the writer lock and document rollback
-    depends_on:
-      - grant-harvest
-    size: medium
-    description:
-      "handoff: ship the counts-only sase bob dispatch handoff command, verify drain and
-      rollback against gate and journal replays, and add the rollout runbook in
-      sase-bob."
-  - id: consumers
-    title: Verify both plugin consumers from SASE
-    depends_on:
-      - grant-harvest
-    size: small
-    description:
-      "consumers: verify the real consumers on sase-bob main, replace the two temporary
-      Justfile entries for sase-1yx.6.1.10 with external consumer references and check
-      SASE."
+- id: ledger-report
+  title: Store launch authority and report the source on each tick
+  depends_on: []
+  size: medium
+  description: 'ledger-report: append ledger v4 in sase-bob, add the injectable admission
+    adapter and report intake and review backlog under both authorities with isolated
+    migration and tick tests.'
+- id: grant-harvest
+  title: Grant claimed requests and reconcile launch proof
+  depends_on:
+  - ledger-report
+  size: medium
+  description: 'grant-harvest: route approved claims through core, refuse legacy gate
+    commands, and reconcile holds, launch proof, revocation and triage across restarts
+    without changing legacy harvest.'
+- id: handoff
+  title: Switch authority under the writer lock and document rollback
+  depends_on:
+  - grant-harvest
+  size: medium
+  description: 'handoff: ship the counts-only sase bob dispatch handoff command, verify
+    drain and rollback against gate and journal replays, and add the rollout runbook
+    in sase-bob.'
+- id: consumers
+  title: Verify both plugin consumers from SASE
+  depends_on:
+  - grant-harvest
+  size: small
+  description: 'consumers: verify the real consumers on sase-bob main, replace the
+    two temporary Justfile entries for sase-1yx.6.1.10 with external consumer references
+    and check SASE.'
 proposed_by: bbugyi200.athena.sase-1yx.6.1.10
 proposed_with: codex/gpt-6.3-astra
 create_time: 2026-12-16 21:50:32
 status: wip
+bead_id: sase-1yx.6.1.10.1
 ---
 
-- **PROMPT:**
-  [prompts/202612/bob_dispatch_authority.md](https://github.com/sase-org/sase--agents/blob/main/prompts/202612/bob_dispatch_authority.md)
-- **PARENT:**
-  [202612/bob_loop_epic3_enforcement.md](https://github.com/sase-org/sase--plans/blob/main/202612/bob_loop_epic3_enforcement.md)
+- **PROMPT:** [prompts/202612/bob_dispatch_authority.md](https://github.com/sase-org/sase--agents/blob/main/prompts/202612/bob_dispatch_authority.md)
+- **PARENT:** [202612/bob_loop_epic3_enforcement.md](https://github.com/sase-org/sase--plans/blob/main/202612/bob_loop_epic3_enforcement.md)
+- **BEAD:** [sase-1yx.6.1.10.1](https://github.com/sase-org/sase--beads/blob/main/pages/sase-1yx/sase-1yx.6.1.10.1.md)
 
 # Hand Bob dispatch from launch gates to approved launch
 
