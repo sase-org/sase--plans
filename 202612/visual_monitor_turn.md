@@ -1,8 +1,9 @@
 ---
 tier: tale
 title: Verify the monitor heading in a paged session Reply
-goal: Restore the Full CI monitor snapshot with the complete MONITOR TURN heading
-  visible and the intended Reply scroll behavior intact.
+goal:
+  Restore the Full CI monitor snapshot with the complete MONITOR TURN heading visible
+  and the intended Reply scroll behavior intact.
 size: medium
 proposed_by: bbugyi200.athena.sase-1zk.9
 proposed_with: codex/gpt-6.3-astra
@@ -14,6 +15,11 @@ status: done
   [202612/master_gate_green_codex_cliff_round.md](https://github.com/sase-org/sase--plans/blob/main/202612/master_gate_green_codex_cliff_round.md)
 - **BEAD:**
   [sase-1zk.9](https://github.com/sase-org/sase--beads/blob/main/pages/sase-1zk/sase-1zk.9.md)
+- **AGENTS:**
+  - [bbugyi200.athena.sase-1zk.9](https://github.com/sase-org/sase--agents/blob/main/sessions/bbugyi200.athena.sase-1zk.9.md)
+- **COMMITS:**
+  - [3899e5b](https://github.com/sase-org/sase/commit/3899e5b3f1d4b56d6982e8e9f4e451934030d34a)
+    — test(tui): reveal monitor turn heading in visual snapshot
 
 # Verify the monitor heading in a paged session Reply
 
