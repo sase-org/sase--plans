@@ -1,15 +1,13 @@
 ---
 tier: tale
 title: Verify the monitor heading in a paged session Reply
-goal:
-  Restore the Full CI monitor snapshot with the complete MONITOR TURN heading visible
-  and the intended Reply scroll behavior intact.
+goal: Restore the Full CI monitor snapshot with the complete MONITOR TURN heading
+  visible and the intended Reply scroll behavior intact.
 size: medium
 proposed_by: bbugyi200.athena.sase-1zk.9
 proposed_with: codex/gpt-6.3-astra
 bead: sase-1zk.9
-create_time: 2026-12-16 20:34:02
-status: wip
+status: done
 ---
 
 - **PARENT:**
