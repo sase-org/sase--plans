@@ -1,9 +1,8 @@
 ---
 tier: tale
 title: Finish the Gemini picker snapshot and land sase-1zt
-goal:
-  Verify the Carbon picker and accurate routing docs, then close sase-1zt and mark its
-  plan done.
+goal: Verify the Carbon picker and accurate routing docs, then close sase-1zt and
+  mark its plan done.
 size: small
 proposed_by: bbugyi200.athena.sase-1zt.land
 proposed_with: codex/gpt-6.3-astra
@@ -15,11 +14,6 @@ status: done
   [202612/gem_over_grok.md](https://github.com/sase-org/sase--plans/blob/main/202612/gem_over_grok.md)
 - **BEAD:**
   [sase-1zt](https://github.com/sase-org/sase--beads/blob/main/pages/sase-1zt/README.md)
-- **AGENTS:**
-  - [bbugyi200.athena.sase-1zt.land](https://github.com/sase-org/sase--agents/blob/main/sessions/bbugyi200.athena.sase-1zt.land.md)
-- **COMMITS:**
-  - [205c40c](https://github.com/sase-org/sase/commit/205c40cfd7fd9f5168e0e70a9a18a535687ac32d)
-    — fix(visual): repair Gemini picker snapshot and correct routing docs
 
 # Finish the Gemini picker snapshot and land sase-1zt
 
