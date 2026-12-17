@@ -1,109 +1,99 @@
 ---
 tier: epic
-title:
-  Fix release train, steward, and CI blockers and publish the next sase release to PyPI
-goal:
-  "Every blocking Master Gate and Full CI / qualification failure is fixed, the five
-  release-train and steward defects across sase and sase-core are repaired, the burned
-  v0.19.0 draft is abandoned by the live steward, sase-core publishes a complete release
-  covering sase's pinned revision, release PR #327 (0.19.1) passes a full release.yml
-  rehearsal and merges, the live steward train publishes and confirms the release on
-  PyPI, and the published artifacts are independently verified and archived."
+title: Fix release train, steward, and CI blockers and publish the next sase release
+  to PyPI
+goal: 'Every blocking Master Gate and Full CI / qualification failure is fixed, the
+  five release-train and steward defects across sase and sase-core are repaired, the
+  burned v0.19.0 draft is abandoned by the live steward, sase-core publishes a complete
+  release covering sase''s pinned revision, release PR #327 (0.19.1) passes a full
+  release.yml rehearsal and merges, the live steward train publishes and confirms
+  the release on PyPI, and the published artifacts are independently verified and
+  archived.'
 decisions:
   core_cut:
     ask: How should sase-core's release-plz cut run once core CI is green?
     choices:
-      dispatch:
-        Trigger release-plz immediately once core CI passes without waiting for 07:41
-        UTC
-      daily:
-        Wait via zero-weight monitor for sase-core's scheduled 07:41 UTC daily cron cut
+      dispatch: Trigger release-plz immediately once core CI passes without waiting
+        for 07:41 UTC
+      daily: Wait via zero-weight monitor for sase-core's scheduled 07:41 UTC daily
+        cron cut
     default: dispatch
-    why:
-      Today's 07:41 UTC cut failed on a macOS runner cancel; one dispatch clears both
-      lag and red
+    why: Today's 07:41 UTC cut failed on a macOS runner cancel; one dispatch clears
+      both lag and red
     answer: dispatch
   merge_approval:
     ask: How should the releasable release PR be merged once rehearsal passes?
     choices:
       gate: Pause for one /sase_gate approval running the steward's exact merge argv
-      direct:
-        Run the steward's exact merge argv directly once releasable and rehearsal is
-        green
+      direct: Run the steward's exact merge argv directly once releasable and rehearsal
+        is green
     default: gate
-    why:
-      Matches prior release epic sase-1s7 with one human confirmation before an
+    why: Matches prior release epic sase-1s7 with one human confirmation before an
       irreversible PyPI tag
     answer: gate
 phases:
-  - id: steward-core-fix
-    title: Abandon unrecoverable sealed candidates in sase-core's release steward policy
-    depends_on: []
-    size: medium
-    description:
-      "steward-core-fix: update sase-core's release_steward::policy::handle_active_train
-      so an unpublishable sealed candidate with zero PyPI files and a completed
-      release.yml run whose retained assets are missing or workflow is broken at tag
-      proposes abandon_candidate instead of wedging in Waiting forever, with Rust unit
-      tests."
-  - id: ci-fixes
-    title: Fix deterministic Master Gate and recurring Full CI / qualification failures
-    depends_on: []
-    size: medium
-    description:
-      "ci-fixes: split tests/llm_provider/test_agy_completion_guard.py below the toobig
-      limit, provide SASE_AGY_PATH in test_provider_disable_smoke.py, and fix the
-      recurring Full CI failures in test_refresh_warmup_gc.py,
-      test_countdown_tick_gc.py, test_question_copy_panel.py, and
-      test_swap_repro_native.py without weakening assertions."
-  - id: train-and-steward-fixes
-    title:
-      Repair release.yml, steward draft/merge-commit handling, and bump sase-core pin
-    depends_on:
-      - steward-core-fix
-    size: medium
-    description:
-      "train-and-steward-fixes: fix release.yml stash directory upload and missing
-      contents:write permissions on exercise and confirm-install, fix
-      _release_watch_actions.py draft lookup and _release_watch_facts.py
-      merge_commit_sha handling, bump sase-core-revision.txt to include
-      steward-core-fix, and add contract and end-to-end steward tests."
-  - id: core-release-and-rehearse
-    title: Publish sase-core, abandon burned v0.19.0, refresh PR
-    depends_on:
-      - ci-fixes
-      - train-and-steward-fixes
-    size: medium
-    expect_commit: false
-    description:
-      "core-release-and-rehearse: orchestration and verification only (no repo commits
-      expected); verify Master Gate and sase-core CI are green, cut or wait for the
-      sase-core-rs PyPI release covering sase-core-revision.txt, confirm the live
-      steward abandons burned v0.19.0, verify install-smoke, refresh PR #327 via
-      publish.yml, and pass a full rehearse-mode release.yml run on the release branch."
-  - id: publish-and-verify
-    title: Merge release PR, publish through the steward train, and verify sase on PyPI
-    depends_on:
-      - core-release-and-rehearse
-    size: medium
-    expect_commit: false
-    description:
-      "publish-and-verify: release execution, verification, and artifact registration
-      only (no repo commits expected); confirm the steward reports PR #327 releasable
-      (waiting for the 09:00 UTC daily cadence window if needed), merge via the approved
-      path, monitor release_watch --until-released to PyPI confirmation, verify digests,
-      provenance, GitHub release state, and clean isolated install, and register
-      evidence artifacts."
+- id: steward-core-fix
+  title: Abandon unrecoverable sealed candidates in sase-core's release steward policy
+  depends_on: []
+  size: medium
+  description: 'steward-core-fix: update sase-core''s release_steward::policy::handle_active_train
+    so an unpublishable sealed candidate with zero PyPI files and a completed release.yml
+    run whose retained assets are missing or workflow is broken at tag proposes abandon_candidate
+    instead of wedging in Waiting forever, with Rust unit tests.'
+- id: ci-fixes
+  title: Fix deterministic Master Gate and recurring Full CI / qualification failures
+  depends_on: []
+  size: medium
+  description: 'ci-fixes: split tests/llm_provider/test_agy_completion_guard.py below
+    the toobig limit, provide SASE_AGY_PATH in test_provider_disable_smoke.py, and
+    fix the recurring Full CI failures in test_refresh_warmup_gc.py, test_countdown_tick_gc.py,
+    test_question_copy_panel.py, and test_swap_repro_native.py without weakening assertions.'
+- id: train-and-steward-fixes
+  title: Repair release.yml, steward draft/merge-commit handling, and bump sase-core
+    pin
+  depends_on:
+  - steward-core-fix
+  size: medium
+  description: 'train-and-steward-fixes: fix release.yml stash directory upload and
+    missing contents:write permissions on exercise and confirm-install, fix _release_watch_actions.py
+    draft lookup and _release_watch_facts.py merge_commit_sha handling, bump sase-core-revision.txt
+    to include steward-core-fix, and add contract and end-to-end steward tests.'
+- id: core-release-and-rehearse
+  title: Publish sase-core, abandon burned v0.19.0, refresh PR
+  depends_on:
+  - ci-fixes
+  - train-and-steward-fixes
+  size: medium
+  expect_commit: false
+  description: 'core-release-and-rehearse: orchestration and verification only (no
+    repo commits expected); verify Master Gate and sase-core CI are green, cut or
+    wait for the sase-core-rs PyPI release covering sase-core-revision.txt, confirm
+    the live steward abandons burned v0.19.0, verify install-smoke, refresh PR #327
+    via publish.yml, and pass a full rehearse-mode release.yml run on the release
+    branch.'
+- id: publish-and-verify
+  title: Merge release PR, publish through the steward train, and verify sase on PyPI
+  depends_on:
+  - core-release-and-rehearse
+  size: medium
+  expect_commit: false
+  description: 'publish-and-verify: release execution, verification, and artifact
+    registration only (no repo commits expected); confirm the steward reports PR #327
+    releasable (waiting for the 09:00 UTC daily cadence window if needed), merge via
+    the approved path, monitor release_watch --until-released to PyPI confirmation,
+    verify digests, provenance, GitHub release state, and clean isolated install,
+    and register evidence artifacts.'
 proposed_by: bbugyi200.athena.1o2
 proposed_with: agy/gemini-4-neon-xhigh
 decided_by: reviewer
 decided_via: telegram
 create_time: 2026-12-17 16:41:23
 status: wip
+bead_id: sase-1zz
 ---
 
-- **PROMPT:**
-  [prompts/202612/publish_next_sase_release.md](https://github.com/sase-org/sase--agents/blob/main/prompts/202612/publish_next_sase_release.md)
+- **PROMPT:** [prompts/202612/publish_next_sase_release.md](https://github.com/sase-org/sase--agents/blob/main/prompts/202612/publish_next_sase_release.md)
+- **BEAD:** [sase-1zz](https://github.com/sase-org/sase--beads/blob/main/pages/sase-1zz/README.md)
 
 # Publish the Next `sase` Release to PyPI
 
