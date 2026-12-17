@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "scope",
+      "kind": "choice",
+      "ask": "How should Grok stay eligible for subscription usage windows after sase-1zt?",
+      "why": "Fixes Grok for all logged-in users without probing unrelated grok binaries or editing chezmoi",
+      "choices": [
+        {
+          "key": "auth_evidence",
+          "label": "Count local CLI credential files in SASE so logged-in Grok stays eligible for all users"
+        },
+        {
+          "key": "chezmoi_only",
+          "label": "Keep SASE's rule unchanged and enable grok usage collection in chezmoi sase.yml only"
+        }
+      ],
+      "default": "auth_evidence",
+      "effective_default": "auth_evidence",
+      "requested_verified": false
+    }
+  ]
+}
