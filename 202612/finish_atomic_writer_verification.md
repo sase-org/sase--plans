@@ -1,8 +1,9 @@
 ---
 tier: tale
 title: Finish atomic writer cleanup and concurrency checks
-goal: Preserve each save across failures, prove readers see complete records, and
-  catch new fixed-temp writers in listed functions.
+goal:
+  Preserve each save across failures, prove readers see complete records, and catch new
+  fixed-temp writers in listed functions.
 size: medium
 proposed_by: bbugyi200.athena.sase-1zk.8
 proposed_with: codex/gpt-6.3-astra
@@ -12,6 +13,11 @@ status: done
 
 - **BEAD:**
   [sase-1zk.8](https://github.com/sase-org/sase--beads/blob/main/pages/sase-1zk/sase-1zk.8.md)
+- **AGENTS:**
+  - [bbugyi200.athena.sase-1zk.8](https://github.com/sase-org/sase--agents/blob/main/sessions/bbugyi200.athena.sase-1zk.8.md)
+- **COMMITS:**
+  - [e56a25d](https://github.com/sase-org/sase/commit/e56a25d632e16726814d3892d333d2d9708b3b9b)
+    — fix(atomic): finish writer cleanup verification
 
 # Finish the four atomic writers in sase-1zk.8
 
