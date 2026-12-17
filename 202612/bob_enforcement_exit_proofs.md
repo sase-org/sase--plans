@@ -1,76 +1,70 @@
 ---
 tier: epic
 title: Prove Bob enforcement with real SASE and a fixture vault
-goal: "Exercise the installed bridge against source SASE and a real debug Bob. Show that
-  close requires a return, failed finalizers never produce Review, replay launches each
-  request once, and redo preserves history without leaking text.
+goal: 'Exercise the installed bridge against source SASE and a real debug Bob. Show
+  that close requires a return, failed finalizers never produce Review, replay launches
+  each request once, and redo preserves history without leaking text.
 
-  "
+  '
 phases:
-  - id: fixture
-    title: Isolate a real dispatch from tag to launch gate
-    size: medium
-    depends_on: []
-    description:
-      "fixture: extend sase-bob e2e with an isolated source SASE project, debug Bob,
-      persistent stores and one recording launch submitter. Prove a tagged task reaches
-      a real gate."
-  - id: close
-    title: Exercise both close paths before and after a return
-    size: medium
-    depends_on:
-      - fixture
-    description:
-      "close: prove the real bead close and final submit CLIs reject a stamped Bob task
-      until bead return succeeds. Provide reusable return and close helpers."
-  - id: authority
-    title: Replay launch and rehearse the handoff runbook
-    size: medium
-    depends_on:
-      - fixture
-    description:
-      "authority: exercise the gate answer, handoff CLI, real grant journal and
-      TaskTriage admission across retries and interrupted applies. Prove exactly one
-      submission per request and a safe revert."
-  - id: completion
-    title: Distinguish finalizer failure from Review across the switch
-    size: medium
-    depends_on:
-      - close
-      - authority
-    description:
-      "completion: put current host records through named lookup, the Rust verdict and
-      real harvest. Prove Failed with a return, a settled positive control and legacy
-      completion across the handoff."
-  - id: redo
-    title: Preserve history when the next generation starts
-    size: medium
-    depends_on:
-      - completion
-    description:
-      "redo: request changes with debug Bob, repair the bridge's real bead link write,
-      and prove unique successor, preserved return, one task link and forward progress
-      under replay."
-  - id: privacy
-    title: Check private text at every new output
-    size: medium
-    depends_on:
-      - redo
-    description:
-      "privacy: extend the sase-bob sentinel suite through return, redo, grants,
-      journals, CLI output, notifications and logs. Exercise real Agent Card Notices in
-      bob-plugins and verify the combined suite."
+- id: fixture
+  title: Isolate a real dispatch from tag to launch gate
+  size: medium
+  depends_on: []
+  description: 'fixture: extend sase-bob e2e with an isolated source SASE project,
+    debug Bob, persistent stores and one recording launch submitter. Prove a tagged
+    task reaches a real gate.'
+- id: close
+  title: Exercise both close paths before and after a return
+  size: medium
+  depends_on:
+  - fixture
+  description: 'close: prove the real bead close and final submit CLIs reject a stamped
+    Bob task until bead return succeeds. Provide reusable return and close helpers.'
+- id: authority
+  title: Replay launch and rehearse the handoff runbook
+  size: medium
+  depends_on:
+  - fixture
+  description: 'authority: exercise the gate answer, handoff CLI, real grant journal
+    and TaskTriage admission across retries and interrupted applies. Prove exactly
+    one submission per request and a safe revert.'
+- id: completion
+  title: Distinguish finalizer failure from Review across the switch
+  size: medium
+  depends_on:
+  - close
+  - authority
+  description: 'completion: put current host records through named lookup, the Rust
+    verdict and real harvest. Prove Failed with a return, a settled positive control
+    and legacy completion across the handoff.'
+- id: redo
+  title: Preserve history when the next generation starts
+  size: medium
+  depends_on:
+  - completion
+  description: 'redo: request changes with debug Bob, repair the bridge''s real bead
+    link write, and prove unique successor, preserved return, one task link and forward
+    progress under replay.'
+- id: privacy
+  title: Check private text at every new output
+  size: medium
+  depends_on:
+  - redo
+  description: 'privacy: extend the sase-bob sentinel suite through return, redo,
+    grants, journals, CLI output, notifications and logs. Exercise real Agent Card
+    Notices in bob-plugins and verify the combined suite.'
 proposed_by: bbugyi200.athena.sase-1yx.6.1.12
 proposed_with: codex/gpt-6.3-astra
 parent_bead: sase-1yx.6.1.12
 create_time: 2026-12-17 01:03:35
 status: wip
+bead_id: sase-1yx.6.1.12.1
 ---
 
-- **PROMPT:**
-  [prompts/202612/bob_enforcement_exit_proofs.md](https://github.com/sase-org/sase--agents/blob/main/prompts/202612/bob_enforcement_exit_proofs.md)
-- **PARENT:**
-  [202612/bob_loop_epic3_enforcement.md](https://github.com/sase-org/sase--plans/blob/main/202612/bob_loop_epic3_enforcement.md)
+- **PROMPT:** [prompts/202612/bob_enforcement_exit_proofs.md](https://github.com/sase-org/sase--agents/blob/main/prompts/202612/bob_enforcement_exit_proofs.md)
+- **PARENT:** [202612/bob_loop_epic3_enforcement.md](https://github.com/sase-org/sase--plans/blob/main/202612/bob_loop_epic3_enforcement.md)
+- **BEAD:** [sase-1yx.6.1.12.1](https://github.com/sase-org/sase--beads/blob/main/pages/sase-1yx/sase-1yx.6.1.12.1.md)
 
 # Prove Bob enforcement on fixture data
 
