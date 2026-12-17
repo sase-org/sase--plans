@@ -1,8 +1,9 @@
 ---
 tier: tale
 title: Recover Bob grants and finish the dispatch landing
-goal: Keep one launch authority through lost replies, holds and interrupted rollback,
-  then close the epic and its parent phase.
+goal:
+  Keep one launch authority through lost replies, holds and interrupted rollback, then
+  close the epic and its parent phase.
 size: medium
 proposed_by: bbugyi200.athena.sase-1yx.6.1.10.1.land
 proposed_with: codex/gpt-6.3-astra
@@ -14,6 +15,11 @@ status: done
   [202612/bob_dispatch_authority.md](https://github.com/sase-org/sase--plans/blob/main/202612/bob_dispatch_authority.md)
 - **BEAD:**
   [sase-1yx.6.1.10.1](https://github.com/sase-org/sase--beads/blob/main/pages/sase-1yx/sase-1yx.6.1.10.1.md)
+- **AGENTS:**
+  - [bbugyi200.athena.sase-1yx.6.1.10.1.land](https://github.com/sase-org/sase--agents/blob/main/sessions/bbugyi200.athena.sase-1yx.6.1.10.1.land.md)
+- **COMMITS:**
+  - [17c6026](https://github.com/sase-org/sase--plans/commit/17c6026a73fa377c78bc9657170a38880a6ce0b0)
+    — docs(plans): mark bob dispatch authority plan done
 
 # Recover Bob grants across interrupted ticks and finish the dispatch landing
 
