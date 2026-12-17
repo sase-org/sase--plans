@@ -1,15 +1,13 @@
 ---
 tier: tale
 title: Recover Bob grants and finish the dispatch landing
-goal:
-  Keep one launch authority through lost replies, holds and interrupted rollback, then
-  close the epic and its parent phase.
+goal: Keep one launch authority through lost replies, holds and interrupted rollback,
+  then close the epic and its parent phase.
 size: medium
 proposed_by: bbugyi200.athena.sase-1yx.6.1.10.1.land
 proposed_with: codex/gpt-6.3-astra
 bead: sase-1yx.6.1.10.1
-create_time: 2026-12-17 00:06:06
-status: wip
+status: done
 ---
 
 - **PARENT:**
