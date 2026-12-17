@@ -1,121 +1,106 @@
 ---
 tier: epic
 title: Switch Statistics views by name, metric, or shortcut
-goal:
-  Replace the crowded Statistics strip with a searchable picker that keeps familiar
+goal: Replace the crowded Statistics strip with a searchable picker that keeps familiar
   jumps fast and always shows data for the selected scope.
 decisions:
   openers_and_digits:
-    ask:
-      Which keys should open the picker, and should digits jump immediately when the
-      search box is empty?
+    ask: Which keys should open the picker, and should digits jump immediately when
+      the search box is empty?
     choices:
       both_jump: Open with v or 0 and keep immediate jumps such as v4 and 04
       zero_jump: Keep 0 as the only select_view key and preserve 04
       both_search: Open with v or 0 and type digits into search, losing instant jumps
-      zero_search:
-        Keep 0 as the only select_view key and type digits into search, losing instant
-        jumps
+      zero_search: Keep 0 as the only select_view key and type digits into search,
+        losing instant jumps
     default: both_jump
     why: The v mnemonic is easy to discover and retaining 0 keeps 04 inside Statistics.
     answer: both_jump
   history:
-    ask:
-      Which row should start highlighted, and should view history survive closing Admin
-      Center?
+    ask: Which row should start highlighted, and should view history survive closing
+      Admin Center?
     choices:
-      last_session:
-        Prefer Last when available and resume the view and recent choices on reopen
-      current_session:
-        Prefer the active view and resume the view and recent choices on reopen
+      last_session: Prefer Last when available and resume the view and recent choices
+        on reopen
+      current_session: Prefer the active view and resume the view and recent choices
+        on reopen
       last_local: Prefer Last when available and reset to Overview on reopen
       current_local: Prefer the active view and reset to Overview on reopen
     default: last_session
-    why:
-      Enter returns to the previous view in two keystrokes including the opener, even
-      after reopening.
+    why: Enter returns to the previous view in two keystrokes including the opener,
+      even after reopening.
     answer: last_session
   header:
-    ask:
-      Should the header include the Statistics title and a clickable position indicator?
+    ask: Should the header include the Statistics title and a clickable position indicator?
     choices:
-      pager:
-        Show the title, view button and position, with arrows for adjacent views where
-        space allows
-      minimal:
-        Show the view button and status alone, giving up position and single-click
+      pager: Show the title, view button and position, with arrows for adjacent views
+        where space allows
+      minimal: Show the view button and status alone, giving up position and single-click
         stepping
     default: pager
-    why: Position and mouse navigation remain visible while the dashboard gains a row.
+    why: Position and mouse navigation remain visible while the dashboard gains a
+      row.
     answer: pager
   palette:
-    ask:
-      Should the app Command Palette also offer direct jumps to individual Statistics
+    ask: Should the app Command Palette also offer direct jumps to individual Statistics
       views now?
     choices:
       later: Keep Open statistics and defer individual commands to a follow-up
       include: Add a direct command for each current view to the top-level palette
     default: later
-    why:
-      The in-pane picker solves the navigation problem without expanding the global
+    why: The in-pane picker solves the navigation problem without expanding the global
       command list.
     answer: later
   strip_labels:
-    ask:
-      Should the registry drop the old compact and micro labels when the strip is
-      removed?
+    ask: Should the registry drop the old compact and micro labels when the strip
+      is removed?
     choices:
-      remove:
-        Delete both fields, their lookup maps and re-exports, retaining compact
+      remove: Delete both fields, their lookup maps and re-exports, retaining compact
         descriptions
-      retain:
-        Preserve the abbreviated labels and maps for existing importers without
+      retain: Preserve the abbreviated labels and maps for existing importers without
         displaying them
     default: remove
     why: Only the retiring Statistics strip consumes these abbreviations in production.
     answer: remove
 phases:
-  - id: scope
-    title: Prevent stale results when switching Statistics views
-    size: medium
-    depends_on: []
-    description:
-      "scope: Repair selection and paint checks on the existing pane and test
-      overlapping loads."
-  - id: picker
-    title: Build and test the searchable Statistics picker
-    size: medium
-    depends_on: []
-    description:
-      "picker: Extend the catalog and implement ranking, rendering and ordered input in
-      an isolated modal."
-  - id: navigation
-    title: Connect the picker, header, history, shortcuts and help
-    size: medium
-    depends_on:
-      - scope
-      - picker
-    description:
-      "navigation: Replace the strip in one change, connect the selection path and
-      refresh affected tests and images."
-  - id: acceptance
-    title: Verify fast input and responsive layouts and document the controls
-    size: medium
-    depends_on:
-      - navigation
-    description:
-      "acceptance: Exercise terminal input, worker races and small screens, add picker
-      goldens and update reference pages."
+- id: scope
+  title: Prevent stale results when switching Statistics views
+  size: medium
+  depends_on: []
+  description: 'scope: Repair selection and paint checks on the existing pane and
+    test overlapping loads.'
+- id: picker
+  title: Build and test the searchable Statistics picker
+  size: medium
+  depends_on: []
+  description: 'picker: Extend the catalog and implement ranking, rendering and ordered
+    input in an isolated modal.'
+- id: navigation
+  title: Connect the picker, header, history, shortcuts and help
+  size: medium
+  depends_on:
+  - scope
+  - picker
+  description: 'navigation: Replace the strip in one change, connect the selection
+    path and refresh affected tests and images.'
+- id: acceptance
+  title: Verify fast input and responsive layouts and document the controls
+  size: medium
+  depends_on:
+  - navigation
+  description: 'acceptance: Exercise terminal input, worker races and small screens,
+    add picker goldens and update reference pages.'
 proposed_by: bbugyi200.athena.research.72.plan
 proposed_with: codex/gpt-6.3-astra
 decided_by: reviewer
 decided_via: tui
 create_time: 2026-12-17 11:36:37
 status: wip
+bead_id: sase-1zv
 ---
 
-- **PROMPT:**
-  [prompts/202612/statistics_view_picker.md](https://github.com/sase-org/sase--agents/blob/main/prompts/202612/statistics_view_picker.md)
+- **PROMPT:** [prompts/202612/statistics_view_picker.md](https://github.com/sase-org/sase--agents/blob/main/prompts/202612/statistics_view_picker.md)
+- **BEAD:** [sase-1zv](https://github.com/sase-org/sase--beads/blob/main/pages/sase-1zv/README.md)
 
 <!-- sase:links:start -->
 
