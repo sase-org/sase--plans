@@ -1,49 +1,46 @@
 ---
 tier: epic
 title: Fix Antigravity unhonored reasoning-effort persistence and follow-up re-emission
-goal:
-  Unhonored non-explicit reasoning_effort is never persisted on no-effort or mismatched
+goal: Unhonored non-explicit reasoning_effort is never persisted on no-effort or mismatched
   providers (such as Antigravity) and never re-emitted as an explicit failing directive
   by monitor, gate, hijack, escalation, or TUI surfaces, while explicit unsupported
   effort requests continue to raise LLMInvocationError.
 phases:
-  - id: core-policy
-    title: Stop continuation policy from leaking inherited effort onto overridden models
-    size: small
-    depends_on: []
-    description:
-      "core-policy: in sase-core's continuation/policy.rs, ensure apply_model_and_effort
-      only inherits inherited_effort when the branch uses the inherited model, and let
-      cli_model replace any prior policy-branch effort unless cli_effort is explicit."
-  - id: honoured-effort-writers
-    title: Add honoured_reasoning_effort helper and stop persisting unhonored defaults
-    size: medium
-    depends_on: []
-    description:
-      "honoured-effort-writers: add honoured_reasoning_effort in the provider registry
-      and clear unhonored non-explicit default effort across launch selection, runner
-      metadata persistence, prompt step markers, accepted-plan follow-ups, and follow-up
-      artifact inheritance while preserving explicit unsupported-effort errors."
-  - id: followup-and-recovery-readers
-    title:
-      Guard continuation, hijack, escalation, and TUI readers against unhonored effort
-    size: medium
-    depends_on:
-      - core-policy
-      - honoured-effort-writers
-    description:
-      "followup-and-recovery-readers: ratchet sase-core-revision.txt if needed, filter
-      unhonored inherited effort across monitor outcome policy, monitor and gate
-      follow-up prompts, turn_routing_prefix, hijack custody/recovery, escalation facts,
-      and remaining TUI/history displays, and add end-to-end regressions."
+- id: core-policy
+  title: Stop continuation policy from leaking inherited effort onto overridden models
+  size: small
+  depends_on: []
+  description: 'core-policy: in sase-core''s continuation/policy.rs, ensure apply_model_and_effort
+    only inherits inherited_effort when the branch uses the inherited model, and let
+    cli_model replace any prior policy-branch effort unless cli_effort is explicit.'
+- id: honoured-effort-writers
+  title: Add honoured_reasoning_effort helper and stop persisting unhonored defaults
+  size: medium
+  depends_on: []
+  description: 'honoured-effort-writers: add honoured_reasoning_effort in the provider
+    registry and clear unhonored non-explicit default effort across launch selection,
+    runner metadata persistence, prompt step markers, accepted-plan follow-ups, and
+    follow-up artifact inheritance while preserving explicit unsupported-effort errors.'
+- id: followup-and-recovery-readers
+  title: Guard continuation, hijack, escalation, and TUI readers against unhonored
+    effort
+  size: medium
+  depends_on:
+  - core-policy
+  - honoured-effort-writers
+  description: 'followup-and-recovery-readers: ratchet sase-core-revision.txt if needed,
+    filter unhonored inherited effort across monitor outcome policy, monitor and gate
+    follow-up prompts, turn_routing_prefix, hijack custody/recovery, escalation facts,
+    and remaining TUI/history displays, and add end-to-end regressions.'
 proposed_by: bbugyi200.athena.1nx
 proposed_with: agy/gemini-4-neon-xhigh
 create_time: 2026-12-17 14:08:53
 status: wip
+bead_id: sase-1zy
 ---
 
-- **PROMPT:**
-  [prompts/202612/fix_antigravity_effort.md](https://github.com/sase-org/sase--agents/blob/main/prompts/202612/fix_antigravity_effort.md)
+- **PROMPT:** [prompts/202612/fix_antigravity_effort.md](https://github.com/sase-org/sase--agents/blob/main/prompts/202612/fix_antigravity_effort.md)
+- **BEAD:** [sase-1zy](https://github.com/sase-org/sase--beads/blob/main/pages/sase-1zy/README.md)
 
 # Fix Antigravity Reasoning-Effort Error (`^fix-antigravity-effort`)
 
