@@ -1,116 +1,100 @@
 ---
 tier: epic
 title: Route size aliases through Gemini and trial Carbon on research leads
-goal:
-  Replace automatic Grok and Flash routes on the five existing sizes, keep Grok
+goal: Replace automatic Grok and Flash routes on the five existing sizes, keep Grok
   selectable, and opt rsa into a Fable and Carbon pool.
 decisions:
   routes:
     ask: Which Gemini tiers and research lead defaults should ship?
     choices:
-      balanced:
-        Hydrogen on medium and small, equal Fable and Carbon in rsa only, public lead
-        @xlarge
-      more_neon:
-        Extend Neon through small at higher quota cost and keep the equal pool private
-        to rsa
-      favor_fable:
-        Keep Hydrogen and weight rsa leads two to one toward Fable, public lead @xlarge
-      ordered:
-        Keep Hydrogen and use Carbon only when Fable is unavailable in rsa, public lead
-        @xlarge
-      public_trial:
-        Keep Hydrogen and make the equal @xxl pool the public lead too, requiring
-        premium access
+      balanced: Hydrogen on medium and small, equal Fable and Carbon in rsa only,
+        public lead @xlarge
+      more_neon: Extend Neon through small at higher quota cost and keep the equal
+        pool private to rsa
+      favor_fable: Keep Hydrogen and weight rsa leads two to one toward Fable, public
+        lead @xlarge
+      ordered: Keep Hydrogen and use Carbon only when Fable is unavailable in rsa,
+        public lead @xlarge
+      public_trial: Keep Hydrogen and make the equal @xxl pool the public lead too,
+        requiring premium access
     default: balanced
-    why:
-      Hydrogen protects routine quota and the opt-in trial limits exposure to premium
+    why: Hydrogen protects routine quota and the opt-in trial limits exposure to premium
       models.
     answer: balanced
   rollout:
     ask: How should the effort guard and the separate size rename follow this release?
     choices:
-      observe:
-        Track the guard separately and do a clean rename in a second epic after one
-        weekly review
-      chain:
-        Queue the clean rename as soon as routing passes on athena and track the guard
-        separately
-      guard_first:
-        Prioritize the guard before enabling rsa, then review a week before the clean
-        rename
-      gradual:
-        Track the guard separately and plan a sunset opt-out for the rename after the
-        weekly review
+      observe: Track the guard separately and do a clean rename in a second epic after
+        one weekly review
+      chain: Queue the clean rename as soon as routing passes on athena and track
+        the guard separately
+      guard_first: Prioritize the guard before enabling rsa, then review a week before
+        the clean rename
+      gradual: Track the guard separately and plan a sunset opt-out for the rename
+        after the weekly review
     default: observe
-    why:
-      A weekly sample tests quota and lead quality before a breaking rollout across four
-      repositories.
+    why: A weekly sample tests quota and lead quality before a breaking rollout across
+      four repositories.
     answer: observe
   size_guidance:
-    ask:
-      At the rename, update sase_sizes.md, its generator and the monitor skill example
-      to the new aliases?
+    ask: At the rename, update sase_sizes.md, its generator and the monitor skill
+      example to the new aliases?
     memory:
-      - sase_sizes.md
+    - sase_sizes.md
     default: false
     answer: true
   effort_record:
     ask: At the rename, write a Gemini successor to decisions:size-alias-effort-ladder?
     memory:
-      - decisions:gemini-size-alias-ladder
+    - decisions:gemini-size-alias-ladder
     default: false
     answer: true
   strand_record:
-    ask:
-      At the rename, write a successor to decisions:below-floor-strands-escalate naming
-      the new top alias?
+    ask: At the rename, write a successor to decisions:below-floor-strands-escalate
+      naming the new top alias?
     memory:
-      - decisions:short-strand-floor-alias
+    - decisions:short-strand-floor-alias
     default: false
     answer: true
 phases:
-  - id: catalog
-    title: Add Carbon and make Hydrogen the Antigravity tier default
-    depends_on: []
-    size: medium
-    description:
-      "catalog: synchronize models, access notices, escalation rank, usage coverage and
-      the Carbon display name in sase."
-  - id: pools
-    title: Switch the five shipped pools and check Gemini effort
-    depends_on:
-      - catalog
-    size: medium
-    description:
-      "pools: enforce slug-based descent in the manifest check, change the real defaults
-      and exercise fallback and escalation."
-  - id: swarm
-    title: Add the optional research lead pool and remove automatic Grok
-    depends_on:
-      - pools
-    size: small
-    description:
-      "swarm: add the researchers bucket alias, update image and optional researcher
-      settings, and test expanded roles in sase-research-artifacts."
-  - id: personal
-    title: Enable the trial through the managed rsa snippet
-    depends_on:
-      - swarm
-    size: small
-    description:
-      "personal: migrate the chezmoi source after checking callers and verify the merged
-      configuration and swarm expansion without launching agents."
+- id: catalog
+  title: Add Carbon and make Hydrogen the Antigravity tier default
+  depends_on: []
+  size: medium
+  description: 'catalog: synchronize models, access notices, escalation rank, usage
+    coverage and the Carbon display name in sase.'
+- id: pools
+  title: Switch the five shipped pools and check Gemini effort
+  depends_on:
+  - catalog
+  size: medium
+  description: 'pools: enforce slug-based descent in the manifest check, change the
+    real defaults and exercise fallback and escalation.'
+- id: swarm
+  title: Add the optional research lead pool and remove automatic Grok
+  depends_on:
+  - pools
+  size: small
+  description: 'swarm: add the researchers bucket alias, update image and optional
+    researcher settings, and test expanded roles in sase-research-artifacts.'
+- id: personal
+  title: Enable the trial through the managed rsa snippet
+  depends_on:
+  - swarm
+  size: small
+  description: 'personal: migrate the chezmoi source after checking callers and verify
+    the merged configuration and swarm expansion without launching agents.'
 proposed_by: bbugyi200.athena.research.71.plan
 proposed_with: codex/gpt-6.3-astra
 decided_by: reviewer
 decided_via: tui
 create_time: 2026-12-17 09:33:39
 status: wip
+bead_id: sase-1zt
 ---
 
-- **PROMPT:**
-  [prompts/202612/gem_over_grok.md](https://github.com/sase-org/sase--agents/blob/main/prompts/202612/gem_over_grok.md)
+- **PROMPT:** [prompts/202612/gem_over_grok.md](https://github.com/sase-org/sase--agents/blob/main/prompts/202612/gem_over_grok.md)
+- **BEAD:** [sase-1zt](https://github.com/sase-org/sase--beads/blob/main/pages/sase-1zt/README.md)
 
 <!-- sase:links:start -->
 
