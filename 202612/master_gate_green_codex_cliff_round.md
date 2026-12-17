@@ -141,7 +141,7 @@ proposed_with: claude/opus
 decided_by: reviewer
 decided_via: tui
 create_time: 2026-12-16 10:36:55
-status: wip
+status: done
 bead_id: sase-1zk
 ---
 
