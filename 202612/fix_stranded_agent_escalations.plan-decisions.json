@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "placement",
+      "kind": "choice",
+      "ask": "Should stranded escalations attach to the stranded bead's agent session when available?",
+      "why": "Keeps epic phase recoveries in their clan/tab and avoids bead-assignee churn.",
+      "choices": [
+        {
+          "key": "session",
+          "label": "Attach as <session>--esc_<short> in the bead's session, clan, and tab; fall back if unattachable"
+        },
+        {
+          "key": "standalone",
+          "label": "Launch a separate escalation-<id> fork using ledger-verified bead takeover and the prior tab"
+        }
+      ],
+      "default": "session",
+      "effective_default": "session",
+      "requested_verified": false
+    }
+  ]
+}
