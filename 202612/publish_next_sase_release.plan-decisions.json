@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "core_cut",
+      "kind": "choice",
+      "ask": "How should sase-core's release-plz cut run once core CI is green?",
+      "why": "Today's 07:41 UTC cut failed on a macOS runner cancel; one dispatch clears both lag and red",
+      "choices": [
+        {
+          "key": "dispatch",
+          "label": "Trigger release-plz immediately once core CI passes without waiting for 07:41 UTC"
+        },
+        {
+          "key": "daily",
+          "label": "Wait via zero-weight monitor for sase-core's scheduled 07:41 UTC daily cron cut"
+        }
+      ],
+      "default": "dispatch",
+      "effective_default": "dispatch",
+      "requested_verified": false
+    },
+    {
+      "id": "merge_approval",
+      "kind": "choice",
+      "ask": "How should the releasable release PR be merged once rehearsal passes?",
+      "why": "Matches prior release epic sase-1s7 with one human confirmation before an irreversible PyPI tag",
+      "choices": [
+        {
+          "key": "gate",
+          "label": "Pause for one /sase_gate approval running the steward's exact merge argv"
+        },
+        {
+          "key": "direct",
+          "label": "Run the steward's exact merge argv directly once releasable and rehearsal is green"
+        }
+      ],
+      "default": "gate",
+      "effective_default": "gate",
+      "requested_verified": false
+    }
+  ]
+}
