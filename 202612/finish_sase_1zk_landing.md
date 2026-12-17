@@ -1,11 +1,13 @@
 ---
 tier: tale
 size: small
-title: Finish the sase-1zk landing — the service-host test never SIGTERMs its own
-  process, then close the epic
-goal: The service-host lifetime tests stop the host only after its SIGTERM handler
-  is installed and otherwise fail as normal assertions, a 20-run loaded proof at -n
-  8 closes sase-1vm, and epic sase-1zk is closed with its plan file marked done.
+title:
+  Finish the sase-1zk landing — the service-host test never SIGTERMs its own process,
+  then close the epic
+goal:
+  The service-host lifetime tests stop the host only after its SIGTERM handler is
+  installed and otherwise fail as normal assertions, a 20-run loaded proof at -n 8
+  closes sase-1vm, and epic sase-1zk is closed with its plan file marked done.
 proposed_by: bbugyi200.athena.sase-1zk.land
 proposed_with: claude/opus
 bead: sase-1zk
@@ -16,6 +18,11 @@ status: done
   [202612/master_gate_green_codex_cliff_round.md](https://github.com/sase-org/sase--plans/blob/main/202612/master_gate_green_codex_cliff_round.md)
 - **BEAD:**
   [sase-1zk](https://github.com/sase-org/sase--beads/blob/main/pages/sase-1zk/README.md)
+- **AGENTS:**
+  - [bbugyi200.athena.sase-1zk.land](https://github.com/sase-org/sase--agents/blob/main/sessions/bbugyi200.athena.sase-1zk.land.md)
+- **COMMITS:**
+  - [c26f916](https://github.com/sase-org/sase--plans/commit/c26f916b889bafe34792dffcea232accac31d7ed)
+    — docs(plans): mark sase-1zk epic plan done after landing closeout
 
 # Plan: finish landing epic sase-1zk
 
