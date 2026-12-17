@@ -1,15 +1,13 @@
 ---
 tier: tale
 title: Finish atomic writer cleanup and concurrency checks
-goal:
-  Preserve each save across failures, prove readers see complete records, and catch new
-  fixed-temp writers in listed functions.
+goal: Preserve each save across failures, prove readers see complete records, and
+  catch new fixed-temp writers in listed functions.
 size: medium
 proposed_by: bbugyi200.athena.sase-1zk.8
 proposed_with: codex/gpt-6.3-astra
 bead: sase-1zk.8
-create_time: 2026-12-16 19:37:40
-status: wip
+status: done
 ---
 
 - **BEAD:**
