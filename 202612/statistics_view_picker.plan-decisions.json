@@ -1,0 +1,116 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "openers_and_digits",
+      "kind": "choice",
+      "ask": "Which keys should open the picker, and should digits jump immediately when the search box is empty?",
+      "why": "The v mnemonic is easy to discover and retaining 0 keeps 04 inside Statistics.",
+      "choices": [
+        {
+          "key": "both_jump",
+          "label": "Open with v or 0 and keep immediate jumps such as v4 and 04"
+        },
+        {
+          "key": "zero_jump",
+          "label": "Keep 0 as the only select_view key and preserve 04"
+        },
+        {
+          "key": "both_search",
+          "label": "Open with v or 0 and type digits into search, losing instant jumps"
+        },
+        {
+          "key": "zero_search",
+          "label": "Keep 0 as the only select_view key and type digits into search, losing instant jumps"
+        }
+      ],
+      "default": "both_jump",
+      "effective_default": "both_jump",
+      "requested_verified": false
+    },
+    {
+      "id": "history",
+      "kind": "choice",
+      "ask": "Which row should start highlighted, and should view history survive closing Admin Center?",
+      "why": "Enter returns to the previous view in two keystrokes including the opener, even after reopening.",
+      "choices": [
+        {
+          "key": "last_session",
+          "label": "Prefer Last when available and resume the view and recent choices on reopen"
+        },
+        {
+          "key": "current_session",
+          "label": "Prefer the active view and resume the view and recent choices on reopen"
+        },
+        {
+          "key": "last_local",
+          "label": "Prefer Last when available and reset to Overview on reopen"
+        },
+        {
+          "key": "current_local",
+          "label": "Prefer the active view and reset to Overview on reopen"
+        }
+      ],
+      "default": "last_session",
+      "effective_default": "last_session",
+      "requested_verified": false
+    },
+    {
+      "id": "header",
+      "kind": "choice",
+      "ask": "Should the header include the Statistics title and a clickable position indicator?",
+      "why": "Position and mouse navigation remain visible while the dashboard gains a row.",
+      "choices": [
+        {
+          "key": "pager",
+          "label": "Show the title, view button and position, with arrows for adjacent views where space allows"
+        },
+        {
+          "key": "minimal",
+          "label": "Show the view button and status alone, giving up position and single-click stepping"
+        }
+      ],
+      "default": "pager",
+      "effective_default": "pager",
+      "requested_verified": false
+    },
+    {
+      "id": "palette",
+      "kind": "choice",
+      "ask": "Should the app Command Palette also offer direct jumps to individual Statistics views now?",
+      "why": "The in-pane picker solves the navigation problem without expanding the global command list.",
+      "choices": [
+        {
+          "key": "later",
+          "label": "Keep Open statistics and defer individual commands to a follow-up"
+        },
+        {
+          "key": "include",
+          "label": "Add a direct command for each current view to the top-level palette"
+        }
+      ],
+      "default": "later",
+      "effective_default": "later",
+      "requested_verified": false
+    },
+    {
+      "id": "strip_labels",
+      "kind": "choice",
+      "ask": "Should the registry drop the old compact and micro labels when the strip is removed?",
+      "why": "Only the retiring Statistics strip consumes these abbreviations in production.",
+      "choices": [
+        {
+          "key": "remove",
+          "label": "Delete both fields, their lookup maps and re-exports, retaining compact descriptions"
+        },
+        {
+          "key": "retain",
+          "label": "Preserve the abbreviated labels and maps for existing importers without displaying them"
+        }
+      ],
+      "default": "remove",
+      "effective_default": "remove",
+      "requested_verified": false
+    }
+  ]
+}
