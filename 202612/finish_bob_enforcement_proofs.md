@@ -1,8 +1,9 @@
 ---
 tier: tale
 title: Finish the Bob enforcement proofs and land the delegated phase
-goal: Deliver failure notifications and prove launch replay, finalizer outcomes and
-  privacy on real fixture data before closing the proof epic and its parent phase.
+goal:
+  Deliver failure notifications and prove launch replay, finalizer outcomes and privacy
+  on real fixture data before closing the proof epic and its parent phase.
 size: medium
 proposed_by: bbugyi200.athena.sase-1yx.6.1.12.1.land
 proposed_with: codex/gpt-6.3-astra
@@ -12,6 +13,11 @@ status: done
 
 - **BEAD:**
   [sase-1yx.6.1.12.1](https://github.com/sase-org/sase--beads/blob/main/pages/sase-1yx/sase-1yx.6.1.12.1.md)
+- **AGENTS:**
+  - [bbugyi200.athena.sase-1yx.6.1.12.1.land](https://github.com/sase-org/sase--agents/blob/main/sessions/bbugyi200.athena.sase-1yx.6.1.12.1.land.md)
+- **COMMITS:**
+  - [689f612](https://github.com/bobs-org/sase-bob/commit/689f612f3990a125332d7dc27d7868bf06207242)
+    — test(e2e): harden Bob enforcement proofs for failure, replay and privacy
 
 # Finish the Bob enforcement proofs and land the delegated phase
 
