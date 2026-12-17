@@ -1,9 +1,8 @@
 ---
 tier: tale
 title: Finish Bob enforcement and land sase-1yx.6.1
-goal:
-  Prevent duplicate or unauthorized submissions, recover card actions safely, restore
-  coverage and close the enforcement epic and its parent phase.
+goal: Prevent duplicate or unauthorized submissions, recover card actions safely,
+  restore coverage and close the enforcement epic and its parent phase.
 size: medium
 proposed_by: bbugyi200.athena.sase-1yx.6.1.land
 proposed_with: codex/gpt-6.3-astra
@@ -13,11 +12,6 @@ status: done
 
 - **BEAD:**
   [sase-1yx.6.1](https://github.com/sase-org/sase--beads/blob/main/pages/sase-1yx/sase-1yx.6.1.md)
-- **AGENTS:**
-  - [bbugyi200.athena.sase-1yx.6.1.land](https://github.com/sase-org/sase--agents/blob/main/sessions/bbugyi200.athena.sase-1yx.6.1.land.md)
-- **COMMITS:**
-  - [fe97466](https://github.com/sase-org/sase/commit/fe9746667ffac273d4a48a30cdab1068f0d90bc8)
-    — fix(approved-launch): use New York daily admission counts
 
 # Finish Bob enforcement and land sase-1yx.6.1
 
