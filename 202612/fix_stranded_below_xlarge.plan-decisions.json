@@ -1,0 +1,84 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "strand_default_on",
+      "kind": "choice",
+      "ask": "Should stranded-work recovery be on by default (escalation.strand_chop_enabled defaults to true)?",
+      "why": "The invariant should hold out of the box; the rollout cutoff keeps old backlogs unswept",
+      "choices": [
+        {
+          "key": "flip",
+          "label": "Fresh installs escalate below-floor strands without a config edit; the switch stays"
+        },
+        {
+          "key": "keep",
+          "label": "Default stays false; the invariant holds only where a config enables it (athena, apollo do)"
+        }
+      ],
+      "default": "flip",
+      "effective_default": "flip",
+      "requested_verified": false
+    },
+    {
+      "id": "memory_decisions",
+      "kind": "toggle",
+      "ask": "Add decision below-floor-strands-escalate and mark escalation-floors superseded-in-part by it?",
+      "default": true,
+      "effective_default": true,
+      "memory": {
+        "selectors": [
+          "decisions"
+        ]
+      },
+      "requested": "Can you help me complete the work associated with the ^fix-stranded-lt-xlarge task in the ~/bob/sase.md file?",
+      "provenance": "asked",
+      "requested_verified": true,
+      "resolved": [
+        {
+          "selector": "decisions",
+          "kind": "web",
+          "scope": "project",
+          "path": "sase/memory/decisions.md",
+          "type": "web",
+          "exists": true,
+          "strands": [
+            "A Gate Never Blocks An Agent",
+            "Adapters Normalize Harnesses",
+            "Agents Are Single-Turn",
+            "Agents-Sync Is Publish-Only, The Import Leg Is Deleted",
+            "Below-Floor Human Boundaries Escalate Before a Human",
+            "Check-Full Is Explicit-Only",
+            "CI Is Two-Speed",
+            "Completion Is Host-Owned",
+            "Expensive Commands Are Recorded Before They Are Admitted",
+            "Explicit Handoff Fails Closed",
+            "Global Install Is Human-Only",
+            "Goal Ledger",
+            "Goals Host Binds",
+            "Guarded Recipes Refuse Raw Agent Runs",
+            "Handoffs End Through Host Completion",
+            "Hold Admission Uses Pull Evaluation With Fail-Open TTL",
+            "Instructions Are Rendered Per Invocation And Delivered By Adapters",
+            "Legacy V1 Agent Transport Is Read-Only History, Not An Import Source",
+            "Machine Artifact-Link Writes Stay Off the Primary",
+            "Memory Links Are Authored",
+            "Memory Webs",
+            "Memory Webs Render In Their Own Section",
+            "Native Helpers Return; Only Roots Declare",
+            "No Retrieval Mechanism Before Its Corpus",
+            "Plugins May Mount Top-Level Commands",
+            "Projects Are Shown By Name, Never By Directory Key",
+            "Receipts Prove Before They Skip",
+            "Rosters Load On Demand",
+            "Size Aliases Descend The Effort Ladder",
+            "The Committed AGENTS.md Stays A Readable Projection",
+            "The Rust Core Is Required",
+            "Triage Annotates; It Never Changes an Exit Code",
+            "Verification Is Two-Speed"
+          ]
+        }
+      ]
+    }
+  ]
+}
