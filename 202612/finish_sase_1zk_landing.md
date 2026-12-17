@@ -1,18 +1,15 @@
 ---
 tier: tale
 size: small
-title:
-  Finish the sase-1zk landing — the service-host test never SIGTERMs its own process,
-  then close the epic
-goal:
-  The service-host lifetime tests stop the host only after its SIGTERM handler is
-  installed and otherwise fail as normal assertions, a 20-run loaded proof at -n 8
-  closes sase-1vm, and epic sase-1zk is closed with its plan file marked done.
+title: Finish the sase-1zk landing — the service-host test never SIGTERMs its own
+  process, then close the epic
+goal: The service-host lifetime tests stop the host only after its SIGTERM handler
+  is installed and otherwise fail as normal assertions, a 20-run loaded proof at -n
+  8 closes sase-1vm, and epic sase-1zk is closed with its plan file marked done.
 proposed_by: bbugyi200.athena.sase-1zk.land
 proposed_with: claude/opus
 bead: sase-1zk
-create_time: 2026-12-16 22:13:40
-status: wip
+status: done
 ---
 
 - **PARENT:**
