@@ -1,15 +1,13 @@
 ---
 tier: tale
 title: Finish the Gemini picker snapshot and land sase-1zt
-goal:
-  Verify the Carbon picker and accurate routing docs, then close sase-1zt and mark its
-  plan done.
+goal: Verify the Carbon picker and accurate routing docs, then close sase-1zt and
+  mark its plan done.
 size: small
 proposed_by: bbugyi200.athena.sase-1zt.land
 proposed_with: codex/gpt-6.3-astra
 bead: sase-1zt
-create_time: 2026-12-17 12:44:02
-status: wip
+status: done
 ---
 
 - **PARENT:**
