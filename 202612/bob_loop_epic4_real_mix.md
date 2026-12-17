@@ -1,128 +1,109 @@
 ---
 tier: epic
-title:
-  "Bob loop epic 4 · real mix: research and plan modes, Delegate, Agents dash, and
-  life-area opt-in"
-goal:
-  "Land #agent_research (lead-only binding, canonical file:explicit registration into
-  the research-highlights / #ref flow), #agent_plan (plan gate as Needs you, child epic
-  as Epic · k/n, opt-in delegated parent close for bob tasks only), Task Card Delegate
-  with route and visibility preview, the Agents dash grouped by delegation, and
-  multi-store private life-area verification — all inert behind default-off switches
-  until rollout-4."
+title: 'Bob loop epic 4 · real mix: research and plan modes, Delegate, Agents dash,
+  and life-area opt-in'
+goal: 'Land #agent_research (lead-only binding, canonical file:explicit registration
+  into the research-highlights / #ref flow), #agent_plan (plan gate as Needs you,
+  child epic as Epic · k/n, opt-in delegated parent close for bob tasks only), Task
+  Card Delegate with route and visibility preview, the Agents dash grouped by delegation,
+  and multi-store private life-area verification — all inert behind default-off switches
+  until rollout-4.'
 parent_bead: sase-1yx.8
 phases:
-  - id: core-delegated-close
-    title:
-      sase-core · opt-in delegated parent close for bob tasks and plan-rejected host
-      verdict
-    depends_on: []
-    size: medium
-    description:
-      "core-delegated-close: add TaskTypeCloseWire.delegated_parent_close, immutable
-      IssueWire.close_on_delegated_child, opt-in Task-parent rollup in
-      close_one_and_delegated_parent that refuses rejected/canceled children and
-      preserves return withholding, plus plan_rejected and waiting support in
-      host_completion_verdict and PyO3 bindings."
-  - id: bob-cli-contracts
-    title:
-      bob-cli · targeted note/line request preview and sparse progress and
-      report_artifact keys
-    depends_on: []
-    size: medium
-    description:
-      "bob-cli-contracts: add read-only --note/--line targeting to bob agents requests
-      and strictly additive schema-1 sparse dispatch keys progress and report_artifact
-      on Agent Note v1 (update -O dispatch, list, show, inert boundary, and docs)."
-  - id: sase-plan-research
-    title:
-      sase · delegated task-parent adapters, research-swarm task launch, and clan/report
-      read helpers
-    depends_on:
-      - core-delegated-close
-    size: medium
-    description:
-      "sase-plan-research: ratchet sase-core-revision.txt, wire
-      close.delegated_parent_close stamping and bd/land_epic task-parent return
-      instructions, support multi-segment #research_swarm launches in sase bead work for
-      bob mode=research with lead-only .final bead binding and mandatory canonical
-      registration on default and linker paths, and expose read helpers in
-      sase.agent.host_completion."
-  - id: bridge-research
-    title:
-      "sase-bob · multi-store visibility, default-off mode switches, ledger v6, and
-      #agent_research end to end"
-    depends_on:
-      - bob-cli-contracts
-      - sase-plan-research
-    size: medium
-    description:
-      "bridge-research: build #agent_research first — add default-off bob_sase.modes and
-      bob_sase.research config, mode-aware multi-store VisibilityResolver, expanded bob
-      task-type modes, append-only ledger v6, BobClient extensions, and research
-      intake/draft/claim/harvest/redo verifying canonical file:explicit registration on
-      default and linker paths and writing report_artifact."
-  - id: bridge-plan-preview
-    title:
-      "sase-bob · #agent_plan lifecycle, sase bob preview, and life-area sentinel check"
-    depends_on:
-      - bridge-research
-    size: medium
-    description:
-      "bridge-plan-preview: add #agent_plan intake, size=large drafting, and harvest
-      (Needs you on plan gate, Epic · k/n child-epic progress, Failed on
-      rejected/canceled children or withheld returns, Review only on settled delivery),
-      plus read-only sase bob preview (--task or --note/--line) and sase bob area-check
-      for rollout-4."
-  - id: plugins-delegate
-    title:
-      bob-plugins · chip/card progress and report_artifact plus Task Card Delegate with
-      route preview
-    depends_on:
-      - bob-cli-contracts
-      - bridge-plan-preview
-    size: medium
-    description:
-      "plugins-delegate: render sparse progress (Epic · k/n with honest Checking
-      degradation) and host-attested report_artifact on Agent Chips and Agent Card, and
-      add the opt-in Task Card Delegate action (d) behind agent_card.delegate with async
-      desktop sase bob preview before writing #agent, #agent_plan, or #agent_research."
-  - id: plugins-dash
-    title: bob-plugins · the Agents dash grouped by delegation with real zero state
-    depends_on:
-      - plugins-delegate
-    size: medium
-    description:
-      "plugins-dash: add the opt-in bob-agents Markdown block and Open Agents Dash
-      command behind agents_dash.enabled in bob-ledger-tools — pure metadata-cache read,
-      grouped by delegation (folding superseded redo chains), ordered Needs you / Failed
-      / Ready to review / Held / Running, calm zero state with no badge, and
-      keyboard-first Agent Card openers."
-  - id: prove
-    title:
-      sase-bob e2e · cross-repo exit proofs for research, plan, preview, dash, and
-      life-area sentinels
-    depends_on:
-      - bridge-plan-preview
-      - plugins-dash
-    size: large
-    description:
-      "prove: real debug bob + source sase/sase-core + sase-research-artifacts +
-      bob_research_capture exit proofs covering #agent_research (default and linker
-      paths, single research-highlights ADD, missing-registration refusal), #agent_plan
-      (tale, epic Epic · k/n, opt-in parent cascade, non-bob untouched,
-      rejected/canceled refusal), preview/area-check, and full-surface private life-area
-      sentinel checks."
+- id: core-delegated-close
+  title: sase-core · opt-in delegated parent close for bob tasks and plan-rejected
+    host verdict
+  depends_on: []
+  size: medium
+  description: 'core-delegated-close: add TaskTypeCloseWire.delegated_parent_close,
+    immutable IssueWire.close_on_delegated_child, opt-in Task-parent rollup in close_one_and_delegated_parent
+    that refuses rejected/canceled children and preserves return withholding, plus
+    plan_rejected and waiting support in host_completion_verdict and PyO3 bindings.'
+- id: bob-cli-contracts
+  title: bob-cli · targeted note/line request preview and sparse progress and report_artifact
+    keys
+  depends_on: []
+  size: medium
+  description: 'bob-cli-contracts: add read-only --note/--line targeting to bob agents
+    requests and strictly additive schema-1 sparse dispatch keys progress and report_artifact
+    on Agent Note v1 (update -O dispatch, list, show, inert boundary, and docs).'
+- id: sase-plan-research
+  title: sase · delegated task-parent adapters, research-swarm task launch, and clan/report
+    read helpers
+  depends_on:
+  - core-delegated-close
+  size: medium
+  description: 'sase-plan-research: ratchet sase-core-revision.txt, wire close.delegated_parent_close
+    stamping and bd/land_epic task-parent return instructions, support multi-segment
+    #research_swarm launches in sase bead work for bob mode=research with lead-only
+    .final bead binding and mandatory canonical registration on default and linker
+    paths, and expose read helpers in sase.agent.host_completion.'
+- id: bridge-research
+  title: 'sase-bob · multi-store visibility, default-off mode switches, ledger v6,
+    and #agent_research end to end'
+  depends_on:
+  - bob-cli-contracts
+  - sase-plan-research
+  size: medium
+  description: 'bridge-research: build #agent_research first — add default-off bob_sase.modes
+    and bob_sase.research config, mode-aware multi-store VisibilityResolver, expanded
+    bob task-type modes, append-only ledger v6, BobClient extensions, and research
+    intake/draft/claim/harvest/redo verifying canonical file:explicit registration
+    on default and linker paths and writing report_artifact.'
+- id: bridge-plan-preview
+  title: 'sase-bob · #agent_plan lifecycle, sase bob preview, and life-area sentinel
+    check'
+  depends_on:
+  - bridge-research
+  size: medium
+  description: 'bridge-plan-preview: add #agent_plan intake, size=large drafting,
+    and harvest (Needs you on plan gate, Epic · k/n child-epic progress, Failed on
+    rejected/canceled children or withheld returns, Review only on settled delivery),
+    plus read-only sase bob preview (--task or --note/--line) and sase bob area-check
+    for rollout-4.'
+- id: plugins-delegate
+  title: bob-plugins · chip/card progress and report_artifact plus Task Card Delegate
+    with route preview
+  depends_on:
+  - bob-cli-contracts
+  - bridge-plan-preview
+  size: medium
+  description: 'plugins-delegate: render sparse progress (Epic · k/n with honest Checking
+    degradation) and host-attested report_artifact on Agent Chips and Agent Card,
+    and add the opt-in Task Card Delegate action (d) behind agent_card.delegate with
+    async desktop sase bob preview before writing #agent, #agent_plan, or #agent_research.'
+- id: plugins-dash
+  title: bob-plugins · the Agents dash grouped by delegation with real zero state
+  depends_on:
+  - plugins-delegate
+  size: medium
+  description: 'plugins-dash: add the opt-in bob-agents Markdown block and Open Agents
+    Dash command behind agents_dash.enabled in bob-ledger-tools — pure metadata-cache
+    read, grouped by delegation (folding superseded redo chains), ordered Needs you
+    / Failed / Ready to review / Held / Running, calm zero state with no badge, and
+    keyboard-first Agent Card openers.'
+- id: prove
+  title: sase-bob e2e · cross-repo exit proofs for research, plan, preview, dash,
+    and life-area sentinels
+  depends_on:
+  - bridge-plan-preview
+  - plugins-dash
+  size: large
+  description: 'prove: real debug bob + source sase/sase-core + sase-research-artifacts
+    + bob_research_capture exit proofs covering #agent_research (default and linker
+    paths, single research-highlights ADD, missing-registration refusal), #agent_plan
+    (tale, epic Epic · k/n, opt-in parent cascade, non-bob untouched, rejected/canceled
+    refusal), preview/area-check, and full-surface private life-area sentinel checks.'
 proposed_by: bbugyi200.athena.sase-1yx.8
 proposed_with: agy/gemini-4-neon-xhigh
 create_time: 2026-12-17 15:30:08
 status: wip
+bead_id: sase-1yx.8.1
 ---
 
-- **PROMPT:**
-  [prompts/202612/bob_loop_epic4_real_mix.md](https://github.com/sase-org/sase--agents/blob/main/prompts/202612/bob_loop_epic4_real_mix.md)
-- **PARENT:**
-  [202612/bob_loop_umbrella.md](https://github.com/sase-org/sase--plans/blob/main/202612/bob_loop_umbrella.md)
+- **PROMPT:** [prompts/202612/bob_loop_epic4_real_mix.md](https://github.com/sase-org/sase--agents/blob/main/prompts/202612/bob_loop_epic4_real_mix.md)
+- **PARENT:** [202612/bob_loop_umbrella.md](https://github.com/sase-org/sase--plans/blob/main/202612/bob_loop_umbrella.md)
+- **BEAD:** [sase-1yx.8.1](https://github.com/sase-org/sase--beads/blob/main/pages/sase-1yx/sase-1yx.8.1.md)
 
 # Bob loop epic 4 · real mix
 
