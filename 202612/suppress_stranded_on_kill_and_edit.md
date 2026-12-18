@@ -1,71 +1,64 @@
 ---
 tier: epic
 title: Suppress stranded-bead notifications during ,x kill-and-edit
-goal: "Bead-linked agents killed and relaunched with ,x (and ,X) never trigger
-  false-positive stranded-bead notifications, ACE toasts, escalation launches, or zombie
-  .land relaunches while the user edits and submits the replacement, and genuinely
-  abandoned or failed relaunches still surface truthfully.
+goal: 'Bead-linked agents killed and relaunched with ,x (and ,X) never trigger false-positive
+  stranded-bead notifications, ACE toasts, escalation launches, or zombie .land relaunches
+  while the user edits and submits the replacement, and genuinely abandoned or failed
+  relaunches still surface truthfully.
 
-  "
+  '
 decisions:
   cancel_release:
     ask: When should cancelling a ,x prompt release its stranded-bead hold?
     choices:
-      immediate:
-        Drop the hold on Esc, stash, or empty editor so abandoned kills alert on the
-        next wait_checks tick
-      grace:
-        Keep a 120-second settling window after cancel so reopening from prompt history
-        avoids an alert
+      immediate: Drop the hold on Esc, stash, or empty editor so abandoned kills alert
+        on the next wait_checks tick
+      grace: Keep a 120-second settling window after cancel so reopening from prompt
+        history avoids an alert
     default: immediate
-    why:
-      An abandoned ,x leaves the bead unowned, and immediate release keeps wait_checks
+    why: An abandoned ,x leaves the bead unowned, and immediate release keeps wait_checks
       truthful
     answer: immediate
   include_wait_relaunch:
     ask: Should the relaunch hold also protect w wait-relaunch on running bead agents?
     default: true
-    why:
-      w runs the same kill-and-relaunch barrier on bead agents and hits the same
+    why: w runs the same kill-and-relaunch barrier on bead agents and hits the same
       zero-grace window
     answer: true
 phases:
-  - id: core-relaunch-ownership
-    title: Add relaunch_in_flight ownership to sase-core
-    depends_on: []
-    size: small
-    description:
-      "core-relaunch-ownership: add additive relaunch_in_flight wire fields and
-      owned/relaunch classification to sase-core stranded-work and zombie-plan
-      evaluators."
-  - id: relaunch-hold-store-and-collectors
-    title: Durable relaunch hold store, collectors, and cache invalidation
-    depends_on:
-      - core-relaunch-ownership
-    size: medium
-    description:
-      "relaunch-hold-store-and-collectors: ratchet sase-core-revision.txt, add lock-free
-      per-operation hold files, wire relaunch_in_flight into collectors, and invalidate
-      stranded/zombie caches."
-  - id: tui-relaunch-hold-lifecycle
-    title: Wire TUI relaunch hold lifecycle and update docs
-    depends_on:
-      - relaunch-hold-store-and-collectors
-    size: medium
-    description:
-      "tui-relaunch-hold-lifecycle: wire acquire, transition, rollback, and cleanup
-      across TUI ,x/,X/w relaunch flows and update bead-lifecycle and notification
-      reference docs."
+- id: core-relaunch-ownership
+  title: Add relaunch_in_flight ownership to sase-core
+  depends_on: []
+  size: small
+  description: 'core-relaunch-ownership: add additive relaunch_in_flight wire fields
+    and owned/relaunch classification to sase-core stranded-work and zombie-plan evaluators.'
+- id: relaunch-hold-store-and-collectors
+  title: Durable relaunch hold store, collectors, and cache invalidation
+  depends_on:
+  - core-relaunch-ownership
+  size: medium
+  description: 'relaunch-hold-store-and-collectors: ratchet sase-core-revision.txt,
+    add lock-free per-operation hold files, wire relaunch_in_flight into collectors,
+    and invalidate stranded/zombie caches.'
+- id: tui-relaunch-hold-lifecycle
+  title: Wire TUI relaunch hold lifecycle and update docs
+  depends_on:
+  - relaunch-hold-store-and-collectors
+  size: medium
+  description: 'tui-relaunch-hold-lifecycle: wire acquire, transition, rollback, and
+    cleanup across TUI ,x/,X/w relaunch flows and update bead-lifecycle and notification
+    reference docs.'
 proposed_by: bbugyi200.athena.1od
 proposed_with: agy/gemini-4-neon-xhigh
 decided_by: reviewer
 decided_via: telegram
 create_time: 2026-12-18 11:28:09
 status: wip
+bead_id: sase-209
 ---
 
-- **PROMPT:**
-  [prompts/202612/suppress_stranded_on_kill_and_edit.md](https://github.com/sase-org/sase--agents/blob/main/prompts/202612/suppress_stranded_on_kill_and_edit.md)
+- **PROMPT:** [prompts/202612/suppress_stranded_on_kill_and_edit.md](https://github.com/sase-org/sase--agents/blob/main/prompts/202612/suppress_stranded_on_kill_and_edit.md)
+- **BEAD:** [sase-209](https://github.com/sase-org/sase--beads/blob/main/pages/sase-209/README.md)
 
 # Suppress Stranded-Bead Notifications During `,x` Kill-and-Edit
 
