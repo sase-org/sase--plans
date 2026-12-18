@@ -1,64 +1,59 @@
 ---
 tier: epic
 title: Explicit tale coder model routing, validation, and visibility
-goal: "Honor optional top-level `model` on approved tale plans across `%auto`, live
-  approval gates, and direct `sase plan approve` while keeping tale `size` restricted to
-  `xsmall | small | medium`, guarding cross-tier epic-to-tale conversions, validating
+goal: 'Honor optional top-level `model` on approved tale plans across `%auto`, live
+  approval gates, and direct `sase plan approve` while keeping tale `size` restricted
+  to `xsmall | small | medium`, guarding cross-tier epic-to-tale conversions, validating
   authored `model` fields against the live catalog, and surfacing tale coder models
   across TUI and CLI review views.
 
-  "
+  '
 phases:
-  - id: routing
-    title: Tale model routing, cross-tier guard, and directive formatting
-    depends_on: []
-    size: medium
-    description:
-      "routing: wire `plan.model` in tale follow-up routing, strip epic land `model` on
-      epic-to-tale downgrade, remove the direct-approval `@medium` fallback swallow,
-      extract shared `%model` directive formatting, and fix `@effort` handling in
-      `format_model_directive_value`."
-  - id: validation
-    title: Host-side authoring and approval-preflight model validation
-    depends_on:
-      - routing
-    size: small
-    description:
-      "validation: validate `plan.model` and `phases[].model` via `classify_model_value`
-      during `sase plan validate`, `sase plan propose`, live-gate preflight, and direct
-      approval while leaving archived-mode committed-plan sweeps untouched."
-  - id: surfaces
-    title: TUI and CLI visibility for top-level plan models
-    depends_on:
-      - routing
-      - validation
-    size: medium
-    description:
-      "surfaces: display top-level `model` in `PlanDisplay`, `sase plan show`,
-      `PlanApprovalModal`, `ApproveOptionsModal` (with `@effort` splitting), and
-      live-gate `sase plan approve --dry-run`."
-  - id: docs
-    title: Authoring guidance, reference docs, and optional skill/memory updates
-    depends_on:
-      - validation
-    size: small
-    description:
-      "docs: update `sase plan validate --explain` tale guidance and five reference
-      docs, plus the decision-gated `/sase_plan` skill template and `sase_sizes.md`
-      memory template updates."
+- id: routing
+  title: Tale model routing, cross-tier guard, and directive formatting
+  depends_on: []
+  size: medium
+  description: 'routing: wire `plan.model` in tale follow-up routing, strip epic land
+    `model` on epic-to-tale downgrade, remove the direct-approval `@medium` fallback
+    swallow, extract shared `%model` directive formatting, and fix `@effort` handling
+    in `format_model_directive_value`.'
+- id: validation
+  title: Host-side authoring and approval-preflight model validation
+  depends_on:
+  - routing
+  size: small
+  description: 'validation: validate `plan.model` and `phases[].model` via `classify_model_value`
+    during `sase plan validate`, `sase plan propose`, live-gate preflight, and direct
+    approval while leaving archived-mode committed-plan sweeps untouched.'
+- id: surfaces
+  title: TUI and CLI visibility for top-level plan models
+  depends_on:
+  - routing
+  - validation
+  size: medium
+  description: 'surfaces: display top-level `model` in `PlanDisplay`, `sase plan show`,
+    `PlanApprovalModal`, `ApproveOptionsModal` (with `@effort` splitting), and live-gate
+    `sase plan approve --dry-run`.'
+- id: docs
+  title: Authoring guidance, reference docs, and optional skill/memory updates
+  depends_on:
+  - validation
+  size: small
+  description: 'docs: update `sase plan validate --explain` tale guidance and five
+    reference docs, plus the decision-gated `/sase_plan` skill template and `sase_sizes.md`
+    memory template updates.'
 decisions:
   update_sase_plan_skill:
     ask: Add tale model routing guidance to the /sase_plan skill template?
     default: false
-    why:
-      Keep agent skill instructions unchanged unless requested; --explain covers
+    why: Keep agent skill instructions unchanged unless requested; --explain covers
       authoring
     answer: true
   update_sase_sizes_memory:
     ask: Add tale model routing guidance to sase_sizes.md?
     default: false
     memory:
-      - sase_sizes.md
+    - sase_sizes.md
     answer: true
 proposed_by: bbugyi200.athena.research.77.plan
 proposed_with: agy/gemini-4-neon-xhigh
@@ -66,10 +61,11 @@ decided_by: reviewer
 decided_via: tui
 create_time: 2026-12-18 08:46:53
 status: wip
+bead_id: sase-204
 ---
 
-- **PROMPT:**
-  [prompts/202612/tale_explicit_model_routing.md](https://github.com/sase-org/sase--agents/blob/main/prompts/202612/tale_explicit_model_routing.md)
+- **PROMPT:** [prompts/202612/tale_explicit_model_routing.md](https://github.com/sase-org/sase--agents/blob/main/prompts/202612/tale_explicit_model_routing.md)
+- **BEAD:** [sase-204](https://github.com/sase-org/sase--beads/blob/main/pages/sase-204/README.md)
 
 <!-- sase:links:start -->
 
