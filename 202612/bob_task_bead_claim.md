@@ -1,145 +1,124 @@
 ---
 tier: epic
 title: Unify SASE-to-Bob task claiming across
-goal: "Attach active SASE workers to Obsidian Bob tasks through one guarded sase bob
+goal: 'Attach active SASE workers to Obsidian Bob tasks through one guarded sase bob
   claim engine so #bob(...) and /bob_task_bead deliver full origin: dispatch Agent
-  Cards, enforced evidence, and truthful Review on the writer host without
-  double-launching or mutating on refusal.
+  Cards, enforced evidence, and truthful Review on the writer host without double-launching
+  or mutating on refusal.
 
-  "
+  '
 decisions:
   upgrade_bob_macro:
-    ask:
-      "Upgrade #bob(<locator>) on the writer host to call sase bob claim alongside the
-      fallback skill?"
+    ask: 'Upgrade #bob(<locator>) on the writer host to call sase bob claim alongside
+      the fallback skill?'
     choices:
-      upgrade:
-        "Route #bob(...) through sase bob claim on writer (origin: bind fallback
-        off-writer)"
-      skill_only:
-        "Keep #bob(...) on Epic 1 origin: bind; expose sase bob claim via skill and CLI
-        only"
+      upgrade: 'Route #bob(...) through sase bob claim on writer (origin: bind fallback
+        off-writer)'
+      skill_only: 'Keep #bob(...) on Epic 1 origin: bind; expose sase bob claim via
+        skill and CLI only'
     default: upgrade
-    why:
-      "Shares claim.py, avoids a degraded #bob(...) UX, and solves #research_swarm
-      .linker delivery."
+    why: 'Shares claim.py, avoids a degraded #bob(...) UX, and solves #research_swarm
+      .linker delivery.'
     answer: upgrade
   require_dispatch_ok:
-    ask:
-      Require the routed SASE project to be listed in bob_sase.dispatch_ok for sase bob
-      claim?
+    ask: Require the routed SASE project to be listed in bob_sase.dispatch_ok for
+      sase bob claim?
     choices:
-      route_and_privacy:
-        Enforce route, same-project equality, and privacy gates without dispatch_ok;
-        redo keeps dispatch_ok
-      enforce_dispatch_ok:
-        Also require project in bob_sase.dispatch_ok, refusing claims outside
-        auto-dispatch projects
+      route_and_privacy: Enforce route, same-project equality, and privacy gates without
+        dispatch_ok; redo keeps dispatch_ok
+      enforce_dispatch_ok: Also require project in bob_sase.dispatch_ok, refusing
+        claims outside auto-dispatch projects
     default: route_and_privacy
-    why:
-      A human already launched the worker (matching ^better-bob); autonomous redo still
-      checks it.
+    why: A human already launched the worker (matching ^better-bob); autonomous redo
+      still checks it.
     answer: route_and_privacy
   skill_name:
     ask: What slash-command name should the fallback claiming skill use?
     choices:
-      bob_task_bead:
-        Ship /bob_task_bead matching ^bob-task-bead-skill while routing solely via sase
-        bob claim
+      bob_task_bead: Ship /bob_task_bead matching ^bob-task-bead-skill while routing
+        solely via sase bob claim
       bob_claim: Ship /bob_claim mirroring the sase bob claim CLI verb
     default: bob_task_bead
-    why:
-      Matches Bryan's task title and mental model while routing exclusively through sase
-      bob claim.
+    why: Matches Bryan's task title and mental model while routing exclusively through
+      sase bob claim.
     answer: bob_claim
   allow_scheduled_blocked:
     ask: Allow sase bob claim on [?] tasks blocked only by future schedule or priority?
     choices:
-      date_and_priority:
-        Permit date/priority [?] tickler pull-ins while refusing dep, unknown, prj,
-        awaiting, and stale
-      refuse_all:
-        Refuse every task with lane == blocked or eligible == false regardless of
-        blocked_reason
+      date_and_priority: Permit date/priority [?] tickler pull-ins while refusing
+        dep, unknown, prj, awaiting, and stale
+      refuse_all: Refuse every task with lane == blocked or eligible == false regardless
+        of blocked_reason
     default: date_and_priority
-    why:
-      Pulling scheduled tickler tasks forward manually is routine; dep/prj blocks have
-      unmet prereqs.
+    why: Pulling scheduled tickler tasks forward manually is routine; dep/prj blocks
+      have unmet prereqs.
     answer: date_and_priority
   chezmoi_copy_template:
-    ask:
-      "Have the land agent file a follow-up bead for adding a Cmd+Y, b #bob(...) copy
-      template?"
+    ask: 'Have the land agent file a follow-up bead for adding a Cmd+Y, b #bob(...)
+      copy template?'
     choices:
-      skip:
-        Keep this epic self-contained in sase and sase-bob with no dotfiles follow-up
+      skip: Keep this epic self-contained in sase and sase-bob with no dotfiles follow-up
         bead
-      file_followup:
-        "Keep this epic self-contained and file a small follow-up bead to add key: b in
-        bob/config.yml"
+      file_followup: 'Keep this epic self-contained and file a small follow-up bead
+        to add key: b in bob/config.yml'
     default: skip
-    why:
-      "Avoids cross-repo dotfiles coupling during rollout; key: b can be added anytime
-      independently."
+    why: 'Avoids cross-repo dotfiles coupling during rollout; key: b can be added
+      anytime independently.'
     answer: skip
 phases:
-  - id: sase-turn-bead-binding
-    title: SASE assigned-bead fallback, atomic turn binding, and work_research fix
-    depends_on: []
-    size: medium
-    description:
-      "sase-turn-bead-binding: unify assigned-bead resolution, add atomic bind_turn_bead
-      with live runner/followup preservation, and fix work_research -e syntax."
-  - id: bob-ledger-v7-and-sase-api
-    title: Ledger v7 attached-worker schema and sase_api adapters
-    depends_on:
-      - sase-turn-bead-binding
-    size: medium
-    description:
-      "bob-ledger-v7-and-sase-api: add Ledger v7 columns and intake/gate guards,
-      LaunchFacts.project_key, and SaseBeads/bind_turn_bead adapters."
-  - id: bob-claim-engine-and-cli
-    title: Guarded sase bob claim engine and CLI
-    depends_on:
-      - bob-ledger-v7-and-sase-api
-    size: medium
-    description:
-      "bob-claim-engine-and-cli: implement claim.py safety, privacy, writer-pin, and
-      atomic LAUNCHED attach logic plus the sase bob claim CLI."
-  - id: bob-harvest-and-reactions-attached
-    title: Harvest and reactions support for attached workers
-    depends_on:
-      - bob-claim-engine-and-cli
-    size: medium
-    description:
-      "bob-harvest-and-reactions-attached: track worker_agent/worker_run, add
-      direct-to-plan harvest upgrade, and handle skill-claimed research linker handoff."
-  - id: bob-macro-and-skill-surfaces
-    title: Fallback plugin skill and upgraded
-    depends_on:
-      - bob-harvest-and-reactions-attached
-    size: medium
-    description:
-      "bob-macro-and-skill-surfaces: author the sase-bob plugin skill and wire
-      #bob(<locator>) through sase bob claim with off-writer bind fallback."
-  - id: bob-claim-e2e-verification
-    title: End-to-end and safety verification suite for sase bob claim
-    depends_on:
-      - bob-macro-and-skill-surfaces
-    size: medium
-    description:
-      "bob-claim-e2e-verification: add integration and real-sase/bob e2e tests proving
-      zero-mutation refusals, zero double-launch, and truthful Review."
+- id: sase-turn-bead-binding
+  title: SASE assigned-bead fallback, atomic turn binding, and work_research fix
+  depends_on: []
+  size: medium
+  description: 'sase-turn-bead-binding: unify assigned-bead resolution, add atomic
+    bind_turn_bead with live runner/followup preservation, and fix work_research -e
+    syntax.'
+- id: bob-ledger-v7-and-sase-api
+  title: Ledger v7 attached-worker schema and sase_api adapters
+  depends_on:
+  - sase-turn-bead-binding
+  size: medium
+  description: 'bob-ledger-v7-and-sase-api: add Ledger v7 columns and intake/gate
+    guards, LaunchFacts.project_key, and SaseBeads/bind_turn_bead adapters.'
+- id: bob-claim-engine-and-cli
+  title: Guarded sase bob claim engine and CLI
+  depends_on:
+  - bob-ledger-v7-and-sase-api
+  size: medium
+  description: 'bob-claim-engine-and-cli: implement claim.py safety, privacy, writer-pin,
+    and atomic LAUNCHED attach logic plus the sase bob claim CLI.'
+- id: bob-harvest-and-reactions-attached
+  title: Harvest and reactions support for attached workers
+  depends_on:
+  - bob-claim-engine-and-cli
+  size: medium
+  description: 'bob-harvest-and-reactions-attached: track worker_agent/worker_run,
+    add direct-to-plan harvest upgrade, and handle skill-claimed research linker handoff.'
+- id: bob-macro-and-skill-surfaces
+  title: Fallback plugin skill and upgraded
+  depends_on:
+  - bob-harvest-and-reactions-attached
+  size: medium
+  description: 'bob-macro-and-skill-surfaces: author the sase-bob plugin skill and
+    wire #bob(<locator>) through sase bob claim with off-writer bind fallback.'
+- id: bob-claim-e2e-verification
+  title: End-to-end and safety verification suite for sase bob claim
+  depends_on:
+  - bob-macro-and-skill-surfaces
+  size: medium
+  description: 'bob-claim-e2e-verification: add integration and real-sase/bob e2e
+    tests proving zero-mutation refusals, zero double-launch, and truthful Review.'
 proposed_by: bbugyi200.apollo.research.9p.plan
 proposed_with: agy/gemini-4-neon-xhigh
 decided_by: reviewer
 decided_via: tui
 create_time: 2026-12-18 13:51:02
 status: wip
+bead_id: sase-20d
 ---
 
-- **PROMPT:**
-  [prompts/202612/bob_task_bead_claim.md](https://github.com/sase-org/sase--agents/blob/main/prompts/202612/bob_task_bead_claim.md)
+- **PROMPT:** [prompts/202612/bob_task_bead_claim.md](https://github.com/sase-org/sase--agents/blob/main/prompts/202612/bob_task_bead_claim.md)
+- **BEAD:** [sase-20d](https://github.com/sase-org/sase--beads/blob/main/pages/sase-20d/README.md)
 
 <!-- sase:links:start -->
 
