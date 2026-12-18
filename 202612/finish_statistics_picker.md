@@ -1,15 +1,13 @@
 ---
 tier: tale
 title: Fix Statistics picker edge cases and land sase-1zv
-goal:
-  Make mixed searches and rapid edits reliable, resume interrupted loads, and keep
-  picker controls legible before closing the epic.
+goal: Make mixed searches and rapid edits reliable, resume interrupted loads, and
+  keep picker controls legible before closing the epic.
 size: medium
 proposed_by: bbugyi200.athena.sase-1zv.land
 proposed_with: codex/gpt-6.3-astra
 bead: sase-1zv
-create_time: 2026-12-17 22:10:46
-status: wip
+status: done
 ---
 
 - **PARENT:**
