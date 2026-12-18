@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "update_sase_plan_skill",
+      "kind": "toggle",
+      "ask": "Add tale model routing guidance to the /sase_plan skill template?",
+      "why": "Keep agent skill instructions unchanged unless requested; --explain covers authoring",
+      "default": false,
+      "effective_default": false,
+      "requested_verified": false
+    },
+    {
+      "id": "update_sase_sizes_memory",
+      "kind": "toggle",
+      "ask": "Add tale model routing guidance to sase_sizes.md?",
+      "default": false,
+      "effective_default": false,
+      "memory": {
+        "selectors": [
+          "sase_sizes.md"
+        ]
+      },
+      "provenance": "not_asked",
+      "requested_verified": false,
+      "resolved": [
+        {
+          "selector": "sase_sizes.md",
+          "kind": "note",
+          "scope": "project",
+          "path": "sase_sizes.md",
+          "type": "reference",
+          "exists": true
+        }
+      ]
+    }
+  ]
+}
