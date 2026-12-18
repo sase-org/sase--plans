@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "hero_kicker",
+      "kind": "choice",
+      "ask": "Spell out the full SASE acronym in the hero kicker above the fold?",
+      "why": "Hero fills a 1280x800 viewport, so the inline kicker gives zero-scroll clarity",
+      "choices": [
+        {
+          "key": "expand",
+          "label": "Show SASE \u00b7 Structured Agentic Software Engineering above the hero headline"
+        },
+        {
+          "key": "keep_short",
+          "label": "Keep bare SASE in the hero kicker and show the expansion only in the band below"
+        }
+      ],
+      "default": "expand",
+      "effective_default": "expand",
+      "requested_verified": false
+    },
+    {
+      "id": "pronunciation",
+      "kind": "choice",
+      "ask": "Include the pronunciation cue (pronounced \"sassy\") in the blueprint header?",
+      "why": "Newcomers often ask how SASE is pronounced and README.md already establishes it",
+      "choices": [
+        {
+          "key": "include",
+          "label": "Display pronounced \"sassy\" on the right of the blueprint header, matching README.md"
+        },
+        {
+          "key": "omit",
+          "label": "Show only the What SASE stands for eyebrow in the blueprint header"
+        }
+      ],
+      "default": "include",
+      "effective_default": "include",
+      "requested_verified": false
+    }
+  ]
+}
