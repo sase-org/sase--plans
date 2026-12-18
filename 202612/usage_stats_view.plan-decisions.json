@@ -1,0 +1,100 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "chart_y_axis",
+      "kind": "choice",
+      "ask": "Should usage trend charts plot peak percent used rather than minimum percent remaining?",
+      "why": "Idle 99% plans stay quiet at baseline while badges keep familiar % left terms",
+      "choices": [
+        {
+          "key": "used_percent",
+          "label": "Plot peak % used (0\u2013100%) so idle plans stay quiet and cap hits spike red; badges stay % left"
+        },
+        {
+          "key": "remaining_percent",
+          "label": "Plot min % left (0\u2013100%) matching the TUI header, marking exact 0% cap hits with red \u00d7"
+        }
+      ],
+      "default": "used_percent",
+      "effective_default": "used_percent",
+      "requested_verified": false
+    },
+    {
+      "id": "overview_default_lens",
+      "kind": "choice",
+      "ask": "Should Overview default to one weekly headline lane per provider with secondary-window chips?",
+      "why": "Fits five providers in one viewport without hiding intraday 5h exhaustions",
+      "choices": [
+        {
+          "key": "weekly",
+          "label": "Show one 3-row weekly lane per provider with low/0% secondary chips; g/-g switches lenses"
+        },
+        {
+          "key": "all",
+          "label": "Show one lane per retained (provider, window) by default; g/-g narrows to weekly or session"
+        }
+      ],
+      "default": "weekly",
+      "effective_default": "weekly",
+      "requested_verified": false
+    },
+    {
+      "id": "drilldown_local_activity",
+      "kind": "choice",
+      "ask": "Should single-provider Drilldown include a local machine activity correlation card?",
+      "why": "Explains burn spikes inside Drilldown without coupling Overview to telemetry",
+      "choices": [
+        {
+          "key": "include",
+          "label": "Show local runs, models, projects, and optional tokens in Drilldown only (labeled correlation)"
+        },
+        {
+          "key": "omit",
+          "label": "Keep Usage strictly subscription-allowance data everywhere, omitting local runs and tokens"
+        }
+      ],
+      "default": "include",
+      "effective_default": "include",
+      "requested_verified": false
+    },
+    {
+      "id": "raw_retention_days",
+      "kind": "choice",
+      "ask": "How long should raw allowance samples be retained before folding into hourly rollups?",
+      "why": "Matches SASE's longest 90d preset so forensic low timestamps stay exact",
+      "choices": [
+        {
+          "key": "days_90",
+          "label": "Keep 90 days of exact raw timestamps (~20\u201335 MiB) before folding into 2-year rollups"
+        },
+        {
+          "key": "days_14",
+          "label": "Keep 14 days of raw samples (~5 MiB) and use 2-year hourly rollups beyond two weeks"
+        }
+      ],
+      "default": "days_90",
+      "effective_default": "days_90",
+      "requested_verified": false
+    },
+    {
+      "id": "view_glyph",
+      "kind": "choice",
+      "ask": "Which FiraCode-native glyph should identify the Usage view in the picker and header?",
+      "why": "\u25a3 stays visually distinct from every existing Statistics glyph at exact cell width",
+      "choices": [
+        {
+          "key": "square_meter",
+          "label": "Use \u25a3 (U+25A3) for a distinct meter silhouette that never blurs with Perf or Footprint"
+        },
+        {
+          "key": "half_circle",
+          "label": "Use \u25d2 (U+25D2) for a half-filled gauge silhouette echoing Perf's \u25d4"
+        }
+      ],
+      "default": "square_meter",
+      "effective_default": "square_meter",
+      "requested_verified": false
+    }
+  ]
+}
