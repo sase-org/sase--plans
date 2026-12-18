@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "cancel_release",
+      "kind": "choice",
+      "ask": "When should cancelling a ,x prompt release its stranded-bead hold?",
+      "why": "An abandoned ,x leaves the bead unowned, and immediate release keeps wait_checks truthful",
+      "choices": [
+        {
+          "key": "immediate",
+          "label": "Drop the hold on Esc, stash, or empty editor so abandoned kills alert on the next wait_checks tick"
+        },
+        {
+          "key": "grace",
+          "label": "Keep a 120-second settling window after cancel so reopening from prompt history avoids an alert"
+        }
+      ],
+      "default": "immediate",
+      "effective_default": "immediate",
+      "requested_verified": false
+    },
+    {
+      "id": "include_wait_relaunch",
+      "kind": "toggle",
+      "ask": "Should the relaunch hold also protect w wait-relaunch on running bead agents?",
+      "why": "w runs the same kill-and-relaunch barrier on bead agents and hits the same zero-grace window",
+      "default": true,
+      "effective_default": true,
+      "requested_verified": false
+    }
+  ]
+}
