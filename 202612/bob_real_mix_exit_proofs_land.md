@@ -1,9 +1,10 @@
 ---
 tier: tale
 title: Close remaining exit-proof gaps and land sase-1yx.8.1.8.1
-goal: Wire bob-plugins Agents dash tests into npm test, complete all-mode preview
-  parity and strict mixed-store privacy coverage in sase-bob, verify all exit proofs
-  end to end, and close sase-1yx.8.1.8.1 and parent phase sase-1yx.8.1.8.
+goal:
+  Wire bob-plugins Agents dash tests into npm test, complete all-mode preview parity and
+  strict mixed-store privacy coverage in sase-bob, verify all exit proofs end to end,
+  and close sase-1yx.8.1.8.1 and parent phase sase-1yx.8.1.8.
 size: medium
 proposed_by: bbugyi200.athena.sase-1yx.8.1.8.1.land--1
 proposed_with: agy/gemini-4-neon-xhigh
@@ -13,6 +14,11 @@ status: done
 
 - **BEAD:**
   [sase-1yx.8.1.8.1](https://github.com/sase-org/sase--beads/blob/main/pages/sase-1yx/sase-1yx.8.1.8.1.md)
+- **AGENTS:**
+  - [bbugyi200.athena.sase-1yx.8.1.8.1.land](https://github.com/sase-org/sase--agents/blob/main/sessions/bbugyi200.athena.sase-1yx.8.1.8.1.land.md)
+- **COMMITS:**
+  - [0ff2cc9](https://github.com/bobs-org/bob-plugins/commit/0ff2cc93d57f865e1d3d1add64ec9727649f80ff)
+    — test(bob-plugins): run agents dash unit suite
 
 # Close Remaining Exit-Proof Gaps and Land `sase-1yx.8.1.8.1`
 
