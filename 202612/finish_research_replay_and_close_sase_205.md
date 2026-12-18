@@ -1,15 +1,13 @@
 ---
 tier: tale
 title: Finish research replay history fixes and land sase-205.3 / sase-205
-goal:
-  Fix the four remaining research replay history and relationship retention gaps, add
-  regression tests, and close epics sase-205.3 and sase-205.
+goal: Fix the four remaining research replay history and relationship retention gaps,
+  add regression tests, and close epics sase-205.3 and sase-205.
 size: small
 proposed_by: bbugyi200.athena.sase-205.3.land
 proposed_with: agy/gemini-4-neon-high
 bead: sase-205.3
-create_time: 2026-12-18 18:10:36
-status: wip
+status: done
 ---
 
 - **PARENT:**
