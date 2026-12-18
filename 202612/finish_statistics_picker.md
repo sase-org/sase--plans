@@ -1,8 +1,9 @@
 ---
 tier: tale
 title: Fix Statistics picker edge cases and land sase-1zv
-goal: Make mixed searches and rapid edits reliable, resume interrupted loads, and
-  keep picker controls legible before closing the epic.
+goal:
+  Make mixed searches and rapid edits reliable, resume interrupted loads, and keep
+  picker controls legible before closing the epic.
 size: medium
 proposed_by: bbugyi200.athena.sase-1zv.land
 proposed_with: codex/gpt-6.3-astra
@@ -14,6 +15,11 @@ status: done
   [202612/statistics_view_picker.md](https://github.com/sase-org/sase--plans/blob/main/202612/statistics_view_picker.md)
 - **BEAD:**
   [sase-1zv](https://github.com/sase-org/sase--beads/blob/main/pages/sase-1zv/README.md)
+- **AGENTS:**
+  - [bbugyi200.athena.sase-1zv.land](https://github.com/sase-org/sase--agents/blob/main/sessions/bbugyi200.athena.sase-1zv.land.md)
+- **COMMITS:**
+  - [5cdac6b](https://github.com/sase-org/sase--plans/commit/5cdac6bf5eef69877d9245d6e09bf8bfb3a86805)
+    — chore(plans): mark statistics_view_picker plan done
 
 # Fix Statistics picker edge cases and land sase-1zv
 
