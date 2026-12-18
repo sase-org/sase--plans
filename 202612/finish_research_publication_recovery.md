@@ -1,45 +1,42 @@
 ---
 tier: epic
 title: Finish safe research publication migration and replay
-goal:
-  Research publication preserves historical records across migration and replay, rolls
-  back interrupted changes, and only settles the selected linked requests after a
-  successful publication.
+goal: Research publication preserves historical records across migration and replay,
+  rolls back interrupted changes, and only settles the selected linked requests after
+  a successful publication.
 parent_bead: sase-205
 phases:
-  - id: transaction
-    title: Protect the migration transaction and isolate shared failures
-    size: medium
-    depends_on: []
-    description:
-      "transaction: repair rollback, manifest omission, cache and error attribution gaps
-      and exercise the two-owner migration and Git retry paths."
-  - id: history
-    title: Preserve relationships and session history through refresh and stale replay
-    size: medium
-    depends_on: []
-    description:
-      "history: preserve migrated links and session commits, refuse ambiguous replay
-      layouts and prove lossless backup recovery with real Git fixtures."
-  - id: linked
-    title: Fix per-request legacy lookup and prove linked recovery end to end
-    size: medium
-    depends_on:
-      - transaction
-      - history
-    description:
-      "linked: make legacy lookup order independent, cover disjoint routing and full
-      linked retries with real rendering and settlement, and finish operator guidance."
+- id: transaction
+  title: Protect the migration transaction and isolate shared failures
+  size: medium
+  depends_on: []
+  description: 'transaction: repair rollback, manifest omission, cache and error attribution
+    gaps and exercise the two-owner migration and Git retry paths.'
+- id: history
+  title: Preserve relationships and session history through refresh and stale replay
+  size: medium
+  depends_on: []
+  description: 'history: preserve migrated links and session commits, refuse ambiguous
+    replay layouts and prove lossless backup recovery with real Git fixtures.'
+- id: linked
+  title: Fix per-request legacy lookup and prove linked recovery end to end
+  size: medium
+  depends_on:
+  - transaction
+  - history
+  description: 'linked: make legacy lookup order independent, cover disjoint routing
+    and full linked retries with real rendering and settlement, and finish operator
+    guidance.'
 proposed_by: bbugyi200.athena.sase-205.land
 proposed_with: codex/gpt-6.3-astra
 create_time: 2026-12-18 13:38:07
 status: wip
+bead_id: sase-205.3
 ---
 
-- **PROMPT:**
-  [prompts/202612/finish_research_publication_recovery.md](https://github.com/sase-org/sase--agents/blob/main/prompts/202612/finish_research_publication_recovery.md)
-- **PARENT:**
-  [202612/fix_research_agent_pages.md](https://github.com/sase-org/sase--plans/blob/main/202612/fix_research_agent_pages.md)
+- **PROMPT:** [prompts/202612/finish_research_publication_recovery.md](https://github.com/sase-org/sase--agents/blob/main/prompts/202612/finish_research_publication_recovery.md)
+- **PARENT:** [202612/fix_research_agent_pages.md](https://github.com/sase-org/sase--plans/blob/main/202612/fix_research_agent_pages.md)
+- **BEAD:** [sase-205.3](https://github.com/sase-org/sase--beads/blob/main/pages/sase-205/sase-205.3.md)
 
 # Finish safe research publication migration and replay
 
