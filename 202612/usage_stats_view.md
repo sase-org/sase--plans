@@ -1,153 +1,133 @@
 ---
 tier: epic
 title: Usage Statistics view and sase stats usage
-goal: "Add durable forward-only subscription-allowance history and query reduction in
-  sase-core, a shared offline loader and FiraCode-safe renderers in sase, the sase stats
-  usage CLI, and the tenth Admin Center Statistics view (Usage).
+goal: 'Add durable forward-only subscription-allowance history and query reduction
+  in sase-core, a shared offline loader and FiraCode-safe renderers in sase, the sase
+  stats usage CLI, and the tenth Admin Center Statistics view (Usage).
 
-  "
+  '
 decisions:
   chart_y_axis:
-    ask:
-      Should usage trend charts plot peak percent used rather than minimum percent
+    ask: Should usage trend charts plot peak percent used rather than minimum percent
       remaining?
     choices:
-      used_percent:
-        Plot peak % used (0–100%) so idle plans stay quiet and cap hits spike red;
-        badges stay % left
-      remaining_percent:
-        Plot min % left (0–100%) matching the TUI header, marking exact 0% cap hits with
-        red ×
+      used_percent: Plot peak % used (0–100%) so idle plans stay quiet and cap hits
+        spike red; badges stay % left
+      remaining_percent: Plot min % left (0–100%) matching the TUI header, marking
+        exact 0% cap hits with red ×
     default: used_percent
     why: Idle 99% plans stay quiet at baseline while badges keep familiar % left terms
     answer: used_percent
   overview_default_lens:
-    ask:
-      Should Overview default to one weekly headline lane per provider with
-      secondary-window chips?
+    ask: Should Overview default to one weekly headline lane per provider with secondary-window
+      chips?
     choices:
-      weekly:
-        Show one 3-row weekly lane per provider with low/0% secondary chips; g/-g
-        switches lenses
-      all:
-        Show one lane per retained (provider, window) by default; g/-g narrows to weekly
-        or session
+      weekly: Show one 3-row weekly lane per provider with low/0% secondary chips;
+        g/-g switches lenses
+      all: Show one lane per retained (provider, window) by default; g/-g narrows
+        to weekly or session
     default: weekly
     why: Fits five providers in one viewport without hiding intraday 5h exhaustions
     answer: weekly
   drilldown_local_activity:
-    ask:
-      Should single-provider Drilldown include a local machine activity correlation
+    ask: Should single-provider Drilldown include a local machine activity correlation
       card?
     choices:
-      include:
-        Show local runs, models, projects, and optional tokens in Drilldown only
-        (labeled correlation)
-      omit:
-        Keep Usage strictly subscription-allowance data everywhere, omitting local runs
-        and tokens
+      include: Show local runs, models, projects, and optional tokens in Drilldown
+        only (labeled correlation)
+      omit: Keep Usage strictly subscription-allowance data everywhere, omitting local
+        runs and tokens
     default: include
     why: Explains burn spikes inside Drilldown without coupling Overview to telemetry
     answer: include
   raw_retention_days:
-    ask:
-      How long should raw allowance samples be retained before folding into hourly
+    ask: How long should raw allowance samples be retained before folding into hourly
       rollups?
     choices:
-      days_90:
-        Keep 90 days of exact raw timestamps (~20–35 MiB) before folding into 2-year
-        rollups
-      days_14:
-        Keep 14 days of raw samples (~5 MiB) and use 2-year hourly rollups beyond two
-        weeks
+      days_90: Keep 90 days of exact raw timestamps (~20–35 MiB) before folding into
+        2-year rollups
+      days_14: Keep 14 days of raw samples (~5 MiB) and use 2-year hourly rollups
+        beyond two weeks
     default: days_90
     why: Matches SASE's longest 90d preset so forensic low timestamps stay exact
     answer: days_90
   view_glyph:
-    ask:
-      Which FiraCode-native glyph should identify the Usage view in the picker and
-      header?
+    ask: Which FiraCode-native glyph should identify the Usage view in the picker
+      and header?
     choices:
-      square_meter:
-        Use ▣ (U+25A3) for a distinct meter silhouette that never blurs with Perf or
-        Footprint
-      half_circle: Use ◒ (U+25D2) for a half-filled gauge silhouette echoing Perf's ◔
+      square_meter: Use ▣ (U+25A3) for a distinct meter silhouette that never blurs
+        with Perf or Footprint
+      half_circle: Use ◒ (U+25D2) for a half-filled gauge silhouette echoing Perf's
+        ◔
     default: square_meter
-    why:
-      ▣ stays visually distinct from every existing Statistics glyph at exact cell width
+    why: ▣ stays visually distinct from every existing Statistics glyph at exact cell
+      width
     answer: square_meter
 phases:
-  - id: core-history-store
-    title: Add sase-core allowance history SQLite store and write hook
-    size: medium
-    depends_on: []
-    description:
-      "core-history-store: Implement the dedicated WAL-mode SQLite allowance history
-      store (~/.sase/provider_usage_history.sqlite), extract per-window merge_window
-      winners in sase_core::provider_usage::store, persist observations/cycles/events
-      fail-open after releasing llm_provider_usage.lock, add opportunistic compaction
-      with a 128 MiB cap and explicit prune helper, and pass sase tool run check in
-      sase-core."
-  - id: core-stats-query-bindings
-    title:
-      Add sase-core read-only usage stats reducer, provider run filter, and PyO3
-      bindings
-    size: medium
-    depends_on:
-      - core-history-store
-    description:
-      "core-stats-query-bindings: Implement the strict SQLITE_OPEN_READ_ONLY usage stats
-      query reducer (uniform bins with 120/60/30/15 width variants, jitter-tolerant
-      reset detection, burned_pp, noise-guarded single-cycle pace, cycle ledger, and
-      low-incident neighbours), add an additive optional provider filter to
-      AgentRunStatsRequestWire, expose and register PyO3 bindings with round-trip tests,
-      and pass sase tool run check in sase-core."
-  - id: usage-config-loader
-    title:
-      Ratchet sase-core pin and add usage history config, shared loader, and envelope
-    size: medium
-    depends_on:
-      - core-stats-query-bindings
-    description:
-      'usage-config-loader: Ratchet sase-core-revision.txt and update
-      tools/validate_sase_core_rs, add llm_provider.usage_metrics.history_days to config
-      and sase.schema.json, wire Python usage/stats facades, build the Textual-free
-      src/sase/stats/usage/ loader and usage_stats_envelope, add Usage grouping/legend
-      constants to stats/registry.py, branch view == "usage" early in stats/loader.py,
-      and add unit tests.'
-  - id: usage-renderers-and-cli
-    title: Add shared Rich/Markdown usage renderers and sase stats usage CLI
-    size: medium
-    depends_on:
-      - usage-config-loader
-    description:
-      "usage-renderers-and-cli: Implement FiraCode-safe Rich Overview, Rich Drilldown,
-      and Markdown renderers in src/sase/stats/render/usage_*.py with
-      wide/medium/narrow/ASCII breakpoints, wire sase stats usage in
-      src/sase/main/{parser_stats,stats_handler, stats_handler_usage}.py, add renderer
-      and CLI tests, and run just fix and sase tool run check."
-  - id: tui-statistics-usage-and-docs
-    title: Integrate Usage into Admin Center StatisticsPane, visual snapshots, and docs
-    size: medium
-    depends_on:
-      - usage-renderers-and-cli
-    description:
-      "tui-statistics-usage-and-docs: Append usage as the 10th view in
-      STATISTICS_VIEW_SPECS (keeping digit shortcuts strictly 1-9), wire StatisticsPane
-      painting, Project not-applied styling, in-memory
-      j/k/g/Enter/Backspace/click/resize interactions, and StatisticsHelpModal Usage
-      help; update 9-view tests and Statistics PNG goldens plus new Usage visual
-      snapshots; update reference docs; and run just fix and sase tool run check."
+- id: core-history-store
+  title: Add sase-core allowance history SQLite store and write hook
+  size: medium
+  depends_on: []
+  description: 'core-history-store: Implement the dedicated WAL-mode SQLite allowance
+    history store (~/.sase/provider_usage_history.sqlite), extract per-window merge_window
+    winners in sase_core::provider_usage::store, persist observations/cycles/events
+    fail-open after releasing llm_provider_usage.lock, add opportunistic compaction
+    with a 128 MiB cap and explicit prune helper, and pass sase tool run check in
+    sase-core.'
+- id: core-stats-query-bindings
+  title: Add sase-core read-only usage stats reducer, provider run filter, and PyO3
+    bindings
+  size: medium
+  depends_on:
+  - core-history-store
+  description: 'core-stats-query-bindings: Implement the strict SQLITE_OPEN_READ_ONLY
+    usage stats query reducer (uniform bins with 120/60/30/15 width variants, jitter-tolerant
+    reset detection, burned_pp, noise-guarded single-cycle pace, cycle ledger, and
+    low-incident neighbours), add an additive optional provider filter to AgentRunStatsRequestWire,
+    expose and register PyO3 bindings with round-trip tests, and pass sase tool run
+    check in sase-core.'
+- id: usage-config-loader
+  title: Ratchet sase-core pin and add usage history config, shared loader, and envelope
+  size: medium
+  depends_on:
+  - core-stats-query-bindings
+  description: 'usage-config-loader: Ratchet sase-core-revision.txt and update tools/validate_sase_core_rs,
+    add llm_provider.usage_metrics.history_days to config and sase.schema.json, wire
+    Python usage/stats facades, build the Textual-free src/sase/stats/usage/ loader
+    and usage_stats_envelope, add Usage grouping/legend constants to stats/registry.py,
+    branch view == "usage" early in stats/loader.py, and add unit tests.'
+- id: usage-renderers-and-cli
+  title: Add shared Rich/Markdown usage renderers and sase stats usage CLI
+  size: medium
+  depends_on:
+  - usage-config-loader
+  description: 'usage-renderers-and-cli: Implement FiraCode-safe Rich Overview, Rich
+    Drilldown, and Markdown renderers in src/sase/stats/render/usage_*.py with wide/medium/narrow/ASCII
+    breakpoints, wire sase stats usage in src/sase/main/{parser_stats,stats_handler,
+    stats_handler_usage}.py, add renderer and CLI tests, and run just fix and sase
+    tool run check.'
+- id: tui-statistics-usage-and-docs
+  title: Integrate Usage into Admin Center StatisticsPane, visual snapshots, and docs
+  size: medium
+  depends_on:
+  - usage-renderers-and-cli
+  description: 'tui-statistics-usage-and-docs: Append usage as the 10th view in STATISTICS_VIEW_SPECS
+    (keeping digit shortcuts strictly 1-9), wire StatisticsPane painting, Project
+    not-applied styling, in-memory j/k/g/Enter/Backspace/click/resize interactions,
+    and StatisticsHelpModal Usage help; update 9-view tests and Statistics PNG goldens
+    plus new Usage visual snapshots; update reference docs; and run just fix and sase
+    tool run check.'
 proposed_by: bbugyi200.athena.research.76.plan
 proposed_with: agy/gemini-4-neon-xhigh
 decided_by: reviewer
 decided_via: tui
 create_time: 2026-12-18 08:42:15
 status: wip
+bead_id: sase-203
 ---
 
-- **PROMPT:**
-  [prompts/202612/usage_stats_view.md](https://github.com/sase-org/sase--agents/blob/main/prompts/202612/usage_stats_view.md)
+- **PROMPT:** [prompts/202612/usage_stats_view.md](https://github.com/sase-org/sase--agents/blob/main/prompts/202612/usage_stats_view.md)
+- **BEAD:** [sase-203](https://github.com/sase-org/sase--beads/blob/main/pages/sase-203/README.md)
 
 <!-- sase:links:start -->
 
