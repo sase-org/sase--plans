@@ -1,72 +1,65 @@
 ---
 tier: epic
 title: Bob delegation exit proofs for research, plans and private life areas
-goal:
-  Prove all five real-mix contracts with debug Bob and source SASE in isolated fixtures,
-  including zero private markers on public or shared outputs.
+goal: Prove all five real-mix contracts with debug Bob and source SASE in isolated
+  fixtures, including zero private markers on public or shared outputs.
 parent_bead: sase-1yx.8.1.8
 phases:
-  - id: sandbox
-    title: Extend the source-backed driver to two projects and real launch preparation
-    depends_on: []
-    size: medium
-    description:
-      "sandbox: build the isolated mixed-mode driver, private body and public sase
-      stores, fresh visibility fixture and recorded launch boundary. Prove isolation and
-      direct dispatch."
-  - id: research
-    title: Prove default and linker research delivery and refusal
-    depends_on:
-      - sandbox
-    size: medium
-    description:
-      "research: drive #agent_research through both admission paths and the installed
-      swarm. Verify binding, explicit registration, evidence, harvest and failed
-      delivery against real stores."
-  - id: capture
-    title: Prove a single research-highlights ADD with correct credit
-    depends_on:
-      - research
-    size: medium
-    description:
-      "capture: run the installed hook filter and real chezmoi capture script on the
-      research scenarios. Verify draft exclusion, replay, publisher identity and URL
-      fallback."
-  - id: plans
-    title: Prove tale and epic delivery, progress and opt-in parent closure
-    depends_on:
-      - capture
-    size: medium
-    description:
-      "plans: exercise #agent_plan gates, session settlement, two real child phases,
-      opt-in close, withheld returns, non-Bob controls, rejection and cancellation."
-  - id: routes
-    title: Compare both preview forms with dispatch and challenge every area store
-    depends_on:
-      - plans
-    size: medium
-    description:
-      "routes: test mounted preview and area-check with debug Bob, real SASE inventory,
-      fresh per-store visibility, eligibility refusals and vault byte comparisons."
-  - id: privacy
-    title: Prove private data stays out of public stores and shared output
-    depends_on:
-      - routes
-    size: medium
-    description:
-      "privacy: drive all three modes and redo through the mixed sandbox, scan all
-      output surfaces, prove refusal of public fallback and repair any proven in-scope
-      leak."
+- id: sandbox
+  title: Extend the source-backed driver to two projects and real launch preparation
+  depends_on: []
+  size: medium
+  description: 'sandbox: build the isolated mixed-mode driver, private body and public
+    sase stores, fresh visibility fixture and recorded launch boundary. Prove isolation
+    and direct dispatch.'
+- id: research
+  title: Prove default and linker research delivery and refusal
+  depends_on:
+  - sandbox
+  size: medium
+  description: 'research: drive #agent_research through both admission paths and the
+    installed swarm. Verify binding, explicit registration, evidence, harvest and
+    failed delivery against real stores.'
+- id: capture
+  title: Prove a single research-highlights ADD with correct credit
+  depends_on:
+  - research
+  size: medium
+  description: 'capture: run the installed hook filter and real chezmoi capture script
+    on the research scenarios. Verify draft exclusion, replay, publisher identity
+    and URL fallback.'
+- id: plans
+  title: Prove tale and epic delivery, progress and opt-in parent closure
+  depends_on:
+  - capture
+  size: medium
+  description: 'plans: exercise #agent_plan gates, session settlement, two real child
+    phases, opt-in close, withheld returns, non-Bob controls, rejection and cancellation.'
+- id: routes
+  title: Compare both preview forms with dispatch and challenge every area store
+  depends_on:
+  - plans
+  size: medium
+  description: 'routes: test mounted preview and area-check with debug Bob, real SASE
+    inventory, fresh per-store visibility, eligibility refusals and vault byte comparisons.'
+- id: privacy
+  title: Prove private data stays out of public stores and shared output
+  depends_on:
+  - routes
+  size: medium
+  description: 'privacy: drive all three modes and redo through the mixed sandbox,
+    scan all output surfaces, prove refusal of public fallback and repair any proven
+    in-scope leak.'
 proposed_by: bbugyi200.athena.sase-1yx.8.1.8
 proposed_with: codex/gpt-6.3-astra
 create_time: 2026-12-17 21:58:04
 status: wip
+bead_id: sase-1yx.8.1.8.1
 ---
 
-- **PROMPT:**
-  [prompts/202612/bob_real_mix_exit_proofs.md](https://github.com/sase-org/sase--agents/blob/main/prompts/202612/bob_real_mix_exit_proofs.md)
-- **PARENT:**
-  [202612/bob_loop_epic4_real_mix.md](https://github.com/sase-org/sase--plans/blob/main/202612/bob_loop_epic4_real_mix.md)
+- **PROMPT:** [prompts/202612/bob_real_mix_exit_proofs.md](https://github.com/sase-org/sase--agents/blob/main/prompts/202612/bob_real_mix_exit_proofs.md)
+- **PARENT:** [202612/bob_loop_epic4_real_mix.md](https://github.com/sase-org/sase--plans/blob/main/202612/bob_loop_epic4_real_mix.md)
+- **BEAD:** [sase-1yx.8.1.8.1](https://github.com/sase-org/sase--beads/blob/main/pages/sase-1yx/sase-1yx.8.1.8.1.md)
 
 # Bob delegation exit proofs
 
