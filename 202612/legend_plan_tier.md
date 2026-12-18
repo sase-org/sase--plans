@@ -1,170 +1,149 @@
 ---
 tier: epic
-title: "Legend Plan Tier (tier: legend)"
-goal:
-  "Ship a research-backed, human-gated tier: legend for multi-epic programs (2+ xlarge
-  phases) layered cleanly over BeadTier.EPIC and EpicApproval across sase-core, sase
-  host, TUI, CLI, stats, and /sase_plan."
+title: 'Legend Plan Tier (tier: legend)'
+goal: 'Ship a research-backed, human-gated tier: legend for multi-epic programs (2+
+  xlarge phases) layered cleanly over BeadTier.EPIC and EpicApproval across sase-core,
+  sase host, TUI, CLI, stats, and /sase_plan.'
 decisions:
   research_locators:
     ask: Which locator forms should the legend research field accept?
     choices:
-      refs_and_paths:
-        Accept non-plan artifact refs and safe repo-relative file paths; reject URLs
-      refs_only:
-        Require canonical non-plan artifact refs only; reject bare paths and URLs
-      allow_urls:
-        Accept non-plan artifact refs, safe repo-relative paths, and http(s) URLs
+      refs_and_paths: Accept non-plan artifact refs and safe repo-relative file paths;
+        reject URLs
+      refs_only: Require canonical non-plan artifact refs only; reject bare paths
+        and URLs
+      allow_urls: Accept non-plan artifact refs, safe repo-relative paths, and http(s)
+        URLs
     default: refs_and_paths
-    why:
-      Supports zero-plugin repos via repo paths while keeping host verification offline
+    why: Supports zero-plugin repos via repo paths while keeping host verification
+      offline
     answer: refs_and_paths
   research_enforcement:
     ask: How strictly should sase plan propose enforce pre-existing research?
     choices:
-      strict:
-        Error on same-turn created or dirty research and require an audited read in
-        agent turns
-      no_self_create:
-        Error on same-turn created or dirty research; skip the agent audited-read check
-      advisory:
-        Warn on same-turn research edits or unread refs instead of blocking proposal
+      strict: Error on same-turn created or dirty research and require an audited
+        read in agent turns
+      no_self_create: Error on same-turn created or dirty research; skip the agent
+        audited-read check
+      advisory: Warn on same-turn research edits or unread refs instead of blocking
+        proposal
     default: strict
-    why:
-      Mechanically enforces pre-existing known research in agent turns without blocking
-      CLI runs
+    why: Mechanically enforces pre-existing known research in agent turns without
+      blocking CLI runs
     answer: strict
   non_xl_child_epic:
     ask: How should a non-xlarge legend phase proposing a child epic be handled?
     choices:
-      park_review:
-        Allow nested under the phase outside XL epic counts, and always park for human
-        review
-      auto_allowed:
-        Allow nested under the phase and follow the configured epic_phase autonomy role
-      reject:
-        Reject child epic proposals from non-xlarge legend phases; permit tale plans
-        only
+      park_review: Allow nested under the phase outside XL epic counts, and always
+        park for human review
+      auto_allowed: Allow nested under the phase and follow the configured epic_phase
+        autonomy role
+      reject: Reject child epic proposals from non-xlarge legend phases; permit tale
+        plans only
     default: park_review
-    why:
-      Preserves supporting-phase flexibility without silent scope growth or shifting
+    why: Preserves supporting-phase flexibility without silent scope growth or shifting
       epic counts
     answer: park_review
   modal_research_preview:
-    ask:
-      Include the R quick-preview shortcut for research artifacts in PlanApprovalModal?
+    ask: Include the R quick-preview shortcut for research artifacts in PlanApprovalModal?
     default: true
-    why:
-      Reuses PreviewPanelModal so reviewers inspect research without losing scroll or
-      drafts
+    why: Reuses PreviewPanelModal so reviewers inspect research without losing scroll
+      or drafts
     answer: true
   update_plan_memory:
-    ask: "Update sase_sizes.md and sase_beads.md to document tier: legend?"
+    ask: 'Update sase_sizes.md and sase_beads.md to document tier: legend?'
     default: false
     memory:
-      - sase_sizes.md
-      - sase_beads.md
+    - sase_sizes.md
+    - sase_beads.md
     answer: true
 phases:
-  - id: core-plan-schema
-    title: Add PlanTier::Legend validation and plan discovery in sase-core
-    depends_on: []
-    size: medium
-    description:
-      "core-plan-schema: add PlanTier::Legend, research: field validation, >=2 xlarge
-      phases rule, required phase descriptions, plan_frontmatter_schema('legend'), and
-      plan_kind_from_tier recognition in sase-core."
-  - id: core-policy-runtime
-    title:
-      Add legend autonomy, @xlarge floor, phase Done-close guard, status buckets, and
-      stats in sase-core
-    depends_on: []
-    size: medium
-    description:
-      "core-policy-runtime: add legend_plan privileged autonomy,
-      EscalationTrigger::LegendPlan, Phase Done-only delegated auto-close guard, LEGEND*
-      status/cleanup/fleet support, and plans_legend stats with cache v4 in sase-core."
-  - id: host-tier-foundation
-    title:
-      Ratchet sase-core pin and add Python legend tier, presentation, config, and
-      display primitives
-    depends_on:
-      - core-plan-schema
-      - core-policy-runtime
-    size: medium
-    description:
-      "host-tier-foundation: ratchet sase-core-revision.txt, add is_multi_phase_tier(),
-      #FF8700/✵ presentation, plan_summary/plan_validate/plan_archive/committed-plan
-      legend support, escalation.floors.legend_plan config + catalog sync, and LEGEND*
-      status buckets."
-  - id: proposal-gates-autonomy
-    title:
-      Wire host research guards, nesting ban, @xlarge escalation, and EpicApproval
-      legend gate transport
-    depends_on:
-      - host-tier-foundation
-    size: medium
-    description:
-      "proposal-gates-autonomy: implement Layer-2 research resolution and
-      anti-self-creation checks, legend nesting ban, legend_plan escalation and
-      human-only autonomy routing, non-XL child-epic policy, and authored_tier-pinned
-      EpicApproval gates."
-  - id: beads-archive-links
-    title:
-      Preserve legend tier through bead launch, derives-from research links, bead read,
-      and clan summary
-    depends_on:
-      - host-tier-foundation
-    size: medium
-    description:
-      "beads-archive-links: preserve tier: legend during archive and bead launch, derive
-      plan->research links via the machine outbox, show RESEARCH in sase bead read, add
-      legend phase prompt guidance, and render promised-epic progress in
-      sase_clan_summary_epic."
-  - id: tui-review-and-panes
-    title:
-      Implement Legend Review modal, R research preview, inbox badges, and
-      Plans/Beads/Agents TUI surfaces
-    depends_on:
-      - host-tier-foundation
-    size: medium
-    description:
-      "tui-review-and-panes: build ✵ Legend Review modal with research subheader and R
-      quick-preview, 📜 [legend] inbox/toast styling, Plans/Beads/Agents legend
-      projection and tier:legend filtering, and help modal updates."
-  - id: cli-stats-skills-docs
-    title:
-      Add legend CLI support, stats rendering, /sase_plan skill guidance, and opt-in
-      memory updates
-    depends_on:
-      - host-tier-foundation
-    size: small
-    description:
-      "cli-stats-skills-docs: update sase plan validate/list/show/search/approve CLI,
-      render Legend counts in sase stats and TUI Statistics, update
-      src/sase/macros/skills/sase_plan.md, and apply update_plan_memory if accepted."
-  - id: e2e-integration-snapshots
-    title: Add sase-1yx-shaped end-to-end legend tests and verify TUI visual snapshots
-    depends_on:
-      - proposal-gates-autonomy
-      - beads-archive-links
-      - tui-review-and-panes
-      - cli-stats-skills-docs
-    size: small
-    description:
-      "e2e-integration-snapshots: add end-to-end integration tests across proposal, gate
-      review, archive, bead launch, clan summary, and CLI, and verify host-independent
-      TUI visual snapshots."
+- id: core-plan-schema
+  title: Add PlanTier::Legend validation and plan discovery in sase-core
+  depends_on: []
+  size: medium
+  description: 'core-plan-schema: add PlanTier::Legend, research: field validation,
+    >=2 xlarge phases rule, required phase descriptions, plan_frontmatter_schema(''legend''),
+    and plan_kind_from_tier recognition in sase-core.'
+- id: core-policy-runtime
+  title: Add legend autonomy, @xlarge floor, phase Done-close guard, status buckets,
+    and stats in sase-core
+  depends_on: []
+  size: medium
+  description: 'core-policy-runtime: add legend_plan privileged autonomy, EscalationTrigger::LegendPlan,
+    Phase Done-only delegated auto-close guard, LEGEND* status/cleanup/fleet support,
+    and plans_legend stats with cache v4 in sase-core.'
+- id: host-tier-foundation
+  title: Ratchet sase-core pin and add Python legend tier, presentation, config, and
+    display primitives
+  depends_on:
+  - core-plan-schema
+  - core-policy-runtime
+  size: medium
+  description: 'host-tier-foundation: ratchet sase-core-revision.txt, add is_multi_phase_tier(),
+    #FF8700/✵ presentation, plan_summary/plan_validate/plan_archive/committed-plan
+    legend support, escalation.floors.legend_plan config + catalog sync, and LEGEND*
+    status buckets.'
+- id: proposal-gates-autonomy
+  title: Wire host research guards, nesting ban, @xlarge escalation, and EpicApproval
+    legend gate transport
+  depends_on:
+  - host-tier-foundation
+  size: medium
+  description: 'proposal-gates-autonomy: implement Layer-2 research resolution and
+    anti-self-creation checks, legend nesting ban, legend_plan escalation and human-only
+    autonomy routing, non-XL child-epic policy, and authored_tier-pinned EpicApproval
+    gates.'
+- id: beads-archive-links
+  title: Preserve legend tier through bead launch, derives-from research links, bead
+    read, and clan summary
+  depends_on:
+  - host-tier-foundation
+  size: medium
+  description: 'beads-archive-links: preserve tier: legend during archive and bead
+    launch, derive plan->research links via the machine outbox, show RESEARCH in sase
+    bead read, add legend phase prompt guidance, and render promised-epic progress
+    in sase_clan_summary_epic.'
+- id: tui-review-and-panes
+  title: Implement Legend Review modal, R research preview, inbox badges, and Plans/Beads/Agents
+    TUI surfaces
+  depends_on:
+  - host-tier-foundation
+  size: medium
+  description: 'tui-review-and-panes: build ✵ Legend Review modal with research subheader
+    and R quick-preview, 📜 [legend] inbox/toast styling, Plans/Beads/Agents legend
+    projection and tier:legend filtering, and help modal updates.'
+- id: cli-stats-skills-docs
+  title: Add legend CLI support, stats rendering, /sase_plan skill guidance, and opt-in
+    memory updates
+  depends_on:
+  - host-tier-foundation
+  size: small
+  description: 'cli-stats-skills-docs: update sase plan validate/list/show/search/approve
+    CLI, render Legend counts in sase stats and TUI Statistics, update src/sase/macros/skills/sase_plan.md,
+    and apply update_plan_memory if accepted.'
+- id: e2e-integration-snapshots
+  title: Add sase-1yx-shaped end-to-end legend tests and verify TUI visual snapshots
+  depends_on:
+  - proposal-gates-autonomy
+  - beads-archive-links
+  - tui-review-and-panes
+  - cli-stats-skills-docs
+  size: small
+  description: 'e2e-integration-snapshots: add end-to-end integration tests across
+    proposal, gate review, archive, bead launch, clan summary, and CLI, and verify
+    host-independent TUI visual snapshots.'
 proposed_by: bbugyi200.athena.research.78.plan
 proposed_with: agy/gemini-4-neon-xhigh
 decided_by: reviewer
 decided_via: tui
 create_time: 2026-12-18 10:25:07
 status: wip
+bead_id: sase-208
 ---
 
-- **PROMPT:**
-  [prompts/202612/legend_plan_tier.md](https://github.com/sase-org/sase--agents/blob/main/prompts/202612/legend_plan_tier.md)
+- **PROMPT:** [prompts/202612/legend_plan_tier.md](https://github.com/sase-org/sase--agents/blob/main/prompts/202612/legend_plan_tier.md)
+- **BEAD:** [sase-208](https://github.com/sase-org/sase--beads/blob/main/pages/sase-208/README.md)
 
 <!-- sase:links:start -->
 
