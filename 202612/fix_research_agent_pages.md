@@ -1,39 +1,38 @@
 ---
 tier: epic
 title: Restore research swarm agent pages in the agents sidecar
-goal: "Research swarm agent pages publish reliably into per-swarm shards without
-  exceeding snapshot size limits, foreign snapshot format errors cannot retire unrelated
-  local outbox rows, legacy monolithic research hoods split losslessly and atomically,
-  and full sync publishes eligible queued linked-scope research swarms.
+goal: 'Research swarm agent pages publish reliably into per-swarm shards without exceeding
+  snapshot size limits, foreign snapshot format errors cannot retire unrelated local
+  outbox rows, legacy monolithic research hoods split losslessly and atomically, and
+  full sync publishes eligible queued linked-scope research swarms.
 
-  "
+  '
 phases:
-  - id: guards
-    title: Snapshot size guards, repository error scoping, and atomic deletions
-    depends_on: []
-    size: medium
-    description:
-      "guards: add a 16 MiB legacy snapshot read cap, enforce a 4 MiB pre-write guard
-      across snapshot writers, report shared validation failures without charging queued
-      hoods, and support rollback-safe file deletions in atomic payload application."
-  - id: sharding
-    title: Per-swarm research sharding, legacy split migration, and linked-scope sync
-    depends_on:
-      - guards
-    size: medium
-    description:
-      "sharding: map research.* runs to per-swarm research.<slug> publication hoods,
-      normalize legacy outbox rows, split owner-local legacy snapshots safely on full
-      and targeted publish, handle replay and linked requests, and verify migration and
-      recovery with tests and docs."
+- id: guards
+  title: Snapshot size guards, repository error scoping, and atomic deletions
+  depends_on: []
+  size: medium
+  description: 'guards: add a 16 MiB legacy snapshot read cap, enforce a 4 MiB pre-write
+    guard across snapshot writers, report shared validation failures without charging
+    queued hoods, and support rollback-safe file deletions in atomic payload application.'
+- id: sharding
+  title: Per-swarm research sharding, legacy split migration, and linked-scope sync
+  depends_on:
+  - guards
+  size: medium
+  description: 'sharding: map research.* runs to per-swarm research.<slug> publication
+    hoods, normalize legacy outbox rows, split owner-local legacy snapshots safely
+    on full and targeted publish, handle replay and linked requests, and verify migration
+    and recovery with tests and docs.'
 proposed_by: bbugyi200.athena.1o9
 proposed_with: codex/gpt-6.3-astra
 create_time: 2026-12-18 08:55:33
 status: wip
+bead_id: sase-205
 ---
 
-- **PROMPT:**
-  [prompts/202612/fix_research_agent_pages.md](https://github.com/sase-org/sase--agents/blob/main/prompts/202612/fix_research_agent_pages.md)
+- **PROMPT:** [prompts/202612/fix_research_agent_pages.md](https://github.com/sase-org/sase--agents/blob/main/prompts/202612/fix_research_agent_pages.md)
+- **BEAD:** [sase-205](https://github.com/sase-org/sase--beads/blob/main/pages/sase-205/README.md)
 
 # Fix research swarm agent page publication
 
