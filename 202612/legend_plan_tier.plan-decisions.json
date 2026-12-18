@@ -1,0 +1,116 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "research_locators",
+      "kind": "choice",
+      "ask": "Which locator forms should the legend research field accept?",
+      "why": "Supports zero-plugin repos via repo paths while keeping host verification offline",
+      "choices": [
+        {
+          "key": "refs_and_paths",
+          "label": "Accept non-plan artifact refs and safe repo-relative file paths; reject URLs"
+        },
+        {
+          "key": "refs_only",
+          "label": "Require canonical non-plan artifact refs only; reject bare paths and URLs"
+        },
+        {
+          "key": "allow_urls",
+          "label": "Accept non-plan artifact refs, safe repo-relative paths, and http(s) URLs"
+        }
+      ],
+      "default": "refs_and_paths",
+      "effective_default": "refs_and_paths",
+      "requested_verified": false
+    },
+    {
+      "id": "research_enforcement",
+      "kind": "choice",
+      "ask": "How strictly should sase plan propose enforce pre-existing research?",
+      "why": "Mechanically enforces pre-existing known research in agent turns without blocking CLI runs",
+      "choices": [
+        {
+          "key": "strict",
+          "label": "Error on same-turn created or dirty research and require an audited read in agent turns"
+        },
+        {
+          "key": "no_self_create",
+          "label": "Error on same-turn created or dirty research; skip the agent audited-read check"
+        },
+        {
+          "key": "advisory",
+          "label": "Warn on same-turn research edits or unread refs instead of blocking proposal"
+        }
+      ],
+      "default": "strict",
+      "effective_default": "strict",
+      "requested_verified": false
+    },
+    {
+      "id": "non_xl_child_epic",
+      "kind": "choice",
+      "ask": "How should a non-xlarge legend phase proposing a child epic be handled?",
+      "why": "Preserves supporting-phase flexibility without silent scope growth or shifting epic counts",
+      "choices": [
+        {
+          "key": "park_review",
+          "label": "Allow nested under the phase outside XL epic counts, and always park for human review"
+        },
+        {
+          "key": "auto_allowed",
+          "label": "Allow nested under the phase and follow the configured epic_phase autonomy role"
+        },
+        {
+          "key": "reject",
+          "label": "Reject child epic proposals from non-xlarge legend phases; permit tale plans only"
+        }
+      ],
+      "default": "park_review",
+      "effective_default": "park_review",
+      "requested_verified": false
+    },
+    {
+      "id": "modal_research_preview",
+      "kind": "toggle",
+      "ask": "Include the R quick-preview shortcut for research artifacts in PlanApprovalModal?",
+      "why": "Reuses PreviewPanelModal so reviewers inspect research without losing scroll or drafts",
+      "default": true,
+      "effective_default": true,
+      "requested_verified": false
+    },
+    {
+      "id": "update_plan_memory",
+      "kind": "toggle",
+      "ask": "Update sase_sizes.md and sase_beads.md to document tier: legend?",
+      "default": false,
+      "effective_default": false,
+      "memory": {
+        "selectors": [
+          "sase_sizes.md",
+          "sase_beads.md"
+        ]
+      },
+      "provenance": "not_asked",
+      "requested_verified": false,
+      "resolved": [
+        {
+          "selector": "sase_sizes.md",
+          "kind": "note",
+          "scope": "project",
+          "path": "sase_sizes.md",
+          "type": "reference",
+          "exists": true
+        },
+        {
+          "selector": "sase_beads.md",
+          "kind": "note",
+          "scope": "project",
+          "path": "sase_beads.md",
+          "type": "reference",
+          "exists": true
+        }
+      ]
+    }
+  ]
+}
