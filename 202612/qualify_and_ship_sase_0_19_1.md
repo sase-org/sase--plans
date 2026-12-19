@@ -1,52 +1,50 @@
 ---
 tier: epic
 title: Clear Master Gate, qualify PR 327 and verify the public sase 0.19.1 release
-goal: "Master Gate passes on the repaired tip, a fresh rehearsal qualifies PR 327 at its
-  reviewed head, and the human-approved merge leads to a confirmed sase 0.19.1 release
-  with independent public PyPI and install evidence.
+goal: 'Master Gate passes on the repaired tip, a fresh rehearsal qualifies PR 327
+  at its reviewed head, and the human-approved merge leads to a confirmed sase 0.19.1
+  release with independent public PyPI and install evidence.
 
-  "
+  '
 phases:
-  - id: unblock-master
-    title: Repair the two reproducible Master Gate failures
-    size: medium
-    depends_on: []
-    description:
-      "unblock-master: integrate any outstanding test splits and snippet worker
-      inventory correction with the existing owners and verify the affected tests and
-      lint locally before host completion."
-  - id: qualify-head
-    title: Verify the landed fixes and rehearse the current release PR
-    size: medium
-    depends_on:
-      - unblock-master
-    expect_commit: false
-    description:
-      "qualify-head: verify hosted Master Gate and core coverage after the fixes land,
-      reconcile release metadata if stale, and qualify the exact PR head with a full
-      rehearsal. Workflow operations and verification only, with no repository edits."
-  - id: publish-and-prove
-    title: Obtain merge approval and prove publication from public PyPI
-    size: medium
-    depends_on:
-      - qualify-head
-    expect_commit: false
-    description:
-      "publish-and-prove: gate the merge on the reviewed SHA, follow the live steward
-      through confirmation, check provenance and an isolated install, then register
-      three evidence artifacts. Release operations and external evidence only, with no
-      repository edits."
+- id: unblock-master
+  title: Repair the two reproducible Master Gate failures
+  size: medium
+  depends_on: []
+  description: 'unblock-master: integrate any outstanding test splits and snippet
+    worker inventory correction with the existing owners and verify the affected tests
+    and lint locally before host completion.'
+- id: qualify-head
+  title: Verify the landed fixes and rehearse the current release PR
+  size: medium
+  depends_on:
+  - unblock-master
+  expect_commit: false
+  description: 'qualify-head: verify hosted Master Gate and core coverage after the
+    fixes land, reconcile release metadata if stale, and qualify the exact PR head
+    with a full rehearsal. Workflow operations and verification only, with no repository
+    edits.'
+- id: publish-and-prove
+  title: Obtain merge approval and prove publication from public PyPI
+  size: medium
+  depends_on:
+  - qualify-head
+  expect_commit: false
+  description: 'publish-and-prove: gate the merge on the reviewed SHA, follow the
+    live steward through confirmation, check provenance and an isolated install, then
+    register three evidence artifacts. Release operations and external evidence only,
+    with no repository edits.'
 proposed_by: bbugyi200.athena.sase-1zz.6.land
 proposed_with: codex/gpt-6.3-astra
 parent_bead: sase-1zz.6
 create_time: 2026-12-19 00:26:54
 status: wip
+bead_id: sase-1zz.6.4
 ---
 
-- **PROMPT:**
-  [prompts/202612/qualify_and_ship_sase_0_19_1.md](https://github.com/sase-org/sase--agents/blob/main/prompts/202612/qualify_and_ship_sase_0_19_1.md)
-- **PARENT:**
-  [202612/finish_sase_0_19_1_release.md](https://github.com/sase-org/sase--plans/blob/main/202612/finish_sase_0_19_1_release.md)
+- **PROMPT:** [prompts/202612/qualify_and_ship_sase_0_19_1.md](https://github.com/sase-org/sase--agents/blob/main/prompts/202612/qualify_and_ship_sase_0_19_1.md)
+- **PARENT:** [202612/finish_sase_0_19_1_release.md](https://github.com/sase-org/sase--plans/blob/main/202612/finish_sase_0_19_1_release.md)
+- **BEAD:** [sase-1zz.6.4](https://github.com/sase-org/sase--beads/blob/main/pages/sase-1zz/sase-1zz.6.4.md)
 
 # Qualify and ship sase 0.19.1
 
