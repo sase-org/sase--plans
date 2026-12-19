@@ -129,7 +129,7 @@ proposed_with: claude/opus
 decided_by: reviewer
 decided_via: tui
 create_time: 2026-12-15 15:40:05
-status: wip
+status: done
 bead_id: sase-1yx
 ---
 
