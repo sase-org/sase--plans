@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "in_flight_overlap",
+      "kind": "choice",
+      "ask": "Should a user-initiated SASE update overlap one in-flight compile when MemAvailable >= 20 GiB?",
+      "why": "An observed release build took over seven minutes with more than 20 GiB available.",
+      "choices": [
+        {
+          "key": "overlap_with_headroom",
+          "label": "Allow one overlap with at least 20 GiB available, otherwise wait for the current compile"
+        },
+        {
+          "key": "strict_serial",
+          "label": "Keep one heavy rustc at a time and wait for the current compile"
+        }
+      ],
+      "default": "overlap_with_headroom",
+      "effective_default": "overlap_with_headroom",
+      "requested_verified": false
+    }
+  ]
+}
