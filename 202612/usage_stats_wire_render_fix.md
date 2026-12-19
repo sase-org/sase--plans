@@ -1,8 +1,7 @@
 ---
 tier: tale
 title: Fix Usage Statistics wire integration, chart rendering, and close sase-203
-goal:
-  Align sase Usage Statistics loaders, renderers, visual snapshots, and docs with
+goal: Align sase Usage Statistics loaders, renderers, visual snapshots, and docs with
   sase-core's real wire contracts and complete the landing closeout of epic sase-203.
 size: medium
 proposed_by: bbugyi200.athena.sase-203.land
@@ -15,11 +14,6 @@ status: done
   [202612/usage_stats_view.md](https://github.com/sase-org/sase--plans/blob/main/202612/usage_stats_view.md)
 - **BEAD:**
   [sase-203](https://github.com/sase-org/sase--beads/blob/main/pages/sase-203/README.md)
-- **AGENTS:**
-  - [bbugyi200.athena.sase-203.land](https://github.com/sase-org/sase--agents/blob/main/sessions/bbugyi200.athena.sase-203.land.md)
-- **COMMITS:**
-  - [ce16d62](https://github.com/sase-org/sase/commit/ce16d622e314a08198f23c8659d254dc5c85a551)
-    — fix(stats): align usage wire/render/telemetry with sase-core contracts
 
 # Fix Usage Statistics Wire Integration, Chart Rendering, and Close `sase-203`
 
