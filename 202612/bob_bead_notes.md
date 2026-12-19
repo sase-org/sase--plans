@@ -1,80 +1,74 @@
 ---
 tier: epic
 title: Mirror Bob task notes and images into SASE beads
-goal:
-  Each new Bob bead preserves every task note and gives readers access to its images at
-  the bead repository's visibility.
+goal: Each new Bob bead preserves every task note and gives readers access to its
+  images at the bead repository's visibility.
 parent_bead: sase-20v
 decisions:
   public_images:
     ask: Should the existing public_ok list authorize public images on new Bob requests?
     choices:
-      existing:
-        Publish task images automatically for already approved public destinations
-      separate:
-        Require a second project allowlist and hold image requests until enrolled
+      existing: Publish task images automatically for already approved public destinations
+      separate: Require a second project allowlist and hold image requests until enrolled
     default: existing
-    why:
-      Readers of public bug reports need their screenshots without a second setup step.
+    why: Readers of public bug reports need their screenshots without a second setup
+      step.
     answer: existing
 phases:
-  - id: export
-    title: Export a single task-owned image through Bob
-    depends_on: []
-    size: medium
-    description:
-      "export: Add a guarded, read-only image response to targeted bob-cli agent
-      requests with ownership, path and stale-read tests."
-  - id: core
-    title: Support initial note attachments and authorized image imports
-    depends_on: []
-    size: medium
-    description:
-      "core: Extend the Rust create mutation and binding, and enforce a narrow audience
-      decision for approved machine imports without changing ordinary agent permissions."
-  - id: host
-    title: Prepare and upload attachments in the destination project
-    depends_on:
-      - core
-    size: medium
-    description:
-      "host: Pin the landed core revision and expose tested SASE adapters for initial
-      note manifests, image validation and destination-specific uploads."
-  - id: snapshot
-    title: Preserve Bob notes and map their images
-    depends_on:
-      - export
-    size: medium
-    description:
-      "snapshot: Extend the typed Bob client and build a safe, ordered snapshot for
-      first drafts and redos in sase-bob, with fixture tests."
-  - id: store
-    title: Create complete, retryable Bob beads
-    depends_on:
-      - host
-      - snapshot
-    size: medium
-    description:
-      "store: Integrate the SASE adapter with per-store visibility, draft creation,
-      deduplication, upload recovery and redo lineage in sase-bob."
-  - id: dispatch
-    title: Enable mirroring and prove reader access and privacy
-    depends_on:
-      - store
-    size: medium
-    description:
-      "dispatch: Connect both dispatch paths, update privacy fixtures and docs, and
-      prove public and private reads, replay and refusal in source-backed sandboxes."
+- id: export
+  title: Export a single task-owned image through Bob
+  depends_on: []
+  size: medium
+  description: 'export: Add a guarded, read-only image response to targeted bob-cli
+    agent requests with ownership, path and stale-read tests.'
+- id: core
+  title: Support initial note attachments and authorized image imports
+  depends_on: []
+  size: medium
+  description: 'core: Extend the Rust create mutation and binding, and enforce a narrow
+    audience decision for approved machine imports without changing ordinary agent
+    permissions.'
+- id: host
+  title: Prepare and upload attachments in the destination project
+  depends_on:
+  - core
+  size: medium
+  description: 'host: Pin the landed core revision and expose tested SASE adapters
+    for initial note manifests, image validation and destination-specific uploads.'
+- id: snapshot
+  title: Preserve Bob notes and map their images
+  depends_on:
+  - export
+  size: medium
+  description: 'snapshot: Extend the typed Bob client and build a safe, ordered snapshot
+    for first drafts and redos in sase-bob, with fixture tests.'
+- id: store
+  title: Create complete, retryable Bob beads
+  depends_on:
+  - host
+  - snapshot
+  size: medium
+  description: 'store: Integrate the SASE adapter with per-store visibility, draft
+    creation, deduplication, upload recovery and redo lineage in sase-bob.'
+- id: dispatch
+  title: Enable mirroring and prove reader access and privacy
+  depends_on:
+  - store
+  size: medium
+  description: 'dispatch: Connect both dispatch paths, update privacy fixtures and
+    docs, and prove public and private reads, replay and refusal in source-backed
+    sandboxes.'
 proposed_by: bbugyi200.athena.sase-20v
 proposed_with: codex/gpt-6.3-astra
 decided_by: reviewer
 decided_via: tui
 create_time: 2026-12-19 08:37:38
 status: wip
+bead_id: sase-20v.1
 ---
 
-- **PROMPT:**
-  [prompts/202612/bob_bead_notes.md](https://github.com/sase-org/sase--agents/blob/main/prompts/202612/bob_bead_notes.md)
+- **PROMPT:** [prompts/202612/bob_bead_notes.md](https://github.com/sase-org/sase--agents/blob/main/prompts/202612/bob_bead_notes.md)
+- **BEAD:** [sase-20v.1](https://github.com/sase-org/sase--beads/blob/main/pages/sase-20v/sase-20v.1.md)
 
 # Mirror Bob task notes and images into SASE beads
 
