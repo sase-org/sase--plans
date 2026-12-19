@@ -1,53 +1,48 @@
 ---
 tier: epic
 title: Preserve current decisions and worker evidence after plan approval
-goal:
-  Retire answered approvals on reliable evidence while preserving real questions and
-  reporting only verified work.
+goal: Retire answered approvals on reliable evidence while preserving real questions
+  and reporting only verified work.
 phases:
-  - id: evidence
-    title: Validate gate snapshots and distinguish monitor startup from owner evidence
-    size: medium
-    depends_on: []
-    description:
-      "evidence: fix the reproduced verdict errors in sase-core and test the Rust and
-      PyO3 paths."
-  - id: harvest
-    title: Respect session evidence and preserve current child questions in Bob
-    size: medium
-    depends_on: []
-    description:
-      "harvest: correct plan and enforced direct mapping, including fallback IDs, first
-      graph observations and gaps after child activity. Add isolated regression tests
-      and correct the dispatch guide."
-  - id: binding
-    title: Advance the host pin and replay the corrected verdicts through the real index
-    size: small
-    depends_on:
-      - evidence
-    description:
-      "binding: pin a revision containing the Rust repair and exercise the compiled
-      lookup with real flat records."
-  - id: replay
-    title: Prove the repaired transitions with persisted Bob notes
-    size: medium
-    depends_on:
-      - harvest
-      - binding
-    description:
-      "replay: close the remaining coverage gaps in the source-backed Bob plan tests and
-      rerun plan, gateway and grant replays with the repaired binding."
+- id: evidence
+  title: Validate gate snapshots and distinguish monitor startup from owner evidence
+  size: medium
+  depends_on: []
+  description: 'evidence: fix the reproduced verdict errors in sase-core and test
+    the Rust and PyO3 paths.'
+- id: harvest
+  title: Respect session evidence and preserve current child questions in Bob
+  size: medium
+  depends_on: []
+  description: 'harvest: correct plan and enforced direct mapping, including fallback
+    IDs, first graph observations and gaps after child activity. Add isolated regression
+    tests and correct the dispatch guide.'
+- id: binding
+  title: Advance the host pin and replay the corrected verdicts through the real index
+  size: small
+  depends_on:
+  - evidence
+  description: 'binding: pin a revision containing the Rust repair and exercise the
+    compiled lookup with real flat records.'
+- id: replay
+  title: Prove the repaired transitions with persisted Bob notes
+  size: medium
+  depends_on:
+  - harvest
+  - binding
+  description: 'replay: close the remaining coverage gaps in the source-backed Bob
+    plan tests and rerun plan, gateway and grant replays with the repaired binding.'
 proposed_by: bbugyi200.athena.sase-21g.land
 proposed_with: codex/gpt-6.3-astra
 parent_bead: sase-21g
 create_time: 2026-12-19 13:44:34
 status: wip
+bead_id: sase-21g.4
 ---
 
-- **PROMPT:**
-  [prompts/202612/repair_approval_observations.md](https://github.com/sase-org/sase--agents/blob/main/prompts/202612/repair_approval_observations.md)
-- **PARENT:**
-  [202612/fix_needs_review_after_plan_approval.md](https://github.com/sase-org/sase--plans/blob/main/202612/fix_needs_review_after_plan_approval.md)
+- **PROMPT:** [prompts/202612/repair_approval_observations.md](https://github.com/sase-org/sase--agents/blob/main/prompts/202612/repair_approval_observations.md)
+- **PARENT:** [202612/fix_needs_review_after_plan_approval.md](https://github.com/sase-org/sase--plans/blob/main/202612/fix_needs_review_after_plan_approval.md)
+- **BEAD:** [sase-21g.4](https://github.com/sase-org/sase--beads/blob/main/pages/sase-21g/sase-21g.4.md)
 
 # Preserve current decisions and worker evidence after plan approval
 
