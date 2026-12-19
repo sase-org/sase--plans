@@ -1,15 +1,13 @@
 ---
 tier: tale
 title: Preserve Agent Card answer identity and finish the gateway proof landing
-goal:
-  Each button submits the intended option and only its own feedback, project keys stay
-  out of the card, and the verified child epic and parent phase close.
+goal: Each button submits the intended option and only its own feedback, project keys
+  stay out of the card, and the verified child epic and parent phase close.
 size: medium
 proposed_by: bbugyi200.athena.sase-1yx.10.1.7.1.land
 proposed_with: codex/gpt-6.3-astra
 bead: sase-1yx.10.1.7.1
-create_time: 2026-12-19 06:55:49
-status: wip
+status: done
 ---
 
 - **PARENT:**
