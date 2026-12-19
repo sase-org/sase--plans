@@ -1,9 +1,8 @@
 ---
 tier: tale
 title: Preserve the right worker's question across Bob harvests
-goal:
-  Keep current questions through gaps, retire superseded ones, and finish the landings
-  of sase-21g.4 and sase-21g.
+goal: Keep current questions through gaps, retire superseded ones, and finish the
+  landings of sase-21g.4 and sase-21g.
 size: medium
 proposed_by: bbugyi200.athena.sase-21g.4.land
 proposed_with: codex/gpt-6.3-astra
@@ -15,11 +14,6 @@ status: done
   [202612/repair_approval_observations.md](https://github.com/sase-org/sase--plans/blob/main/202612/repair_approval_observations.md)
 - **BEAD:**
   [sase-21g.4](https://github.com/sase-org/sase--beads/blob/main/pages/sase-21g/sase-21g.4.md)
-- **AGENTS:**
-  - [bbugyi200.athena.sase-21g.4.land](https://github.com/sase-org/sase--agents/blob/main/sessions/bbugyi200.athena.sase-21g.4.land.md)
-- **COMMITS:**
-  - [7072cfc](https://github.com/bobs-org/sase-bob/commit/7072cfc6acbb49535b182dc98f36db8dbf20feb7)
-    — fix(bob-harvest): preserve worker questions across gaps with v9 retention
 
 # Preserve the right worker's question across Bob harvests
 
