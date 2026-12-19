@@ -1,15 +1,13 @@
 ---
 tier: tale
 title: Finish tale coder review and land sase-204
-goal:
-  Make the displayed coder match what approval can launch, validate legacy approvals,
+goal: Make the displayed coder match what approval can launch, validate legacy approvals,
   and close sase-204 with regression coverage.
 size: medium
 proposed_by: bbugyi200.athena.sase-204.land
 proposed_with: codex/gpt-6.3-astra
 bead: sase-204
-create_time: 2026-12-19 08:37:57
-status: wip
+status: done
 ---
 
 - **BEAD:**
