@@ -53,7 +53,7 @@ proposed_with: agy/gemini-4-neon-xhigh
 decided_by: reviewer
 decided_via: telegram
 create_time: 2026-12-18 11:28:09
-status: wip
+status: done
 bead_id: sase-209
 ---
 
