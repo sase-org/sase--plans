@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "post_approval_wait",
+      "kind": "choice",
+      "ask": "Show Queued until a post-approval coder, monitor, or epic phase is verified live?",
+      "why": "Matches the startup rule in sase-20w and distinguishes waiting from verified execution",
+      "choices": [
+        {
+          "key": "queued",
+          "label": "Show Queued during startup or dependency waits and Running once live"
+        },
+        {
+          "key": "running",
+          "label": "Switch straight to Running on approval even while the coder or epic phases are waiting"
+        }
+      ],
+      "default": "queued",
+      "effective_default": "queued",
+      "requested_verified": false
+    },
+    {
+      "id": "commit_only_plan",
+      "kind": "choice",
+      "ask": "Settle a Commit-only tale approval (no coder launched) quietly as Declined?",
+      "why": "Committing the plan alone is an intentional choice and needs no failure alert",
+      "choices": [
+        {
+          "key": "declined",
+          "label": "Show Declined with the reason and keep Drop and Redo available without an alert"
+        },
+        {
+          "key": "failed",
+          "label": "Settle as Failed (\"plan committed without coder\") and post a failure notification"
+        }
+      ],
+      "default": "declined",
+      "effective_default": "declined",
+      "requested_verified": false
+    }
+  ]
+}
