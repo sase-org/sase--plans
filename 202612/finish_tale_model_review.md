@@ -1,7 +1,8 @@
 ---
 tier: tale
 title: Finish tale coder review and land sase-204
-goal: Make the displayed coder match what approval can launch, validate legacy approvals,
+goal:
+  Make the displayed coder match what approval can launch, validate legacy approvals,
   and close sase-204 with regression coverage.
 size: medium
 proposed_by: bbugyi200.athena.sase-204.land
@@ -12,6 +13,11 @@ status: done
 
 - **BEAD:**
   [sase-204](https://github.com/sase-org/sase--beads/blob/main/pages/sase-204/README.md)
+- **AGENTS:**
+  - [bbugyi200.athena.sase-204.land](https://github.com/sase-org/sase--agents/blob/main/sessions/bbugyi200.athena.sase-204.land.md)
+- **COMMITS:**
+  - [3cf35ac](https://github.com/sase-org/sase/commit/3cf35ac9b51e2e783de3286c261d9d495335784f)
+    — fix(plan): refresh tale coder model on toggle and align approval previews
 
 # Finish tale coder review and land sase-204
 
