@@ -1,8 +1,9 @@
 ---
 tier: tale
 title: Preserve Agent Card answer identity and finish the gateway proof landing
-goal: Each button submits the intended option and only its own feedback, project keys
-  stay out of the card, and the verified child epic and parent phase close.
+goal:
+  Each button submits the intended option and only its own feedback, project keys stay
+  out of the card, and the verified child epic and parent phase close.
 size: medium
 proposed_by: bbugyi200.athena.sase-1yx.10.1.7.1.land
 proposed_with: codex/gpt-6.3-astra
@@ -14,6 +15,11 @@ status: done
   [202612/epic5_prove.md](https://github.com/sase-org/sase--plans/blob/main/202612/epic5_prove.md)
 - **BEAD:**
   [sase-1yx.10.1.7.1](https://github.com/sase-org/sase--beads/blob/main/pages/sase-1yx/sase-1yx.10.1.7.1.md)
+- **AGENTS:**
+  - [bbugyi200.athena.sase-1yx.10.1.7.1.land](https://github.com/sase-org/sase--agents/blob/main/sessions/bbugyi200.athena.sase-1yx.10.1.7.1.land.md)
+- **COMMITS:**
+  - [97a7359](https://github.com/sase-org/sase--plans/commit/97a735940e5baaf3c6eddc5eba2370d9a77e92fc)
+    — chore(plan): mark gateway proof plan complete
 
 # Preserve the clicked Agent Card answer and finish the gateway proof landing
 
