@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "public_images",
+      "kind": "choice",
+      "ask": "Should the existing public_ok list authorize public images on new Bob requests?",
+      "why": "Readers of public bug reports need their screenshots without a second setup step.",
+      "choices": [
+        {
+          "key": "existing",
+          "label": "Publish task images automatically for already approved public destinations"
+        },
+        {
+          "key": "separate",
+          "label": "Require a second project allowlist and hold image requests until enrolled"
+        }
+      ],
+      "default": "existing",
+      "effective_default": "existing",
+      "requested_verified": false
+    }
+  ]
+}
