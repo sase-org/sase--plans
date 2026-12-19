@@ -1,15 +1,13 @@
 ---
 tier: tale
 title: Preserve the right worker's question across Bob harvests
-goal:
-  Keep current questions through gaps, retire superseded ones, and finish the landings
-  of sase-21g.4 and sase-21g.
+goal: Keep current questions through gaps, retire superseded ones, and finish the
+  landings of sase-21g.4 and sase-21g.
 size: medium
 proposed_by: bbugyi200.athena.sase-21g.4.land
 proposed_with: codex/gpt-6.3-astra
 bead: sase-21g.4
-create_time: 2026-12-19 17:14:46
-status: wip
+status: done
 ---
 
 - **PARENT:**
