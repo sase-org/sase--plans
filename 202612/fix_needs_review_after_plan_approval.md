@@ -1,73 +1,66 @@
 ---
 tier: epic
 title: Update Obsidian agent status reliably when plans are approved or answered
-goal:
-  On the first harvest with reliable evidence, retire the answered plan's reason and
-  notification ID. Show current work, a new human decision or a terminal result.
+goal: On the first harvest with reliable evidence, retire the answered plan's reason
+  and notification ID. Show current work, a new human decision or a terminal result.
 decisions:
   post_approval_wait:
-    ask:
-      Show Queued until a post-approval coder, monitor, or epic phase is verified live?
+    ask: Show Queued until a post-approval coder, monitor, or epic phase is verified
+      live?
     choices:
       queued: Show Queued during startup or dependency waits and Running once live
-      running:
-        Switch straight to Running on approval even while the coder or epic phases are
-        waiting
+      running: Switch straight to Running on approval even while the coder or epic
+        phases are waiting
     default: queued
-    why:
-      Matches the startup rule in sase-20w and distinguishes waiting from verified
+    why: Matches the startup rule in sase-20w and distinguishes waiting from verified
       execution
     answer: queued
   commit_only_plan:
     ask: Settle a Commit-only tale approval (no coder launched) quietly as Declined?
     choices:
-      declined:
-        Show Declined with the reason and keep Drop and Redo available without an alert
-      failed:
-        Settle as Failed ("plan committed without coder") and post a failure
+      declined: Show Declined with the reason and keep Drop and Redo available without
+        an alert
+      failed: Settle as Failed ("plan committed without coder") and post a failure
         notification
     default: declined
     why: Committing the plan alone is an intentional choice and needs no failure alert
     answer: declined
 phases:
-  - id: core
-    title: Classify settled gate turns and monitor turns accurately in host completion
-    size: medium
-    depends_on: []
-    description:
-      "core: distinguish actionable gates from settlement, terminal decisions and
-      monitor handoffs in host_completion, preserving verified liveness and finalizer
-      checks. Expose the pending gate kind."
-  - id: host
-    title: Pin the core revision and expose pending_gate_kind in SASE host_completion
-    size: medium
-    depends_on:
-      - core
-    description:
-      "host: advance sase-core-revision.txt past phase core, thread additive
-      pending_gate_kind through sase.agent.host_completion, and prove real gate-turn and
-      monitor-turn shapes with the compiled Rust binding."
-  - id: bridge
-    title:
-      Clear Needs you after plan approval across all plan, epic, and direct flows in
-      sase-bob
-    size: medium
-    depends_on:
-      - host
-    description:
-      "bridge: use the host verdict and child epic to update plan and enforced direct
-      requests on the next harvest, retire stale approval IDs, retry failed note writes
-      and verify transitions against real Bob notes in isolation."
+- id: core
+  title: Classify settled gate turns and monitor turns accurately in host completion
+  size: medium
+  depends_on: []
+  description: 'core: distinguish actionable gates from settlement, terminal decisions
+    and monitor handoffs in host_completion, preserving verified liveness and finalizer
+    checks. Expose the pending gate kind.'
+- id: host
+  title: Pin the core revision and expose pending_gate_kind in SASE host_completion
+  size: medium
+  depends_on:
+  - core
+  description: 'host: advance sase-core-revision.txt past phase core, thread additive
+    pending_gate_kind through sase.agent.host_completion, and prove real gate-turn
+    and monitor-turn shapes with the compiled Rust binding.'
+- id: bridge
+  title: Clear Needs you after plan approval across all plan, epic, and direct flows
+    in sase-bob
+  size: medium
+  depends_on:
+  - host
+  description: 'bridge: use the host verdict and child epic to update plan and enforced
+    direct requests on the next harvest, retire stale approval IDs, retry failed note
+    writes and verify transitions against real Bob notes in isolation.'
 proposed_by: bbugyi200.athena.1om--review
 proposed_with: codex/gpt-6.3-astra
 decided_by: reviewer
 decided_via: tui
 create_time: 2026-12-19 10:10:56
 status: wip
+bead_id: sase-21g
 ---
 
-- **PROMPT:**
-  [prompts/202612/fix_needs_review_after_plan_approval.md](https://github.com/sase-org/sase--agents/blob/main/prompts/202612/fix_needs_review_after_plan_approval.md)
+- **PROMPT:** [prompts/202612/fix_needs_review_after_plan_approval.md](https://github.com/sase-org/sase--agents/blob/main/prompts/202612/fix_needs_review_after_plan_approval.md)
+- **BEAD:** [sase-21g](https://github.com/sase-org/sase--beads/blob/main/pages/sase-21g/README.md)
 
 # Update Obsidian agent status reliably when plans are approved or answered
 
