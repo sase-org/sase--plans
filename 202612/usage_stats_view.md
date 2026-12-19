@@ -122,7 +122,7 @@ proposed_with: agy/gemini-4-neon-xhigh
 decided_by: reviewer
 decided_via: tui
 create_time: 2026-12-18 08:42:15
-status: wip
+status: done
 bead_id: sase-203
 ---
 
