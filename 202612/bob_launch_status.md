@@ -1,41 +1,38 @@
 ---
 tier: epic
 title: Keep Bob launch status accurate while a SASE worker starts
-goal:
-  One approved request starts one worker, shows Queued during startup and Running once
-  verified, and alerts only when launch remains uncertain.
+goal: One approved request starts one worker, shows Queued during startup and Running
+  once verified, and alerts only when launch remains uncertain.
 phases:
-  - id: core
-    title: Recognize live project workers and retain proof when retiring a grant
-    size: medium
-    depends_on: []
-    description:
-      "core: fix the two Rust verdicts that misclassified the live worker and its
-      reservation, with isolated tests."
-  - id: host
-    title: Pin the core fixes and expose the active task launch to Bob
-    size: medium
-    depends_on:
-      - core
-    description:
-      "host: advance the SASE core revision, verify the journal and session APIs, and
-      expose a read-only check for the exact launch proc."
-  - id: bridge
-    title: Keep startup queued and reconcile stale Bob notes
-    size: medium
-    depends_on:
-      - host
-    description:
-      "bridge: use the host facts in sase-bob, preserve real uncertainty alerts, and
-      replay the incident through harvest and the host APIs."
+- id: core
+  title: Recognize live project workers and retain proof when retiring a grant
+  size: medium
+  depends_on: []
+  description: 'core: fix the two Rust verdicts that misclassified the live worker
+    and its reservation, with isolated tests.'
+- id: host
+  title: Pin the core fixes and expose the active task launch to Bob
+  size: medium
+  depends_on:
+  - core
+  description: 'host: advance the SASE core revision, verify the journal and session
+    APIs, and expose a read-only check for the exact launch proc.'
+- id: bridge
+  title: Keep startup queued and reconcile stale Bob notes
+  size: medium
+  depends_on:
+  - host
+  description: 'bridge: use the host facts in sase-bob, preserve real uncertainty
+    alerts, and replay the incident through harvest and the host APIs.'
 proposed_by: bbugyi200.athena.1ok
 proposed_with: codex/gpt-6.3-astra
 create_time: 2026-12-19 08:42:18
 status: wip
+bead_id: sase-20w
 ---
 
-- **PROMPT:**
-  [prompts/202612/bob_launch_status.md](https://github.com/sase-org/sase--agents/blob/main/prompts/202612/bob_launch_status.md)
+- **PROMPT:** [prompts/202612/bob_launch_status.md](https://github.com/sase-org/sase--agents/blob/main/prompts/202612/bob_launch_status.md)
+- **BEAD:** [sase-20w](https://github.com/sase-org/sase--beads/blob/main/pages/sase-20w/README.md)
 
 # Keep Bob launch status accurate while a SASE worker starts
 
