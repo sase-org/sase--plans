@@ -1,9 +1,8 @@
 ---
 tier: tale
 title: Finish Bob delegation and land sase-1yx.8.1
-goal:
-  Close Epic 4 and its parent phase with verified note reads, delegation status, privacy
-  checks and dashboard behavior while rollout stays off.
+goal: Close Epic 4 and its parent phase with verified note reads, delegation status,
+  privacy checks and dashboard behavior while rollout stays off.
 size: medium
 proposed_by: bbugyi200.athena.sase-1yx.8.1.land
 proposed_with: codex/gpt-6.3-astra
@@ -13,11 +12,6 @@ status: done
 
 - **BEAD:**
   [sase-1yx.8.1](https://github.com/sase-org/sase--beads/blob/main/pages/sase-1yx/sase-1yx.8.1.md)
-- **AGENTS:**
-  - [bbugyi200.athena.sase-1yx.8.1.land](https://github.com/sase-org/sase--agents/blob/main/sessions/bbugyi200.athena.sase-1yx.8.1.land.md)
-- **COMMITS:**
-  - [749ae2a](https://github.com/bobs-org/bob-plugins/commit/749ae2a2b833bf22330e4f2302be5000b3507bc2)
-    — feat(agents-dash): add cached delegation dashboard
 
 # Finish Bob delegation and land sase-1yx.8.1
 
