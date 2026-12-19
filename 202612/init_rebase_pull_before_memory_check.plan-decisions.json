@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "check_mode_sync",
+      "kind": "choice",
+      "ask": "Should bare sase init --check also rebase/pull before checking drift?",
+      "why": "Preserves the read-only/offline --check contract while syncing every mutating init run",
+      "choices": [
+        {
+          "key": "apply_only",
+          "label": "Keep --check read-only and offline everywhere; only mutating init runs pull first"
+        },
+        {
+          "key": "bare_init_check",
+          "label": "Pull on bare sase init --check too (including TUI preview); keep subcommand --check offline"
+        }
+      ],
+      "default": "apply_only",
+      "effective_default": "apply_only",
+      "requested_verified": false
+    }
+  ]
+}
