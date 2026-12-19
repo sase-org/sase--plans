@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "recover_receiver",
+      "kind": "choice",
+      "ask": "Restart Athena's receiver if still stuck, allowing queued Telegram taps on open gates to take effect?",
+      "why": "A fresh process loads the updated packages. The stalled process cannot recover on its own.",
+      "choices": [
+        {
+          "key": "restart",
+          "label": "Restore inbound polling and let the existing handlers process pending Telegram updates."
+        },
+        {
+          "key": "defer",
+          "label": "Leave the live receiver alone and report the recovery command for later."
+        }
+      ],
+      "default": "restart",
+      "effective_default": "restart",
+      "requested_verified": false
+    }
+  ]
+}
