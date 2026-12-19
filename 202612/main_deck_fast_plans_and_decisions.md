@@ -1,119 +1,101 @@
 ---
 tier: epic
 title: Fast, Stable Plans and Decisions on the ACE Main Deck
-goal:
-  Deliver proposed plans, Plan Decisions, QUESTIONS, and pending gate callouts in ACE
-  Main Context in 0 ms warm / <100 ms cold without UI-thread I/O, and keep them visible
-  at row 0 across SPREAD and PAGED layout settlement.
+goal: Deliver proposed plans, Plan Decisions, QUESTIONS, and pending gate callouts
+  in ACE Main Context in 0 ms warm / <100 ms cold without UI-thread I/O, and keep
+  them visible at row 0 across SPREAD and PAGED layout settlement.
 decisions:
   jk_context_landing:
-    ask:
-      Apply non-sticky Context landing on j/k when selecting an unsettled stopped row?
+    ask: Apply non-sticky Context landing on j/k when selecting an unsettled stopped
+      row?
     choices:
-      non_sticky:
-        Land on Context for unsettled stopped rows without changing sticky
+      non_sticky: Land on Context for unsettled stopped rows without changing sticky
         preferred_card; ,J stays sticky
-      sticky_only:
-        Follow sticky preferred_card strictly on j/k; only ,J forces a Context landing
+      sticky_only: Follow sticky preferred_card strictly on j/k; only ,J forces a
+        Context landing
     default: non_sticky
-    why:
-      Shows stopped plans and decisions on j/k without clobbering sticky Reply on
-      running or done rows
+    why: Shows stopped plans and decisions on j/k without clobbering sticky Reply
+      on running or done rows
     answer: non_sticky
   pending_gate_callout:
-    ask:
-      Which unsettled --gate turns should render a compact PENDING GATE callout at the
-      top of Context?
+    ask: Which unsettled --gate turns should render a compact PENDING GATE callout
+      at the top of Context?
     choices:
-      custom_only:
-        Show only non-question, non-plan gates (custom, sudo, launch); PLAN and
-        QUESTIONS own the rest
-      all_unsettled:
-        Show every unsettled non-question gate turn, including plan-approval gates
+      custom_only: Show only non-question, non-plan gates (custom, sudo, launch);
+        PLAN and QUESTIONS own the rest
+      all_unsettled: Show every unsettled non-question gate turn, including plan-approval
+        gates
     default: custom_only
-    why:
-      Surfaces custom gates at top of Context without duplicating PLAN and footer review
-      hints
+    why: Surfaces custom gates at top of Context without duplicating PLAN and footer
+      review hints
     answer: custom_only
   collapse_secondary_context:
-    ask:
-      Collapse AGENT PROMPT and secondary SASE CONTEXT lanes by default on session
+    ask: Collapse AGENT PROMPT and secondary SASE CONTEXT lanes by default on session
       containers?
     choices:
-      keep_expanded:
-        Keep AGENT_SESSION_FOLD_SCALE (EXPANDED) and AGENT PROMPT visible for ,/ deck
-        search
-      collapse_defaults:
-        Collapse AGENT PROMPT (when detached) and secondary lanes to one-line counts by
-        default
+      keep_expanded: Keep AGENT_SESSION_FOLD_SCALE (EXPANDED) and AGENT PROMPT visible
+        for ,/ deck search
+      collapse_defaults: Collapse AGENT PROMPT (when detached) and secondary lanes
+        to one-line counts by default
     default: keep_expanded
-    why:
-      Preserves ,/ deck search over prompt words; PLAN already renders above AGENT
+    why: Preserves ,/ deck search over prompt words; PLAN already renders above AGENT
       PROMPT
     answer: keep_expanded
   batch2_sase_core_followup:
-    ask:
-      Record a PROPOSED FOLLOW-UP for indexing Batch 2 multi-MB audit logs in sase-core?
+    ask: Record a PROPOSED FOLLOW-UP for indexing Batch 2 multi-MB audit logs in sase-core?
     choices:
-      record_followup:
-        Keep epic pure-Python and append a Phase 1 PROPOSED FOLLOW-UP note for a
-        sase-core task
-      defer_until_measured:
-        Keep epic pure-Python and wait for post-landing traces before proposing
-        sase-core indexing
+      record_followup: Keep epic pure-Python and append a Phase 1 PROPOSED FOLLOW-UP
+        note for a sase-core task
+      defer_until_measured: Keep epic pure-Python and wait for post-landing traces
+        before proposing sase-core indexing
     default: record_followup
-    why:
-      Fast-Lane isolates PLAN in Python now while keeping the sase-core Batch 2 track
-      visible
+    why: Fast-Lane isolates PLAN in Python now while keeping the sase-core Batch 2
+      track visible
     answer: record_followup
 phases:
-  - id: fast-enrichment
-    title: Zero-I/O first paint, Fast/Slow enrichment isolation, and cache integrity
-    depends_on: []
-    size: medium
-    description:
-      "fast-enrichment: Keep `immediate_detail_header_summary` through the 150 ms full
-      render, unify session-container plan-target selection with a bounded zero-I/O peek
-      cache, carry `PlanDecisionSheetSnapshot` in `DetailHeaderSummary`, split
-      `_AgentDetailHeaderEnrichmentService` into independent Fast-Lane and Slow-Lane
-      executors with semantic deduplication, per-lane TTL timestamps, and direct
-      Fast-Lane repaints, and add unit tests."
-  - id: session-presentation
-    title: Session-container responsive sections and pending-gate callout
-    size: small
-    depends_on:
-      - fast-enrichment
-    description:
-      "session-presentation: Preserve `ResponsivePlanSection`, `ResponsiveBeadSection`,
-      and `ResponsiveBeadTouchesSection` in `responsive_ranges` on expanded session
-      containers while keeping fold anchors intact, fix missing trailing decision
-      newlines in logical text, add the compact zero-I/O `PENDING GATE` callout in
-      `Context`, apply the decided secondary-context fold policy, and add rendering unit
-      tests."
-  - id: viewport-landing
-    title:
-      Main viewport Context protection, non-sticky j/k landing, and Pilot verification
-    size: medium
-    depends_on:
-      - fast-enrichment
-      - session-presentation
-    description:
-      "viewport-landing: Fix `spread_block_card` fallthrough while keeping explicit
-      block navigation working, keep `_MainContextLanding` armed until `plan-bead` and
-      `questions` settle, add non-sticky `Context` landing on `j`/`k` for unsettled
-      stopped rows across initial delivery and mode redecisions, update
-      `docs/reference/tui/agents-main-deck.md`, add headless `_DetailApp` settlement and
-      perf guardrail tests, and verify visual snapshots."
+- id: fast-enrichment
+  title: Zero-I/O first paint, Fast/Slow enrichment isolation, and cache integrity
+  depends_on: []
+  size: medium
+  description: 'fast-enrichment: Keep `immediate_detail_header_summary` through the
+    150 ms full render, unify session-container plan-target selection with a bounded
+    zero-I/O peek cache, carry `PlanDecisionSheetSnapshot` in `DetailHeaderSummary`,
+    split `_AgentDetailHeaderEnrichmentService` into independent Fast-Lane and Slow-Lane
+    executors with semantic deduplication, per-lane TTL timestamps, and direct Fast-Lane
+    repaints, and add unit tests.'
+- id: session-presentation
+  title: Session-container responsive sections and pending-gate callout
+  size: small
+  depends_on:
+  - fast-enrichment
+  description: 'session-presentation: Preserve `ResponsivePlanSection`, `ResponsiveBeadSection`,
+    and `ResponsiveBeadTouchesSection` in `responsive_ranges` on expanded session
+    containers while keeping fold anchors intact, fix missing trailing decision newlines
+    in logical text, add the compact zero-I/O `PENDING GATE` callout in `Context`,
+    apply the decided secondary-context fold policy, and add rendering unit tests.'
+- id: viewport-landing
+  title: Main viewport Context protection, non-sticky j/k landing, and Pilot verification
+  size: medium
+  depends_on:
+  - fast-enrichment
+  - session-presentation
+  description: 'viewport-landing: Fix `spread_block_card` fallthrough while keeping
+    explicit block navigation working, keep `_MainContextLanding` armed until `plan-bead`
+    and `questions` settle, add non-sticky `Context` landing on `j`/`k` for unsettled
+    stopped rows across initial delivery and mode redecisions, update `docs/reference/tui/agents-main-deck.md`,
+    add headless `_DetailApp` settlement and perf guardrail tests, and verify visual
+    snapshots.'
 proposed_by: bbugyi200.athena.research.7b.plan
 proposed_with: agy/gemini-4-neon-xhigh
 decided_by: reviewer
 decided_via: tui
 create_time: 2026-12-19 15:01:57
 status: wip
+bead_id: sase-21n
 ---
 
-- **PROMPT:**
-  [prompts/202612/main_deck_fast_plans_and_decisions.md](https://github.com/sase-org/sase--agents/blob/main/prompts/202612/main_deck_fast_plans_and_decisions.md)
+- **PROMPT:** [prompts/202612/main_deck_fast_plans_and_decisions.md](https://github.com/sase-org/sase--agents/blob/main/prompts/202612/main_deck_fast_plans_and_decisions.md)
+- **BEAD:** [sase-21n](https://github.com/sase-org/sase--beads/blob/main/pages/sase-21n/README.md)
 
 <!-- sase:links:start -->
 
