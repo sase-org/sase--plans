@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "intermediate_parent_link",
+      "kind": "choice",
+      "ask": "Should intermediate ancestor hoods link to the enclosing publication hood roster?",
+      "why": "The enclosing roster includes the sub-hood's runs and already exists in the v2 layout.",
+      "choices": [
+        {
+          "key": "enclosing_roster",
+          "label": "Link intermediate prefixes to the enclosing roster and identify that roster by name"
+        },
+        {
+          "key": "publication_hood_only",
+          "label": "Leave intermediate prefixes as plain text while retaining the published hood link"
+        }
+      ],
+      "default": "enclosing_roster",
+      "effective_default": "enclosing_roster",
+      "requested_verified": false
+    }
+  ]
+}
