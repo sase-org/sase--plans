@@ -1,15 +1,13 @@
 ---
 tier: tale
 title: Fix Usage Statistics wire integration, chart rendering, and close sase-203
-goal:
-  Align sase Usage Statistics loaders, renderers, visual snapshots, and docs with
+goal: Align sase Usage Statistics loaders, renderers, visual snapshots, and docs with
   sase-core's real wire contracts and complete the landing closeout of epic sase-203.
 size: medium
 proposed_by: bbugyi200.athena.sase-203.land
 proposed_with: agy/gemini-4-neon-xhigh
 bead: sase-203
-create_time: 2026-12-19 05:12:55
-status: wip
+status: done
 ---
 
 - **PARENT:**
