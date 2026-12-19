@@ -1,12 +1,11 @@
 ---
 tier: tale
 title: Finish Bob bead note/image mirroring gaps, E2E proofs, and sase-20v.1 closeout
-goal:
-  Non-PNG Bob task images mirror cleanly through the host uploader, permanent import
-  failures hold visibly with SASE imports kept in sase_api.py, public_images = existing
-  is documented in plugin defaults/schema/README, all Section 6 source-backed E2E reader
-  and privacy proofs pass, and epic sase-20v.1 plus sponsoring task sase-20v close
-  cleanly.
+goal: Non-PNG Bob task images mirror cleanly through the host uploader, permanent
+  import failures hold visibly with SASE imports kept in sase_api.py, public_images
+  = existing is documented in plugin defaults/schema/README, all Section 6 source-backed
+  E2E reader and privacy proofs pass, and epic sase-20v.1 plus sponsoring task sase-20v
+  close cleanly.
 size: medium
 proposed_by: bbugyi200.athena.sase-20v.1.land
 proposed_with: agy/gemini-4-neon-xhigh
@@ -18,11 +17,6 @@ status: done
   [202612/bob_bead_notes.md](https://github.com/sase-org/sase--plans/blob/main/202612/bob_bead_notes.md)
 - **BEAD:**
   [sase-20v.1](https://github.com/sase-org/sase--beads/blob/main/pages/sase-20v/sase-20v.1.md)
-- **AGENTS:**
-  - [bbugyi200.athena.sase-20v.1.land](https://github.com/sase-org/sase--agents/blob/main/sessions/bbugyi200.athena.sase-20v.1.land.md)
-- **COMMITS:**
-  - [960159a](https://github.com/bobs-org/sase-bob/commit/960159a2587989682be2aae456709b2689a15afc)
-    — feat(dispatch): name images by MIME and finish privacy proofs
 
 # Finish Bob Bead Note/Image Mirroring Gaps, E2E Proofs, and Epic sase-20v.1 Closeout
 
