@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "restore_all_promoted_macros",
+      "kind": "choice",
+      "ask": "Also restore `#nvim`, `#perf`, and `#rchat` alongside `#bea` and `#beau`?",
+      "why": "All five lost macro completion and expansion together and retain matching Snipstop bodies.",
+      "choices": [
+        {
+          "key": "all_five",
+          "label": "Restore all five macros removed in chezmoi bdcd1492 (bea, beau, nvim, perf, rchat)"
+        },
+        {
+          "key": "bea_beau_only",
+          "label": "Restore only bea and beau in sase.yml, leaving nvim, perf, and rchat Snipstop-only"
+        }
+      ],
+      "default": "all_five",
+      "effective_default": "all_five",
+      "requested_verified": false
+    }
+  ]
+}
