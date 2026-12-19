@@ -1,124 +1,112 @@
 ---
 tier: epic
-title:
-  "Bob loop epic 5 · delight: answer gates from the Agent Card and status-bar counts"
-goal:
-  "Plan and land loop epic 5 (inert until rollout-5): authenticated SASE gateway gate
-  answering from the Agent Card with gate ID, version, original options, all five safety
-  invariants, local-only credentials, and mobile fallback; desktop status-bar delegation
-  counts opening filtered Agents Dash queues with a hidden zero state; and explicit
-  deferral of goal display until host goal binding at spawn exists."
+title: 'Bob loop epic 5 · delight: answer gates from the Agent Card and status-bar
+  counts'
+goal: 'Plan and land loop epic 5 (inert until rollout-5): authenticated SASE gateway
+  gate answering from the Agent Card with gate ID, version, original options, all
+  five safety invariants, local-only credentials, and mobile fallback; desktop status-bar
+  delegation counts opening filtered Agents Dash queues with a hidden zero state;
+  and explicit deferral of goal display until host goal binding at spawn exists.'
 phases:
-  - id: core-gateway
-    title:
-      sase-core · pending gate identity on host_completion and safe versioned gateway
-      gate answers
-    depends_on: []
-    description:
-      "core-gateway: extend HostCompletionWire with pending_gate_id and
-      pending_notification_id when verdict is needs_you; expose gate_id, gate_version,
-      and UserQuestion items on MobileActionDetailWire; add expected_gate_id,
-      expected_version, and idempotency_key to mobile gate and question action wires;
-      implement durable locked double-tap idempotency in sase_gateway; regenerate
-      mobile_api_v1.json and prove all gateway safety cases with unit and HTTP listener
-      tests."
-    size: medium
-  - id: bob-cli-gate-key
-    title: bob-cli · sparse gate_id key and --gate-id flag on Agent Notes
-    depends_on: []
-    description:
-      "bob-cli-gate-key: add additive sparse dispatch key gate_id to Agent Note v1 and
-      writer-pinned -g/--gate-id flag to bob agents update -O dispatch with strict inert
-      ID validation, automatic clear when leaving needs_you, refusal on non-needs_you
-      states, concise docs/agents.md update under the 6,000-word cap, and Rust tests."
-    size: medium
-  - id: sase-bridge-adapters
-    title:
-      sase · HostCompletion gate fields, version-checked mobile bridge, and core pin
-      bump
-    description:
-      "sase-bridge-adapters: bump sase-core-revision.txt past core-gateway; surface
-      pending_gate_id and pending_notification_id on
-      sase.agent.host_completion.HostCompletion; update mobile notification bridge to
-      schema_version 6, verify expected_gate_id and expected_version before executing
-      gate or question actions (returning gone_stale on mismatch), refuse requires_tty
-      options on mobile, and prove all preconditions with tests."
-    size: medium
-    depends_on:
-      - core-gateway
-  - id: bridge-gate-id
-    title:
-      sase-bob · default-off gate_id harvest publication and doctor capability check
-    description:
-      "bridge-gate-id: add default-off bob_sase.gateway.gate_id config switch (default
-      false), extend SaseHostCompletion and BobClient.dispatch_update for gate_id,
-      publish the single unambiguous pending notification ID on needs_you Agent Notes
-      and clear it on all other states when enabled (failing closed when unsupported or
-      ambiguous), add a gateway.gate_id doctor check, and prove inertness and harvest
-      behavior in unit tests."
-    size: medium
-    depends_on:
-      - bob-cli-gate-key
-      - sase-bridge-adapters
-  - id: plugins-status-bar
-    title:
-      bob-plugins · desktop status-bar delegation counts and filtered Agents Dash queues
-    description:
-      "plugins-status-bar: add filtered-queue support to Agents Dash (open filtered by
-      section, clear filter with a/Esc, calm filtered zero state) and a desktop-only
-      bob-ledger-tools status-bar item gated behind agents_dash.enabled and
-      agents_dash.status_bar (both default false) that renders non-zero counts from
-      cached Agent Note frontmatter, opens each count's filtered queue on click, hides
-      completely at zero, and updates from metadataCache/vault events with zero polling
-      or subprocesses."
-    size: medium
-    depends_on:
-      - bob-cli-gate-key
-  - id: plugins-card-gateway
-    title:
-      bob-plugins · Agent Card inline gateway gate answers, local pairing, and mobile
-      fallback
-    description:
-      "plugins-card-gateway: parse sparse gate_id in Agent Card facts; add
-      device-local-only gateway credential storage (app.loadLocalStorage /
-      app.saveLocalStorage, never synced notes, data.json, or bob/config.yml) with
-      Pair/Clear SASE gateway commands; add requestUrl gateway client and inline
-      gate-answering section on the Agent Card gated behind default-off
-      agent_card.gateway_answers with all five safety cases (stale, already-answered,
-      disconnected, unauthorized, double-tap), original gate ID/version/options,
-      fail-closed requires_tty/structured-inputs handling, and a calm mobile fallback."
-    size: medium
-    depends_on:
-      - core-gateway
-      - bob-cli-gate-key
-      - plugins-status-bar
-  - id: prove
-    title:
-      Cross-repo exit proofs · real sase_gateway, real bob, real harvest, and plugin
-      safety suites
-    description:
-      "prove: run real end-to-end exit proofs across sase-core, sase, bob-cli, sase-bob,
-      and bob-plugins on fixture vaults and isolated SASE homes covering full gate
-      answer round-trip, all five safety cases (stale, already-answered, disconnected,
-      unauthorized, double-tap), zero credentials in synced notes/data.json/ledger/audit
-      logs, mobile fallback, status-bar filtered queues and hidden zero state, inert
-      defaults, and per-repo guarded check suites."
-    size: large
-    depends_on:
-      - sase-bridge-adapters
-      - bridge-gate-id
-      - plugins-card-gateway
+- id: core-gateway
+  title: sase-core · pending gate identity on host_completion and safe versioned gateway
+    gate answers
+  depends_on: []
+  description: 'core-gateway: extend HostCompletionWire with pending_gate_id and pending_notification_id
+    when verdict is needs_you; expose gate_id, gate_version, and UserQuestion items
+    on MobileActionDetailWire; add expected_gate_id, expected_version, and idempotency_key
+    to mobile gate and question action wires; implement durable locked double-tap
+    idempotency in sase_gateway; regenerate mobile_api_v1.json and prove all gateway
+    safety cases with unit and HTTP listener tests.'
+  size: medium
+- id: bob-cli-gate-key
+  title: bob-cli · sparse gate_id key and --gate-id flag on Agent Notes
+  depends_on: []
+  description: 'bob-cli-gate-key: add additive sparse dispatch key gate_id to Agent
+    Note v1 and writer-pinned -g/--gate-id flag to bob agents update -O dispatch with
+    strict inert ID validation, automatic clear when leaving needs_you, refusal on
+    non-needs_you states, concise docs/agents.md update under the 6,000-word cap,
+    and Rust tests.'
+  size: medium
+- id: sase-bridge-adapters
+  title: sase · HostCompletion gate fields, version-checked mobile bridge, and core
+    pin bump
+  description: 'sase-bridge-adapters: bump sase-core-revision.txt past core-gateway;
+    surface pending_gate_id and pending_notification_id on sase.agent.host_completion.HostCompletion;
+    update mobile notification bridge to schema_version 6, verify expected_gate_id
+    and expected_version before executing gate or question actions (returning gone_stale
+    on mismatch), refuse requires_tty options on mobile, and prove all preconditions
+    with tests.'
+  size: medium
+  depends_on:
+  - core-gateway
+- id: bridge-gate-id
+  title: sase-bob · default-off gate_id harvest publication and doctor capability
+    check
+  description: 'bridge-gate-id: add default-off bob_sase.gateway.gate_id config switch
+    (default false), extend SaseHostCompletion and BobClient.dispatch_update for gate_id,
+    publish the single unambiguous pending notification ID on needs_you Agent Notes
+    and clear it on all other states when enabled (failing closed when unsupported
+    or ambiguous), add a gateway.gate_id doctor check, and prove inertness and harvest
+    behavior in unit tests.'
+  size: medium
+  depends_on:
+  - bob-cli-gate-key
+  - sase-bridge-adapters
+- id: plugins-status-bar
+  title: bob-plugins · desktop status-bar delegation counts and filtered Agents Dash
+    queues
+  description: 'plugins-status-bar: add filtered-queue support to Agents Dash (open
+    filtered by section, clear filter with a/Esc, calm filtered zero state) and a
+    desktop-only bob-ledger-tools status-bar item gated behind agents_dash.enabled
+    and agents_dash.status_bar (both default false) that renders non-zero counts from
+    cached Agent Note frontmatter, opens each count''s filtered queue on click, hides
+    completely at zero, and updates from metadataCache/vault events with zero polling
+    or subprocesses.'
+  size: medium
+  depends_on:
+  - bob-cli-gate-key
+- id: plugins-card-gateway
+  title: bob-plugins · Agent Card inline gateway gate answers, local pairing, and
+    mobile fallback
+  description: 'plugins-card-gateway: parse sparse gate_id in Agent Card facts; add
+    device-local-only gateway credential storage (app.loadLocalStorage / app.saveLocalStorage,
+    never synced notes, data.json, or bob/config.yml) with Pair/Clear SASE gateway
+    commands; add requestUrl gateway client and inline gate-answering section on the
+    Agent Card gated behind default-off agent_card.gateway_answers with all five safety
+    cases (stale, already-answered, disconnected, unauthorized, double-tap), original
+    gate ID/version/options, fail-closed requires_tty/structured-inputs handling,
+    and a calm mobile fallback.'
+  size: medium
+  depends_on:
+  - core-gateway
+  - bob-cli-gate-key
+  - plugins-status-bar
+- id: prove
+  title: Cross-repo exit proofs · real sase_gateway, real bob, real harvest, and plugin
+    safety suites
+  description: 'prove: run real end-to-end exit proofs across sase-core, sase, bob-cli,
+    sase-bob, and bob-plugins on fixture vaults and isolated SASE homes covering full
+    gate answer round-trip, all five safety cases (stale, already-answered, disconnected,
+    unauthorized, double-tap), zero credentials in synced notes/data.json/ledger/audit
+    logs, mobile fallback, status-bar filtered queues and hidden zero state, inert
+    defaults, and per-repo guarded check suites.'
+  size: large
+  depends_on:
+  - sase-bridge-adapters
+  - bridge-gate-id
+  - plugins-card-gateway
 proposed_by: bbugyi200.athena.sase-1yx.10
 proposed_with: agy/gemini-4-neon-xhigh
 parent_bead: sase-1yx.10
 create_time: 2026-12-19 00:45:46
 status: wip
+bead_id: sase-1yx.10.1
 ---
 
-- **PROMPT:**
-  [prompts/202612/bob_loop_epic5_delight.md](https://github.com/sase-org/sase--agents/blob/main/prompts/202612/bob_loop_epic5_delight.md)
-- **PARENT:**
-  [202612/bob_loop_umbrella.md](https://github.com/sase-org/sase--plans/blob/main/202612/bob_loop_umbrella.md)
+- **PROMPT:** [prompts/202612/bob_loop_epic5_delight.md](https://github.com/sase-org/sase--agents/blob/main/prompts/202612/bob_loop_epic5_delight.md)
+- **PARENT:** [202612/bob_loop_umbrella.md](https://github.com/sase-org/sase--plans/blob/main/202612/bob_loop_umbrella.md)
+- **BEAD:** [sase-1yx.10.1](https://github.com/sase-org/sase--beads/blob/main/pages/sase-1yx/sase-1yx.10.1.md)
 
 # Bob loop epic 5 · delight
 
