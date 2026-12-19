@@ -2,58 +2,55 @@
 tier: epic
 parent_bead: sase-1zz
 title: Finish release.yml gaps, cut sase-core, and publish sase 0.19.1 to PyPI
-goal:
-  "The omitted release.yml publish empty-upload guard, explicit stash wheel/sdist check,
-  and Python steward abandonment E2E test are landed on master, a complete sase-core-rs
-  release covering sase-core-revision.txt is published to PyPI, release PR #327 (0.19.1)
-  passes a fresh release.yml rehearsal and merges through a human-approved gate, the
-  live steward train publishes and confirms sase 0.19.1 on PyPI, and independent PyPI
-  and clean-install evidence artifacts are registered."
+goal: 'The omitted release.yml publish empty-upload guard, explicit stash wheel/sdist
+  check, and Python steward abandonment E2E test are landed on master, a complete
+  sase-core-rs release covering sase-core-revision.txt is published to PyPI, release
+  PR #327 (0.19.1) passes a fresh release.yml rehearsal and merges through a human-approved
+  gate, the live steward train publishes and confirms sase 0.19.1 on PyPI, and independent
+  PyPI and clean-install evidence artifacts are registered.'
 phases:
-  - id: release-yml-and-lint-readiness
-    title: Finish remaining sase-1zz.3 release.yml guards and steward E2E test
-    description:
-      "release-yml-and-lint-readiness: add the missed empty-upload guard to publish and
-      explicit wheel/sdist checks to stash in .github/workflows/release.yml, add the
-      Python end-to-end abandon_candidate steward decision test, and verify just toobig
-      cleanliness on master without conflicting with an active sase-209 worker."
-    size: small
-    depends_on: []
-  - id: core-cut-and-rehearse
-    title: Cut sase-core release, verify Master Gate, refresh PR
-    description:
-      "core-cut-and-rehearse: orchestration and verification only (no repo commits
-      expected); verify sase Master Gate and sase-core CI are green, dispatch
-      sase-core's release-plz cut so a complete sase-core-rs release covers
-      sase-core-revision.txt and clears core_cut_red, refresh PR #327 via publish.yml,
-      and pass a full rehearse-mode release.yml run on release-please--branches--master."
-    size: medium
-    expect_commit: false
-    depends_on:
-      - release-yml-and-lint-readiness
-  - id: publish-and-verify
-    title: Merge release PR
-    description:
-      "publish-and-verify: release execution, PyPI verification, and evidence artifact
-      registration only (no repo commits expected); confirm the steward reports PR #327
-      releasable (waiting for the 09:00 UTC daily cadence window if needed), merge via
-      the human-approved gate, monitor release_watch --until-released to PyPI
-      confirmation, verify digests, provenance, GitHub release state, and clean isolated
-      install, and register durable evidence artifacts."
-    size: medium
-    expect_commit: false
-    depends_on:
-      - core-cut-and-rehearse
+- id: release-yml-and-lint-readiness
+  title: Finish remaining sase-1zz.3 release.yml guards and steward E2E test
+  description: 'release-yml-and-lint-readiness: add the missed empty-upload guard
+    to publish and explicit wheel/sdist checks to stash in .github/workflows/release.yml,
+    add the Python end-to-end abandon_candidate steward decision test, and verify
+    just toobig cleanliness on master without conflicting with an active sase-209
+    worker.'
+  size: small
+  depends_on: []
+- id: core-cut-and-rehearse
+  title: Cut sase-core release, verify Master Gate, refresh PR
+  description: 'core-cut-and-rehearse: orchestration and verification only (no repo
+    commits expected); verify sase Master Gate and sase-core CI are green, dispatch
+    sase-core''s release-plz cut so a complete sase-core-rs release covers sase-core-revision.txt
+    and clears core_cut_red, refresh PR #327 via publish.yml, and pass a full rehearse-mode
+    release.yml run on release-please--branches--master.'
+  size: medium
+  expect_commit: false
+  depends_on:
+  - release-yml-and-lint-readiness
+- id: publish-and-verify
+  title: Merge release PR
+  description: 'publish-and-verify: release execution, PyPI verification, and evidence
+    artifact registration only (no repo commits expected); confirm the steward reports
+    PR #327 releasable (waiting for the 09:00 UTC daily cadence window if needed),
+    merge via the human-approved gate, monitor release_watch --until-released to PyPI
+    confirmation, verify digests, provenance, GitHub release state, and clean isolated
+    install, and register durable evidence artifacts.'
+  size: medium
+  expect_commit: false
+  depends_on:
+  - core-cut-and-rehearse
 proposed_by: bbugyi200.athena.sase-1zz.land
 proposed_with: agy/gemini-4-neon-xhigh
 create_time: 2026-12-18 20:56:22
 status: wip
+bead_id: sase-1zz.6
 ---
 
-- **PROMPT:**
-  [prompts/202612/finish_sase_0_19_1_release.md](https://github.com/sase-org/sase--agents/blob/main/prompts/202612/finish_sase_0_19_1_release.md)
-- **PARENT:**
-  [202612/publish_next_sase_release.md](https://github.com/sase-org/sase--plans/blob/main/202612/publish_next_sase_release.md)
+- **PROMPT:** [prompts/202612/finish_sase_0_19_1_release.md](https://github.com/sase-org/sase--agents/blob/main/prompts/202612/finish_sase_0_19_1_release.md)
+- **PARENT:** [202612/publish_next_sase_release.md](https://github.com/sase-org/sase--plans/blob/main/202612/publish_next_sase_release.md)
+- **BEAD:** [sase-1zz.6](https://github.com/sase-org/sase--beads/blob/main/pages/sase-1zz/sase-1zz.6.md)
 
 # Finish `release.yml` Gaps, Cut `sase-core`, and Publish `sase` `0.19.1` to PyPI
 
