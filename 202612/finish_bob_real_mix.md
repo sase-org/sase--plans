@@ -1,15 +1,13 @@
 ---
 tier: tale
 title: Finish Bob delegation and land sase-1yx.8.1
-goal:
-  Close Epic 4 and its parent phase with verified note reads, delegation status, privacy
-  checks and dashboard behavior while rollout stays off.
+goal: Close Epic 4 and its parent phase with verified note reads, delegation status,
+  privacy checks and dashboard behavior while rollout stays off.
 size: medium
 proposed_by: bbugyi200.athena.sase-1yx.8.1.land
 proposed_with: codex/gpt-6.3-astra
 bead: sase-1yx.8.1
-create_time: 2026-12-18 20:31:05
-status: wip
+status: done
 ---
 
 - **BEAD:**
