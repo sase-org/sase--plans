@@ -1,18 +1,16 @@
 ---
 tier: tale
 title: Finish Bob bead note/image mirroring gaps, E2E proofs, and sase-20v.1 closeout
-goal:
-  Non-PNG Bob task images mirror cleanly through the host uploader, permanent import
-  failures hold visibly with SASE imports kept in sase_api.py, public_images = existing
-  is documented in plugin defaults/schema/README, all Section 6 source-backed E2E reader
-  and privacy proofs pass, and epic sase-20v.1 plus sponsoring task sase-20v close
-  cleanly.
+goal: Non-PNG Bob task images mirror cleanly through the host uploader, permanent
+  import failures hold visibly with SASE imports kept in sase_api.py, public_images
+  = existing is documented in plugin defaults/schema/README, all Section 6 source-backed
+  E2E reader and privacy proofs pass, and epic sase-20v.1 plus sponsoring task sase-20v
+  close cleanly.
 size: medium
 proposed_by: bbugyi200.athena.sase-20v.1.land
 proposed_with: agy/gemini-4-neon-xhigh
 bead: sase-20v.1
-create_time: 2026-12-19 13:54:52
-status: wip
+status: done
 ---
 
 - **PARENT:**
