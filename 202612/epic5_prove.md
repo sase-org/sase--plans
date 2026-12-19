@@ -1,56 +1,51 @@
 ---
 tier: epic
-title: "Epic 5 prove: wire alignment and cross-repo live gateway exit proofs"
-goal:
-  Align real sase_gateway wire contracts in sase-core and bob-plugins, then prove every
-  Epic 5 exit criterion end to end against real sase_gateway, real bob-cli, real sase,
-  real sase-bob harvest, and built bob-plugins with zero credential leaks and complete
-  per-repo SHA verification.
+title: 'Epic 5 prove: wire alignment and cross-repo live gateway exit proofs'
+goal: Align real sase_gateway wire contracts in sase-core and bob-plugins, then prove
+  every Epic 5 exit criterion end to end against real sase_gateway, real bob-cli,
+  real sase, real sase-bob harvest, and built bob-plugins with zero credential leaks
+  and complete per-repo SHA verification.
 phases:
-  - id: core-question-items
-    title: sase-core · extract v3 UserQuestion items from gate bundle payload
-    depends_on: []
-    size: small
-    description:
-      "core-question-items: extend user_question_identity_from_notification in sase-core
-      so v3 UserQuestion gate bundles extract MobileQuestionItemWire items from
-      request.json payload.questions (falling back to legacy
-      response_dir/question_request.json), add sase_core and sase_gateway tests, and run
-      sase-core guarded checks."
-  - id: plugins-wire-alignment
-    title: bob-plugins · align gateway wire contracts and add Node E2E driver
-    depends_on: []
-    size: medium
-    description:
-      "plugins-wire-alignment: align bob-ledger-tools gateway pairing, detail parsing,
-      gate/question action bodies, notificationId vs gateId handling, and requestUrl
-      throw:false with real sase_gateway mobile_api_v1.json; update GW unit tests; add
-      Node cross-repo E2E driver for main.js; rebuild and run bob-plugins checks without
-      running bob plugins sync."
-  - id: e2e-gateway-proofs
-    title: sase-bob · real sase_gateway, bob-cli, harvest, and plugin exit proofs
-    size: medium
-    depends_on:
-      - core-question-items
-      - plugins-wire-alignment
-    description:
-      "e2e-gateway-proofs: bump sase-core-revision.txt past core-question-items, add
-      sase-bob real_sase_gateway E2E suite against real sase_gateway, real debug
-      bob-cli, source sase, and built bob-plugins proving full round-trip, all five
-      safety cases, zero credential leaks, mobile fallback, status-bar filtered queues
-      and zero collapse, and inert defaults, then verify all five repos and record exact
-      SHAs."
+- id: core-question-items
+  title: sase-core · extract v3 UserQuestion items from gate bundle payload
+  depends_on: []
+  size: small
+  description: 'core-question-items: extend user_question_identity_from_notification
+    in sase-core so v3 UserQuestion gate bundles extract MobileQuestionItemWire items
+    from request.json payload.questions (falling back to legacy response_dir/question_request.json),
+    add sase_core and sase_gateway tests, and run sase-core guarded checks.'
+- id: plugins-wire-alignment
+  title: bob-plugins · align gateway wire contracts and add Node E2E driver
+  depends_on: []
+  size: medium
+  description: 'plugins-wire-alignment: align bob-ledger-tools gateway pairing, detail
+    parsing, gate/question action bodies, notificationId vs gateId handling, and requestUrl
+    throw:false with real sase_gateway mobile_api_v1.json; update GW unit tests; add
+    Node cross-repo E2E driver for main.js; rebuild and run bob-plugins checks without
+    running bob plugins sync.'
+- id: e2e-gateway-proofs
+  title: sase-bob · real sase_gateway, bob-cli, harvest, and plugin exit proofs
+  size: medium
+  depends_on:
+  - core-question-items
+  - plugins-wire-alignment
+  description: 'e2e-gateway-proofs: bump sase-core-revision.txt past core-question-items,
+    add sase-bob real_sase_gateway E2E suite against real sase_gateway, real debug
+    bob-cli, source sase, and built bob-plugins proving full round-trip, all five
+    safety cases, zero credential leaks, mobile fallback, status-bar filtered queues
+    and zero collapse, and inert defaults, then verify all five repos and record exact
+    SHAs.'
 proposed_by: bbugyi200.athena.sase-1yx.10.1.7
 proposed_with: agy/gemini-4-neon-high
 parent_bead: sase-1yx.10.1.7
 create_time: 2026-12-19 03:46:15
 status: wip
+bead_id: sase-1yx.10.1.7.1
 ---
 
-- **PROMPT:**
-  [prompts/202612/epic5_prove.md](https://github.com/sase-org/sase--agents/blob/main/prompts/202612/epic5_prove.md)
-- **PARENT:**
-  [202612/bob_loop_epic5_delight.md](https://github.com/sase-org/sase--plans/blob/main/202612/bob_loop_epic5_delight.md)
+- **PROMPT:** [prompts/202612/epic5_prove.md](https://github.com/sase-org/sase--agents/blob/main/prompts/202612/epic5_prove.md)
+- **PARENT:** [202612/bob_loop_epic5_delight.md](https://github.com/sase-org/sase--plans/blob/main/202612/bob_loop_epic5_delight.md)
+- **BEAD:** [sase-1yx.10.1.7.1](https://github.com/sase-org/sase--beads/blob/main/pages/sase-1yx/sase-1yx.10.1.7.1.md)
 
 # Epic 5 prove: wire alignment and cross-repo live gateway exit proofs
 
