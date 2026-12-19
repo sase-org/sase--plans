@@ -1,0 +1,81 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "jk_context_landing",
+      "kind": "choice",
+      "ask": "Apply non-sticky Context landing on j/k when selecting an unsettled stopped row?",
+      "why": "Shows stopped plans and decisions on j/k without clobbering sticky Reply on running or done rows",
+      "choices": [
+        {
+          "key": "non_sticky",
+          "label": "Land on Context for unsettled stopped rows without changing sticky preferred_card; ,J stays sticky"
+        },
+        {
+          "key": "sticky_only",
+          "label": "Follow sticky preferred_card strictly on j/k; only ,J forces a Context landing"
+        }
+      ],
+      "default": "non_sticky",
+      "effective_default": "non_sticky",
+      "requested_verified": false
+    },
+    {
+      "id": "pending_gate_callout",
+      "kind": "choice",
+      "ask": "Which unsettled --gate turns should render a compact PENDING GATE callout at the top of Context?",
+      "why": "Surfaces custom gates at top of Context without duplicating PLAN and footer review hints",
+      "choices": [
+        {
+          "key": "custom_only",
+          "label": "Show only non-question, non-plan gates (custom, sudo, launch); PLAN and QUESTIONS own the rest"
+        },
+        {
+          "key": "all_unsettled",
+          "label": "Show every unsettled non-question gate turn, including plan-approval gates"
+        }
+      ],
+      "default": "custom_only",
+      "effective_default": "custom_only",
+      "requested_verified": false
+    },
+    {
+      "id": "collapse_secondary_context",
+      "kind": "choice",
+      "ask": "Collapse AGENT PROMPT and secondary SASE CONTEXT lanes by default on session containers?",
+      "why": "Preserves ,/ deck search over prompt words; PLAN already renders above AGENT PROMPT",
+      "choices": [
+        {
+          "key": "keep_expanded",
+          "label": "Keep AGENT_SESSION_FOLD_SCALE (EXPANDED) and AGENT PROMPT visible for ,/ deck search"
+        },
+        {
+          "key": "collapse_defaults",
+          "label": "Collapse AGENT PROMPT (when detached) and secondary lanes to one-line counts by default"
+        }
+      ],
+      "default": "keep_expanded",
+      "effective_default": "keep_expanded",
+      "requested_verified": false
+    },
+    {
+      "id": "batch2_sase_core_followup",
+      "kind": "choice",
+      "ask": "Record a PROPOSED FOLLOW-UP for indexing Batch 2 multi-MB audit logs in sase-core?",
+      "why": "Fast-Lane isolates PLAN in Python now while keeping the sase-core Batch 2 track visible",
+      "choices": [
+        {
+          "key": "record_followup",
+          "label": "Keep epic pure-Python and append a Phase 1 PROPOSED FOLLOW-UP note for a sase-core task"
+        },
+        {
+          "key": "defer_until_measured",
+          "label": "Keep epic pure-Python and wait for post-landing traces before proposing sase-core indexing"
+        }
+      ],
+      "default": "record_followup",
+      "effective_default": "record_followup",
+      "requested_verified": false
+    }
+  ]
+}
