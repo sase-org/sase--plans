@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "starter_outside_plan",
+      "kind": "choice",
+      "ask": "Discard a held stage even when its dead starter is outside the forced-reuse cleanup?",
+      "why": "bead work wipes starter and member together; refusing only limits rare single-member reuse",
+      "choices": [
+        {
+          "key": "refuse",
+          "label": "Fail closed naming the starter; its held stage stays available to `sase agent readopt`"
+        },
+        {
+          "key": "discard",
+          "label": "Discard the stage and the starter's staged record; reusing the member name is enough authority"
+        }
+      ],
+      "default": "refuse",
+      "effective_default": "refuse",
+      "requested_verified": false
+    }
+  ]
+}
