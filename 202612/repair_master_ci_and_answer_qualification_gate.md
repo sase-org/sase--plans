@@ -1,63 +1,53 @@
 ---
 tier: epic
 title: Repair master CI and answer the SASE 0.19.1 qualification gate
-goal:
-  Master Gate and the scheduled Full CI are green on a master tip that contains the
-  repairs, and the sase-1zz.6.4.2 qualification gate has been answered with Recheck and
-  verifiable evidence so qualification of PR 327 can resume.
+goal: Master Gate and the scheduled Full CI are green on a master tip that contains
+  the repairs, and the sase-1zz.6.4.2 qualification gate has been answered with Recheck
+  and verifiable evidence so qualification of PR 327 can resume.
 phases:
-  - id: gate-fixes
-    title: Repair the four deterministic Master Gate failures
-    depends_on: []
-    size: small
-    description:
-      "gate-fixes: land one commit that clears the lint, shard 1, shard 4 (Python 3.12)
-      and shard 7 failures of Master Gate run 50658521779 on master 76a9dce932: split
-      tests/test_bead/test_work_sase_block.py under 1000 lines, use the canonical
-      %macros_enabled directive in tests/test_directive_edit.py, make the pending-gate
-      zero-I/O header test hermetic and version-independent, and defer the
-      sase.workflows.commit.workflow_resume import so the TUI first-paint footprint is
-      strictly under its unchanged cap."
-  - id: visual-repair
-    title: Make the scheduled Full CI visual-test job green
-    depends_on:
-      - gate-fixes
-    size: medium
-    description:
-      "visual-repair: start from the landed gate fixes, fix the two updates-indicator
-      PNG tests that time out (restart-pending, stopwatch-overtime) and refresh every
-      intentionally drifted ACE/pager PNG golden with just fix-tui-screenshots,
-      inspecting each creation and update group before committing, so Full CI
-      visual-test passes."
-  - id: reply-gate
-    title: Verify green CI on the repaired master tip and answer the qualification gate
-    size: small
-    depends_on:
-      - gate-fixes
-      - visual-repair
-    expect_commit: false
-    description:
-      "reply-gate: verification and gate answer only, so no commit is expected. Confirm
-      both repair commits are on fetched origin/master, follow Master Gate (and, per the
-      full_ci_wait decision, the next scheduled Full CI) on a tip containing them, then
-      answer CustomGate custom-e5fb73ab-8088-4474-84d2-5a41f70d08d1 for sase-1zz.6.4.2
-      with the recheck option and evidence feedback."
+- id: gate-fixes
+  title: Repair the four deterministic Master Gate failures
+  depends_on: []
+  size: small
+  description: 'gate-fixes: land one commit that clears the lint, shard 1, shard 4
+    (Python 3.12) and shard 7 failures of Master Gate run 50658521779 on master 76a9dce932:
+    split tests/test_bead/test_work_sase_block.py under 1000 lines, use the canonical
+    %macros_enabled directive in tests/test_directive_edit.py, make the pending-gate
+    zero-I/O header test hermetic and version-independent, and defer the sase.workflows.commit.workflow_resume
+    import so the TUI first-paint footprint is strictly under its unchanged cap.'
+- id: visual-repair
+  title: Make the scheduled Full CI visual-test job green
+  depends_on:
+  - gate-fixes
+  size: medium
+  description: 'visual-repair: start from the landed gate fixes, fix the two updates-indicator
+    PNG tests that time out (restart-pending, stopwatch-overtime) and refresh every
+    intentionally drifted ACE/pager PNG golden with just fix-tui-screenshots, inspecting
+    each creation and update group before committing, so Full CI visual-test passes.'
+- id: reply-gate
+  title: Verify green CI on the repaired master tip and answer the qualification gate
+  size: small
+  depends_on:
+  - gate-fixes
+  - visual-repair
+  expect_commit: false
+  description: 'reply-gate: verification and gate answer only, so no commit is expected.
+    Confirm both repair commits are on fetched origin/master, follow Master Gate (and,
+    per the full_ci_wait decision, the next scheduled Full CI) on a tip containing
+    them, then answer CustomGate custom-e5fb73ab-8088-4474-84d2-5a41f70d08d1 for sase-1zz.6.4.2
+    with the recheck option and evidence feedback.'
 decisions:
   full_ci_wait:
-    ask:
-      Should reply-gate also wait for a green scheduled Full CI on the repaired tip
-      before answering?
+    ask: Should reply-gate also wait for a green scheduled Full CI on the repaired
+      tip before answering?
     choices:
-      full_ci:
-        Answer after both checks pass, allowing several hours for the next scheduled
-        Full CI
-      gate_only:
-        Answer once Master Gate is green; the qualifier follows the pending Full CI
-        itself
+      full_ci: Answer after both checks pass, allowing several hours for the next
+        scheduled Full CI
+      gate_only: Answer once Master Gate is green; the qualifier follows the pending
+        Full CI itself
     default: full_ci
-    why:
-      The qualifier requires a fresh green Full CI; answering early risks another owner
-      gate
+    why: The qualifier requires a fresh green Full CI; answering early risks another
+      owner gate
     answer: full_ci
 proposed_by: bbugyi200.athena.1pc--review
 proposed_with: codex/gpt-6.3-astra
@@ -65,10 +55,11 @@ decided_by: reviewer
 decided_via: tui
 create_time: 2026-12-20 16:49:43
 status: wip
+bead_id: sase-21t
 ---
 
-- **PROMPT:**
-  [prompts/202612/repair_master_ci_and_answer_qualification_gate.md](https://github.com/sase-org/sase--agents/blob/main/prompts/202612/repair_master_ci_and_answer_qualification_gate.md)
+- **PROMPT:** [prompts/202612/repair_master_ci_and_answer_qualification_gate.md](https://github.com/sase-org/sase--agents/blob/main/prompts/202612/repair_master_ci_and_answer_qualification_gate.md)
+- **BEAD:** [sase-21t](https://github.com/sase-org/sase--beads/blob/main/pages/sase-21t/README.md)
 
 # Repair master CI and answer the SASE 0.19.1 qualification gate
 
