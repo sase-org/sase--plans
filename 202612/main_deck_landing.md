@@ -2,14 +2,12 @@
 tier: tale
 title: Finish ACE Main deck review delivery and land sase-21n
 size: medium
-goal:
-  Keep stopped reviews visible in the existing Main panes from first paint through
+goal: Keep stopped reviews visible in the existing Main panes from first paint through
   settlement, restore the startup and lint gates, and close sase-21n.
 proposed_by: bbugyi200.athena.sase-21n.land
 proposed_with: codex/gpt-6.3-astra
 bead: sase-21n
-create_time: 2026-12-19 20:02:12
-status: wip
+status: done
 ---
 
 - **PARENT:**
