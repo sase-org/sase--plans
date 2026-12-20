@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "xlarge_shape",
+      "kind": "choice",
+      "ask": "Which @xlarge shape should make Gemini 4 Carbon its fallback?",
+      "why": "Swaps Gemini and the Astra tail in place, keeping a two-provider primary rotation",
+      "choices": [
+        {
+          "key": "pool",
+          "label": "(Opus | Astra) || Carbon; Opus and Astra split the work; @large's Astra drops to @high"
+        },
+        {
+          "key": "chain",
+          "label": "Opus || Astra || Carbon; Opus takes all work while up; Carbon is the second fallback"
+        },
+        {
+          "key": "carbon_first",
+          "label": "Opus || Carbon || Astra; Opus takes all work while up; Carbon is the first fallback"
+        }
+      ],
+      "default": "pool",
+      "effective_default": "pool",
+      "requested_verified": false
+    }
+  ]
+}
