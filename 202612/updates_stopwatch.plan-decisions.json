@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "eta_form",
+      "kind": "choice",
+      "ask": "Once an estimate exists, what should the stopwatch pair its elapsed time with?",
+      "why": "The total matches the fill and the tooltip gives both time left and local finish time",
+      "choices": [
+        {
+          "key": "total",
+          "label": "Show `2:14 / ~7m` so the fill completes at the printed total"
+        },
+        {
+          "key": "remaining",
+          "label": "Show `2:14 \u00b7 ~5m left` for a wider countdown that changes width"
+        },
+        {
+          "key": "clock",
+          "label": "Show `2:14 \u2192 14:33` for the local finish time without a duration to compare"
+        }
+      ],
+      "default": "total",
+      "effective_default": "total",
+      "requested_verified": false
+    },
+    {
+      "id": "progress_fill",
+      "kind": "choice",
+      "ask": "Should the stopwatch pill fill with the gear's lime as the update approaches its estimate?",
+      "why": "Reuses the badge's two tones, adds no hue, and reads by lightness under color blindness",
+      "choices": [
+        {
+          "key": "fill",
+          "label": "Lime grows out of the green gear through the pill and goes solid at the usual finish"
+        },
+        {
+          "key": "plain",
+          "label": "Keep lime text on moss and turn the estimate caution orange in overtime"
+        }
+      ],
+      "default": "fill",
+      "effective_default": "fill",
+      "requested_verified": false
+    }
+  ]
+}
