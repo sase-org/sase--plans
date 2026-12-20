@@ -1,160 +1,142 @@
 ---
 tier: epic
 title: Hardlinked Git mirror cache for on-demand repo opens
-goal:
-  "New on-demand opens never write below a host free-space floor. gh: and research opens
-  materialize as standalone clones that hardlink one per-host bare mirror's packs, and
-  the mirror can be evicted at any time. A matched Apollo measurement decides whether
-  the cache stays on there."
+goal: 'New on-demand opens never write below a host free-space floor. gh: and research
+  opens materialize as standalone clones that hardlink one per-host bare mirror''s
+  packs, and the mirror can be evicted at any time. A matched Apollo measurement decides
+  whether the cache stays on there.'
 decisions:
   apollo_floor:
     ask: What free-space floor should Apollo enforce before new on-demand clone writes?
     choices:
-      gib20:
-        20 GiB; matches the sweeper's pressure line, so admitted writes never start in
-        the warning band
-      gib16:
-        16 GiB; admits more work, safe only if a week of df shows Apollo living at 16-20
-        GiB free
-      gib10:
-        10 GiB as originally planned; post-incident build swings of 5-11 GB can latch
-        critical
+      gib20: 20 GiB; matches the sweeper's pressure line, so admitted writes never
+        start in the warning band
+      gib16: 16 GiB; admits more work, safe only if a week of df shows Apollo living
+        at 16-20 GiB free
+      gib10: 10 GiB as originally planned; post-incident build swings of 5-11 GB can
+        latch critical
     default: gib20
-    why:
-      Aligns with the sweeper's 20 GiB pressure / 16 GiB clear / 6 GiB critical bands
-      (A2).
+    why: Aligns with the sweeper's 20 GiB pressure / 16 GiB clear / 6 GiB critical
+      bands (A2).
     answer: gib20
   recovery_phases:
-    ask:
-      Should supersede close tailnet-3a.5.2 and .5.3 as superseded if their agents have
-      not started?
+    ask: Should supersede close tailnet-3a.5.2 and .5.3 as superseded if their agents
+      have not started?
     choices:
-      close_unstarted:
-        Close both atomically if unstarted; the floor phase then builds the floor from
-        scratch
-      leave:
-        Leave them; floor amends what .5.2 lands, and .5.3 may try to resume the dead
-        sharing epic
+      close_unstarted: Close both atomically if unstarted; the floor phase then builds
+        the floor from scratch
+      leave: Leave them; floor amends what .5.2 lands, and .5.3 may try to resume
+        the dead sharing epic
     default: close_unstarted
-    why:
-      .5.2 builds the rejected host-wide lock; .5.3's blocked-worker premise no longer
-      exists.
+    why: .5.2 builds the rejected host-wide lock; .5.3's blocked-worker premise no
+      longer exists.
     answer: close_unstarted
   mirror_limits:
-    ask:
-      Should mirror eviction add a 7-day idle TTL on top of the byte cap and pressure
+    ask: Should mirror eviction add a 7-day idle TTL on top of the byte cap and pressure
       eviction?
     choices:
-      cap_ttl:
-        20 GiB default cap, 10 GiB on Apollo, 7-day idle TTL, and pressure eviction
-      cap_only:
-        Same caps and pressure eviction, no TTL; a warm cache never expires on a healthy
-        disk
+      cap_ttl: 20 GiB default cap, 10 GiB on Apollo, 7-day idle TTL, and pressure
+        eviction
+      cap_only: Same caps and pressure eviction, no TTL; a warm cache never expires
+        on a healthy disk
     default: cap_ttl
-    why:
-      The report's recommended default; eviction is always safe, so the numbers are
-      low-stakes.
+    why: The report's recommended default; eviction is always safe, so the numbers
+      are low-stakes.
     answer: cap_ttl
   off_switch:
-    ask:
-      Should the cache get its own workspace.git_mirror_cache key, with
-      share_git_objects false also vetoing it?
+    ask: Should the cache get its own workspace.git_mirror_cache key, with share_git_objects
+      false also vetoing it?
     choices:
       new_key: Add workspace.git_mirror_cache; either key set to false disables mirrors
-      share_key:
-        Reuse only workspace.share_git_objects, one switch for alternates and mirrors
+      share_key: Reuse only workspace.share_git_objects, one switch for alternates
+        and mirrors
     default: new_key
     why: Lets a host disable mirrors without also disabling numbered-workspace sharing.
     answer: new_key
   cache_root:
     ask: Where should the per-host mirror cache live?
     choices:
-      xdg_cache:
-        $XDG_CACHE_HOME/sase/git-mirrors/v1 (~/.cache), 0700, same-device fallback
-      sase_home:
-        ~/.sase/git-mirrors/v1, inside the tree the Apollo sweeper already excludes
+      xdg_cache: $XDG_CACHE_HOME/sase/git-mirrors/v1 (~/.cache), 0700, same-device
+        fallback
+      sase_home: ~/.sase/git-mirrors/v1, inside the tree the Apollo sweeper already
+        excludes
     default: xdg_cache
     why: It is a disposable cache; losing it to a sweep costs only warm-cache time.
     answer: xdg_cache
 phases:
-  - id: supersede
-    title: Settle the superseded and stale beads
-    depends_on: []
-    size: xsmall
-    expect_commit: false
-    description:
-      "supersede: close the dead tailnet-3a.4.1 phases and, if unstarted, the stale
-      recovery phases, and note follow-up beads. Bead operations only, so no commit is
-      expected."
-  - id: core
-    title: Mirror key and eviction policy in sase-core
-    depends_on: []
-    size: medium
-    description:
-      "core: re-key mirrors without user/machine, replace pin retirement with a pure
-      eviction decision and binding, and delete the unused lender policy."
-  - id: floor
-    title: Free-space floor and safe reuse in SASE
-    depends_on:
-      - supersede
-    size: medium
-    description:
-      "floor: land the floor config, statvfs preflight, refusal contract, bounded reuse
-      checks and on-demand clone auto-GC fix, adapting anything tailnet-3a.5.2 landed."
-  - id: mirror
-    title: Bare mirror cache for gh opens
-    depends_on:
-      - core
-      - floor
-    size: medium
-    description:
-      "mirror: add the per-host bare mirror cache with per-key locks, register the
-      ws_external_git_source hook, and serve gh: opens as hardlinked standalone clones
-      with fallback."
-  - id: research
-    title: Research sidecar from the mirror
-    depends_on:
-      - mirror
-    size: medium
-    description:
-      "research: materialize research sidecars from the mirror instead of
-      --reference-if-able plus --dissociate, for the research role only."
-  - id: evict
-    title: Mirror accounting, eviction and default-on
-    depends_on:
-      - mirror
-    size: medium
-    description:
-      "evict: account mirror bytes in sase disk, evict by cap, TTL and pressure through
-      the core decision, and turn the cache on by default."
-  - id: apollo
-    title: Machine floor on Apollo
-    depends_on:
-      - floor
-    size: small
-    description:
-      "apollo: update Apollo to a floor-bearing SASE and set its floor in the chezmoi
-      Apollo overlay."
-  - id: measure
-    title: Matched fan-out on Apollo
-    depends_on:
-      - research
-      - evict
-      - apollo
-    size: medium
-    description:
-      "measure: run the matched cache-off vs cache-on research fan-out on Apollo, record
-      it in tailnet, and keep or roll back Apollo's mirror overlay from the result."
+- id: supersede
+  title: Settle the superseded and stale beads
+  depends_on: []
+  size: xsmall
+  expect_commit: false
+  description: 'supersede: close the dead tailnet-3a.4.1 phases and, if unstarted,
+    the stale recovery phases, and note follow-up beads. Bead operations only, so
+    no commit is expected.'
+- id: core
+  title: Mirror key and eviction policy in sase-core
+  depends_on: []
+  size: medium
+  description: 'core: re-key mirrors without user/machine, replace pin retirement
+    with a pure eviction decision and binding, and delete the unused lender policy.'
+- id: floor
+  title: Free-space floor and safe reuse in SASE
+  depends_on:
+  - supersede
+  size: medium
+  description: 'floor: land the floor config, statvfs preflight, refusal contract,
+    bounded reuse checks and on-demand clone auto-GC fix, adapting anything tailnet-3a.5.2
+    landed.'
+- id: mirror
+  title: Bare mirror cache for gh opens
+  depends_on:
+  - core
+  - floor
+  size: medium
+  description: 'mirror: add the per-host bare mirror cache with per-key locks, register
+    the ws_external_git_source hook, and serve gh: opens as hardlinked standalone
+    clones with fallback.'
+- id: research
+  title: Research sidecar from the mirror
+  depends_on:
+  - mirror
+  size: medium
+  description: 'research: materialize research sidecars from the mirror instead of
+    --reference-if-able plus --dissociate, for the research role only.'
+- id: evict
+  title: Mirror accounting, eviction and default-on
+  depends_on:
+  - mirror
+  size: medium
+  description: 'evict: account mirror bytes in sase disk, evict by cap, TTL and pressure
+    through the core decision, and turn the cache on by default.'
+- id: apollo
+  title: Machine floor on Apollo
+  depends_on:
+  - floor
+  size: small
+  description: 'apollo: update Apollo to a floor-bearing SASE and set its floor in
+    the chezmoi Apollo overlay.'
+- id: measure
+  title: Matched fan-out on Apollo
+  depends_on:
+  - research
+  - evict
+  - apollo
+  size: medium
+  description: 'measure: run the matched cache-off vs cache-on research fan-out on
+    Apollo, record it in tailnet, and keep or roll back Apollo''s mirror overlay from
+    the result.'
 proposed_by: bbugyi200.athena.research.7e.plan
 proposed_with: claude/opus
 decided_by: reviewer
 decided_via: tui
 create_time: 2026-12-20 16:16:43
 status: wip
+bead_id: sase-21s
 ---
 
-- **PROMPT:**
-  [prompts/202612/git_mirror_cache.md](https://github.com/sase-org/sase--agents/blob/main/prompts/202612/git_mirror_cache.md)
+- **PROMPT:** [prompts/202612/git_mirror_cache.md](https://github.com/sase-org/sase--agents/blob/main/prompts/202612/git_mirror_cache.md)
+- **BEAD:** [sase-21s](https://github.com/sase-org/sase--beads/blob/main/pages/sase-21s/README.md)
 
 # Hardlinked Git mirror cache for on-demand repo opens
 
