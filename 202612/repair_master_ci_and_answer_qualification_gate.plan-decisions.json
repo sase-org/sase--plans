@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "full_ci_wait",
+      "kind": "choice",
+      "ask": "Should reply-gate also wait for a green scheduled Full CI on the repaired tip before answering?",
+      "why": "The qualifier requires a fresh green Full CI; answering early risks another owner gate",
+      "choices": [
+        {
+          "key": "full_ci",
+          "label": "Answer after both checks pass, allowing several hours for the next scheduled Full CI"
+        },
+        {
+          "key": "gate_only",
+          "label": "Answer once Master Gate is green; the qualifier follows the pending Full CI itself"
+        }
+      ],
+      "default": "full_ci",
+      "effective_default": "full_ci",
+      "requested_verified": false
+    }
+  ]
+}
