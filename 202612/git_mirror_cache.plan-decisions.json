@@ -1,0 +1,104 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "apollo_floor",
+      "kind": "choice",
+      "ask": "What free-space floor should Apollo enforce before new on-demand clone writes?",
+      "why": "Aligns with the sweeper's 20 GiB pressure / 16 GiB clear / 6 GiB critical bands (A2).",
+      "choices": [
+        {
+          "key": "gib20",
+          "label": "20 GiB; matches the sweeper's pressure line, so admitted writes never start in the warning band"
+        },
+        {
+          "key": "gib16",
+          "label": "16 GiB; admits more work, safe only if a week of df shows Apollo living at 16-20 GiB free"
+        },
+        {
+          "key": "gib10",
+          "label": "10 GiB as originally planned; post-incident build swings of 5-11 GB can latch critical"
+        }
+      ],
+      "default": "gib20",
+      "effective_default": "gib20",
+      "requested_verified": false
+    },
+    {
+      "id": "recovery_phases",
+      "kind": "choice",
+      "ask": "Should supersede close tailnet-3a.5.2 and .5.3 as superseded if their agents have not started?",
+      "why": ".5.2 builds the rejected host-wide lock; .5.3's blocked-worker premise no longer exists.",
+      "choices": [
+        {
+          "key": "close_unstarted",
+          "label": "Close both atomically if unstarted; the floor phase then builds the floor from scratch"
+        },
+        {
+          "key": "leave",
+          "label": "Leave them; floor amends what .5.2 lands, and .5.3 may try to resume the dead sharing epic"
+        }
+      ],
+      "default": "close_unstarted",
+      "effective_default": "close_unstarted",
+      "requested_verified": false
+    },
+    {
+      "id": "mirror_limits",
+      "kind": "choice",
+      "ask": "Should mirror eviction add a 7-day idle TTL on top of the byte cap and pressure eviction?",
+      "why": "The report's recommended default; eviction is always safe, so the numbers are low-stakes.",
+      "choices": [
+        {
+          "key": "cap_ttl",
+          "label": "20 GiB default cap, 10 GiB on Apollo, 7-day idle TTL, and pressure eviction"
+        },
+        {
+          "key": "cap_only",
+          "label": "Same caps and pressure eviction, no TTL; a warm cache never expires on a healthy disk"
+        }
+      ],
+      "default": "cap_ttl",
+      "effective_default": "cap_ttl",
+      "requested_verified": false
+    },
+    {
+      "id": "off_switch",
+      "kind": "choice",
+      "ask": "Should the cache get its own workspace.git_mirror_cache key, with share_git_objects false also vetoing it?",
+      "why": "Lets a host disable mirrors without also disabling numbered-workspace sharing.",
+      "choices": [
+        {
+          "key": "new_key",
+          "label": "Add workspace.git_mirror_cache; either key set to false disables mirrors"
+        },
+        {
+          "key": "share_key",
+          "label": "Reuse only workspace.share_git_objects, one switch for alternates and mirrors"
+        }
+      ],
+      "default": "new_key",
+      "effective_default": "new_key",
+      "requested_verified": false
+    },
+    {
+      "id": "cache_root",
+      "kind": "choice",
+      "ask": "Where should the per-host mirror cache live?",
+      "why": "It is a disposable cache; losing it to a sweep costs only warm-cache time.",
+      "choices": [
+        {
+          "key": "xdg_cache",
+          "label": "$XDG_CACHE_HOME/sase/git-mirrors/v1 (~/.cache), 0700, same-device fallback"
+        },
+        {
+          "key": "sase_home",
+          "label": "~/.sase/git-mirrors/v1, inside the tree the Apollo sweeper already excludes"
+        }
+      ],
+      "default": "xdg_cache",
+      "effective_default": "xdg_cache",
+      "requested_verified": false
+    }
+  ]
+}
