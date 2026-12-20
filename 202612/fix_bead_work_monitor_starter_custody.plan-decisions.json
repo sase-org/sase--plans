@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "collapse_batch_errors",
+      "kind": "choice",
+      "ask": "Should forced-reuse batch errors list each distinct failure once, naming all affected agents?",
+      "why": "A single shared batch failure was printed 15 times, burying the one real cause.",
+      "choices": [
+        {
+          "key": "collapse",
+          "label": "One line per distinct failure naming every affected agent; remaining-targets list unchanged"
+        },
+        {
+          "key": "keep",
+          "label": "Leave per-name error lines as-is; only monitor discovery changes"
+        }
+      ],
+      "default": "collapse",
+      "effective_default": "collapse",
+      "requested_verified": false
+    }
+  ]
+}
