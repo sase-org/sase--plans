@@ -2,8 +2,7 @@
 tier: tale
 title: Finish ACE Main deck review delivery and land sase-21n
 size: medium
-goal:
-  Keep stopped reviews visible in the existing Main panes from first paint through
+goal: Keep stopped reviews visible in the existing Main panes from first paint through
   settlement, restore the startup and lint gates, and close sase-21n.
 proposed_by: bbugyi200.athena.sase-21n.land
 proposed_with: codex/gpt-6.3-astra
@@ -15,11 +14,6 @@ status: done
   [202612/main_deck_fast_plans_and_decisions.md](https://github.com/sase-org/sase--plans/blob/main/202612/main_deck_fast_plans_and_decisions.md)
 - **BEAD:**
   [sase-21n](https://github.com/sase-org/sase--beads/blob/main/pages/sase-21n/README.md)
-- **AGENTS:**
-  - [bbugyi200.athena.sase-21n.land](https://github.com/sase-org/sase--agents/blob/main/sessions/bbugyi200.athena.sase-21n.land.md)
-- **COMMITS:**
-  - [96ed677](https://github.com/sase-org/sase/commit/96ed677a28976fb111e198b6ea3124ed4bdd9ef6)
-    — feat(tui): finish Main deck review delivery and land sase-21n
 
 # Finish ACE Main deck review delivery and land sase-21n
 
