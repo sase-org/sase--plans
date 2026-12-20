@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "bead_title",
+      "kind": "choice",
+      "ask": "Should bead-bound research swarm launches also show the task bead's title in the lead's clan summary?",
+      "why": "`sase bead work` research summaries already show the task title; both paths would match",
+      "choices": [
+        {
+          "key": "append",
+          "label": "Host adds the bead title as a last summary line for bead-bound swarms; also changes sase"
+        },
+        {
+          "key": "id_only",
+          "label": "Bead-bound summaries stay a bare `RESEARCH TASK <id>`; only the plugin changes"
+        }
+      ],
+      "default": "append",
+      "effective_default": "append",
+      "requested_verified": false
+    }
+  ]
+}
