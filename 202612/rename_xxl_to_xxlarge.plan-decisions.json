@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "memory_sase_sizes",
+      "kind": "toggle",
+      "ask": "Should the generated sase_sizes.md note cite \"@xxlarge\" instead of the deleted \"@xxl\" flagship pool?",
+      "default": true,
+      "effective_default": true,
+      "memory": {
+        "selectors": [
+          "sase_sizes.md"
+        ]
+      },
+      "corrects": "(`\"@large\"`, `\"@xlarge\"`, `\"@xxl\"`), or a concrete coder (`claude/opus@xhigh`), keep",
+      "provenance": "correction",
+      "requested_verified": true,
+      "resolved": [
+        {
+          "selector": "sase_sizes.md",
+          "kind": "note",
+          "scope": "project",
+          "path": "sase_sizes.md",
+          "type": "reference",
+          "exists": true
+        }
+      ]
+    }
+  ]
+}
