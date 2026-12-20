@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "admission_budget",
+      "kind": "choice",
+      "ask": "Should an admission pass stop starting new launches once it has spent 45 seconds?",
+      "why": "a SIGKILL between reserve and submit wedges the grant until a human runs resolve",
+      "choices": [
+        {
+          "key": "budget",
+          "label": "Add a 45s pass budget; admit-ready grants past it wait for the next pass as admission_deferred"
+        },
+        {
+          "key": "unbounded",
+          "label": "No budget; scoped scans only, so a loaded host can still SIGKILL a pass mid-submit"
+        }
+      ],
+      "default": "budget",
+      "effective_default": "budget",
+      "requested_verified": false
+    }
+  ]
+}
