@@ -131,7 +131,7 @@ proposed_with: claude/opus
 decided_by: reviewer
 decided_via: tui
 create_time: 2026-12-20 16:16:43
-status: wip
+status: done
 bead_id: sase-21s
 ---
 
