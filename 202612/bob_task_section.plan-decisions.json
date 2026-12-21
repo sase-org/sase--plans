@@ -1,0 +1,70 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "description_fold",
+      "kind": "toggle",
+      "ask": "Should a multi-line Description fold at rest when the bead has a promoted section?",
+      "why": "worker rules are the wall of text in the screenshot that prompted this work",
+      "default": true,
+      "effective_default": true,
+      "requested_verified": false
+    },
+    {
+      "id": "field_name",
+      "kind": "choice",
+      "ask": "What should the new field and its label be called?",
+      "why": "it matches the bead type's name and the existing Title Case labels",
+      "choices": [
+        {
+          "key": "bob_task",
+          "label": "Labelled \"Bob Task\"; fits the lane's label column, so no other row moves"
+        },
+        {
+          "key": "obsidian_task",
+          "label": "Labelled \"Obsidian Task\"; names the source app but widens the label column by two cells"
+        }
+      ],
+      "default": "bob_task",
+      "effective_default": "bob_task",
+      "requested_verified": false
+    },
+    {
+      "id": "sase_block_section",
+      "kind": "toggle",
+      "ask": "Should the task's sase block also get its own section on bead surfaces?",
+      "why": "it says how the agent launched, already shows in the raw prompt, and pages are public",
+      "default": false,
+      "effective_default": false,
+      "requested_verified": false
+    },
+    {
+      "id": "search_scope",
+      "kind": "choice",
+      "ask": "Which typed field values should `sase bead search` match?",
+      "why": "it closes the search gap for every task type without adding noise",
+      "choices": [
+        {
+          "key": "prose",
+          "label": "Every value except sase_block and *_digest keys, for all task types"
+        },
+        {
+          "key": "everything",
+          "label": "Recipes and hex digests match too, so short queries return more noise"
+        }
+      ],
+      "default": "prose",
+      "effective_default": "prose",
+      "requested_verified": false
+    },
+    {
+      "id": "mirror_notes_heading",
+      "kind": "toggle",
+      "ask": "Should this epic also drop the redundant Notes drawer heading from the task mirror?",
+      "why": "it is cosmetic, and changing mirror text invalidates recorded mirror digests",
+      "default": false,
+      "effective_default": false,
+      "requested_verified": false
+    }
+  ]
+}
