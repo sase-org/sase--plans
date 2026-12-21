@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "saved_text",
+      "kind": "choice",
+      "ask": "Should %S also fill in the saved recipe when a matching preview is already available?",
+      "why": "The requested keystroke always gives the same blank line and caret, regardless of preview timing.",
+      "choices": [
+        {
+          "key": "blank",
+          "label": "Always start empty. Tab or \u21e7\u2318E explicitly loads the saved text."
+        },
+        {
+          "key": "fill",
+          "label": "Include the matching saved text in the same edit. Start empty when no verified preview is ready."
+        }
+      ],
+      "default": "blank",
+      "effective_default": "blank",
+      "requested_verified": false
+    }
+  ]
+}
