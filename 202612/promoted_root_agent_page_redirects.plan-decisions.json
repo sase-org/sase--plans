@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "ghost_pages",
+      "kind": "choice",
+      "ask": "Replace stale pre-promotion ghost pages of promoted session members with the redirect stub?",
+      "why": "the promoted member page already publishes the same run, so the ghost copy is only misleading",
+      "choices": [
+        {
+          "key": "replace",
+          "label": "Ghost pages become redirect stubs and their stale run files are deleted"
+        },
+        {
+          "key": "keep",
+          "label": "Only missing directories get a stub; ghost pages keep their frozen state"
+        }
+      ],
+      "default": "replace",
+      "effective_default": "replace",
+      "requested_verified": false
+    }
+  ]
+}
