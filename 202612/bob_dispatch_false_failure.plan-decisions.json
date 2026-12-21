@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "correct_failed_cards",
+      "kind": "choice",
+      "ask": "Should harvest also correct a card that is already Failed once its bead closes with a return?",
+      "why": "bob-cli-11z finished with a return hours ago and its card still says Failed",
+      "choices": [
+        {
+          "key": "correct",
+          "label": "Wrongly failed cards (bob-cli-11z, dev-1g) move to Review on their own"
+        },
+        {
+          "key": "leave",
+          "label": "Only new requests benefit; wrong cards stay Failed until you Drop or Redo them"
+        }
+      ],
+      "default": "correct",
+      "effective_default": "correct",
+      "requested_verified": false
+    }
+  ]
+}
