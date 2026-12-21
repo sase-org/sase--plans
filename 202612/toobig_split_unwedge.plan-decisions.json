@@ -1,0 +1,90 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "failed_wait_policy",
+      "kind": "choice",
+      "ask": "When a structured wait_on predecessor fails, should AXE skip its dependents instead of spawning doomed waiters?",
+      "why": "Ends the WAITING deadlock without breaking real pipeline dependencies",
+      "choices": [
+        {
+          "key": "fail_fast",
+          "label": "Dependents skip as dependency_failed and cascade; succeeded predecessors keep their %wait context"
+        },
+        {
+          "key": "strip_wait",
+          "label": "No injected %wait; dependents run after failures, and pipelines lose wait_context and sase_var"
+        }
+      ],
+      "default": "fail_fast",
+      "effective_default": "fail_fast",
+      "requested_verified": false
+    },
+    {
+      "id": "max_proposals",
+      "kind": "choice",
+      "ask": "Should toobig_split propose only one file per scan by default?",
+      "why": "Same ~40-45 files/day throughput with no multi-hour coordinator to wedge",
+      "choices": [
+        {
+          "key": "one",
+          "label": "Default 1 file per scan; no detached coordinator, and every scan reads fresh HEAD"
+        },
+        {
+          "key": "three",
+          "label": "Default 3 files serialized by bare %wait; each scan runs a short-lived coordinator"
+        }
+      ],
+      "default": "one",
+      "effective_default": "one",
+      "requested_verified": false
+    },
+    {
+      "id": "split_floor",
+      "kind": "choice",
+      "ask": "Should toobig_split keep proposing files in the 701-850 line FYI band?",
+      "why": "Worst-first keeps FYI files behind warnings; early splits keep commits under 1,000",
+      "choices": [
+        {
+          "key": "fyi_700",
+          "label": "Propose files over 700 lines, worst-first, through a configurable vars.min_floor"
+        },
+        {
+          "key": "warning_850",
+          "label": "Propose only files over 850 lines; the 39 FYI-band files wait for manual splits"
+        }
+      ],
+      "default": "fyi_700",
+      "effective_default": "fyi_700",
+      "requested_verified": false
+    },
+    {
+      "id": "retry_cooldown",
+      "kind": "toggle",
+      "ask": "Should toobig_split cool a file down after two proposals at the same content hash within 24 hours?",
+      "why": "A stubborn file gets two tries, then stops monopolizing the single slot until it changes",
+      "default": true,
+      "effective_default": true,
+      "requested_verified": false
+    },
+    {
+      "id": "legacy_coordinator",
+      "kind": "choice",
+      "ask": "How should typed recovery treat a live coordinator that booted on pre-swap code?",
+      "why": "SIGTERM cancels a coordinator's open units; new coordinators re-exec themselves",
+      "choices": [
+        {
+          "key": "operator",
+          "label": "Batch list flags it and batch cancel handles it; recovery never kills it"
+        },
+        {
+          "key": "sigkill_respawn",
+          "label": "Recovery SIGKILLs an idle stale coordinator and respawns it on current code"
+        }
+      ],
+      "default": "operator",
+      "effective_default": "operator",
+      "requested_verified": false
+    }
+  ]
+}
