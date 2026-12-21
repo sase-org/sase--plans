@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "bob_plan_step",
+      "kind": "choice",
+      "ask": "Should sase-bob also tell claimed planners to end their plan with a return-and-close step?",
+      "why": "The two Bob plan runs that succeeded did so only because the plan had that step",
+      "choices": [
+        {
+          "key": "both",
+          "label": "Also edit the sase-bob claim instructions and bob_claim skill (second repo)"
+        },
+        {
+          "key": "sase_only",
+          "label": "Land only the sase fix; coders learn of the return via /sase_final alone"
+        }
+      ],
+      "default": "both",
+      "effective_default": "both",
+      "requested_verified": false
+    }
+  ]
+}
