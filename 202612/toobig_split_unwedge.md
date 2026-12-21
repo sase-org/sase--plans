@@ -1,38 +1,32 @@
 ---
 tier: epic
-title:
-  Unwedge toobig_split with fail-fast waits, swap-safe coordinators, and a single-file
+title: Unwedge toobig_split with fail-fast waits, swap-safe coordinators, and a single-file
   worst-first queue
-goal: "One failed or interrupted split can never stall toobig_split for more than one
-  scan cycle. Detached launch-admission coordinators survive code swaps and schema bumps
-  without freezing. toobig_split drains the oversized-file backlog worst-first, one file
-  per scan, without poison-pill retries. Today's wedged toobig-bh batch is cancelled
-  cleanly after the fix is deployed on athena.
+goal: 'One failed or interrupted split can never stall toobig_split for more than
+  one scan cycle. Detached launch-admission coordinators survive code swaps and schema
+  bumps without freezing. toobig_split drains the oversized-file backlog worst-first,
+  one file per scan, without poison-pill retries. Today''s wedged toobig-bh batch
+  is cancelled cleanly after the fix is deployed on athena.
 
-  "
+  '
 decisions:
   failed_wait_policy:
-    ask:
-      When a structured wait_on predecessor fails, should AXE skip its dependents
+    ask: When a structured wait_on predecessor fails, should AXE skip its dependents
       instead of spawning doomed waiters?
     choices:
-      fail_fast:
-        Dependents skip as dependency_failed and cascade; succeeded predecessors keep
-        their %wait context
-      strip_wait:
-        No injected %wait; dependents run after failures, and pipelines lose
-        wait_context and sase_var
+      fail_fast: Dependents skip as dependency_failed and cascade; succeeded predecessors
+        keep their %wait context
+      strip_wait: No injected %wait; dependents run after failures, and pipelines
+        lose wait_context and sase_var
     default: fail_fast
     why: Ends the WAITING deadlock without breaking real pipeline dependencies
     answer: fail_fast
   max_proposals:
     ask: Should toobig_split propose only one file per scan by default?
     choices:
-      one:
-        Default 1 file per scan; no detached coordinator, and every scan reads fresh
-        HEAD
-      three:
-        Default 3 files serialized by bare %wait; each scan runs a short-lived
+      one: Default 1 file per scan; no detached coordinator, and every scan reads
+        fresh HEAD
+      three: Default 3 files serialized by bare %wait; each scan runs a short-lived
         coordinator
     default: one
     why: Same ~40-45 files/day throughput with no multi-hour coordinator to wedge
@@ -40,105 +34,99 @@ decisions:
   split_floor:
     ask: Should toobig_split keep proposing files in the 701-850 line FYI band?
     choices:
-      fyi_700:
-        Propose files over 700 lines, worst-first, through a configurable vars.min_floor
-      warning_850:
-        Propose only files over 850 lines; the 39 FYI-band files wait for manual splits
+      fyi_700: Propose files over 700 lines, worst-first, through a configurable vars.min_floor
+      warning_850: Propose only files over 850 lines; the 39 FYI-band files wait for
+        manual splits
     default: fyi_700
-    why:
-      Worst-first keeps FYI files behind warnings; early splits keep commits under 1,000
+    why: Worst-first keeps FYI files behind warnings; early splits keep commits under
+      1,000
     answer: fyi_700
   retry_cooldown:
-    ask:
-      Should toobig_split cool a file down after two proposals at the same content hash
-      within 24 hours?
+    ask: Should toobig_split cool a file down after two proposals at the same content
+      hash within 24 hours?
     default: true
-    why:
-      A stubborn file gets two tries, then stops monopolizing the single slot until it
-      changes
+    why: A stubborn file gets two tries, then stops monopolizing the single slot until
+      it changes
     answer: true
   legacy_coordinator:
-    ask:
-      How should typed recovery treat a live coordinator that booted on pre-swap code?
+    ask: How should typed recovery treat a live coordinator that booted on pre-swap
+      code?
     choices:
-      operator: Batch list flags it and batch cancel handles it; recovery never kills it
-      sigkill_respawn:
-        Recovery SIGKILLs an idle stale coordinator and respawns it on current code
+      operator: Batch list flags it and batch cancel handles it; recovery never kills
+        it
+      sigkill_respawn: Recovery SIGKILLs an idle stale coordinator and respawns it
+        on current code
     default: operator
     why: SIGTERM cancels a coordinator's open units; new coordinators re-exec themselves
     answer: operator
 phases:
-  - id: wait-fail-fast
-    title: AXE typed dispatch fails fast on failed wait_on predecessors
-    depends_on: []
-    size: medium
-    description:
-      "wait-fail-fast: in the AXE typed-admission dispatcher, skip a structured wait_on
-      dependent as dependency_failed (cascading) when its nearest launched ancestor
-      settled unsuccessfully, keep %wait injection for succeeded predecessors, stop
-      %wait: from splicing into prose after an inline #gh: tag, update the
-      scheduler-jobs docs, and resolve sase-20m."
-  - id: coordinator-swap
-    title: Code-swap-aware and schema-safe launch-admission coordinator
-    depends_on: []
-    size: medium
-    description:
-      "coordinator-swap: make the detached launch-admission coordinator pause at a safe
-      boundary and re-exec itself after a code swap or a newer_schema index error
-      (bounded retries), record its boot swap generation and lifecycle in started.json
-      and coordinator.log, and reap only the runner PIDs it spawned."
-  - id: batch-cli
-    title: sase axe batch list/cancel and recovery timestamp backfill fix
-    depends_on:
-      - coordinator-swap
-    size: medium
-    description:
-      "batch-cli: add sase axe batch list and cancel over the existing chop-batch store
-      and cancel_chop_batches_for_clan, flagging stale-code coordinators, and fix the
-      ordinary-recovery history backfill that writes garbled artifacts timestamps."
-  - id: split-macro
-    title: split_file macro Symvision hygiene
-    depends_on: []
-    size: small
-    description:
-      "split-macro: tighten the split_file macro so automated splits keep single-module
-      helpers underscore-prefixed (tests do not keep a public name alive in Symvision)
-      and recover from a missing sase-bob checkout during the Symvision lint."
-  - id: toobig-queue
-    title: Worst-first single-file toobig_split queue in bugyi-chops plus athena config
-    depends_on: []
-    size: medium
-    description:
-      "toobig-queue: in bugyi-chops, drop wait_on chaining, sort worst-first, add
-      max_proposals, min_floor, and a (path, sha256) retry cooldown, use a strict >
-      floor in %if, repair the four broken tests (sase-1gn); in chezmoi, move the job to
-      run_every 10m with max_proposals 1 and refresh its descriptions."
-  - id: athena-cutover
-    title: Deploy on athena and cancel the wedged toobig-bh batch
-    depends_on:
-      - wait-fail-fast
-      - coordinator-swap
-      - batch-cli
-      - split-macro
-      - toobig-queue
-    size: small
-    expect_commit: false
-    description:
-      "athena-cutover: verify every phase landed, inspect the live toobig batch and
-      coordinator state, then propose one human-approved gate that deploys sase,
-      bugyi-chops, and the chezmoi config before cancelling toobig-bh and dry-running
-      the job. Commit-free by design: it only runs and verifies commands, and the global
-      install is human-only."
+- id: wait-fail-fast
+  title: AXE typed dispatch fails fast on failed wait_on predecessors
+  depends_on: []
+  size: medium
+  description: 'wait-fail-fast: in the AXE typed-admission dispatcher, skip a structured
+    wait_on dependent as dependency_failed (cascading) when its nearest launched ancestor
+    settled unsuccessfully, keep %wait injection for succeeded predecessors, stop
+    %wait: from splicing into prose after an inline #gh: tag, update the scheduler-jobs
+    docs, and resolve sase-20m.'
+- id: coordinator-swap
+  title: Code-swap-aware and schema-safe launch-admission coordinator
+  depends_on: []
+  size: medium
+  description: 'coordinator-swap: make the detached launch-admission coordinator pause
+    at a safe boundary and re-exec itself after a code swap or a newer_schema index
+    error (bounded retries), record its boot swap generation and lifecycle in started.json
+    and coordinator.log, and reap only the runner PIDs it spawned.'
+- id: batch-cli
+  title: sase axe batch list/cancel and recovery timestamp backfill fix
+  depends_on:
+  - coordinator-swap
+  size: medium
+  description: 'batch-cli: add sase axe batch list and cancel over the existing chop-batch
+    store and cancel_chop_batches_for_clan, flagging stale-code coordinators, and
+    fix the ordinary-recovery history backfill that writes garbled artifacts timestamps.'
+- id: split-macro
+  title: split_file macro Symvision hygiene
+  depends_on: []
+  size: small
+  description: 'split-macro: tighten the split_file macro so automated splits keep
+    single-module helpers underscore-prefixed (tests do not keep a public name alive
+    in Symvision) and recover from a missing sase-bob checkout during the Symvision
+    lint.'
+- id: toobig-queue
+  title: Worst-first single-file toobig_split queue in bugyi-chops plus athena config
+  depends_on: []
+  size: medium
+  description: 'toobig-queue: in bugyi-chops, drop wait_on chaining, sort worst-first,
+    add max_proposals, min_floor, and a (path, sha256) retry cooldown, use a strict
+    > floor in %if, repair the four broken tests (sase-1gn); in chezmoi, move the
+    job to run_every 10m with max_proposals 1 and refresh its descriptions.'
+- id: athena-cutover
+  title: Deploy on athena and cancel the wedged toobig-bh batch
+  depends_on:
+  - wait-fail-fast
+  - coordinator-swap
+  - batch-cli
+  - split-macro
+  - toobig-queue
+  size: small
+  expect_commit: false
+  description: 'athena-cutover: verify every phase landed, inspect the live toobig
+    batch and coordinator state, then propose one human-approved gate that deploys
+    sase, bugyi-chops, and the chezmoi config before cancelling toobig-bh and dry-running
+    the job. Commit-free by design: it only runs and verifies commands, and the global
+    install is human-only.'
 proposed_by: bbugyi200.athena.research.7h.plan
 proposed_with: claude/opus
 decided_by: reviewer
 decided_via: tui
 create_time: 2026-12-21 11:56:54
 status: wip
+bead_id: sase-221
 ---
 
-- **PROMPT:**
-  [prompts/202612/toobig_split_unwedge.md](https://github.com/sase-org/sase--agents/blob/main/prompts/202612/toobig_split_unwedge.md)
+- **PROMPT:** [prompts/202612/toobig_split_unwedge.md](https://github.com/sase-org/sase--agents/blob/main/prompts/202612/toobig_split_unwedge.md)
+- **BEAD:** [sase-221](https://github.com/sase-org/sase--beads/blob/main/pages/sase-221/README.md)
 
 <!-- sase:links:start -->
 
