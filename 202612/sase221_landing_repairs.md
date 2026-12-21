@@ -1,12 +1,13 @@
 ---
 tier: tale
-goal: sase axe batch cancel never signals its own process and reports the real coordinator
+goal:
+  sase axe batch cancel never signals its own process and reports the real coordinator
   PID, toobig_split dry runs never write the cooldown ledger, the runner reaper is
   private, and epic sase-221 is closed with its plan marked done.
 size: small
-title: Finish the sase-221 landing - stop batch cancel from killing itself, keep dry
-  runs out of the toobig_split cooldown ledger, privatize the runner reaper, then
-  close sase-221
+title:
+  Finish the sase-221 landing - stop batch cancel from killing itself, keep dry runs out
+  of the toobig_split cooldown ledger, privatize the runner reaper, then close sase-221
 proposed_by: bbugyi200.athena.sase-221.land
 proposed_with: claude/opus
 bead: sase-221
@@ -17,6 +18,11 @@ status: done
   [202612/toobig_split_unwedge.md](https://github.com/sase-org/sase--plans/blob/main/202612/toobig_split_unwedge.md)
 - **BEAD:**
   [sase-221](https://github.com/sase-org/sase--beads/blob/main/pages/sase-221/README.md)
+- **AGENTS:**
+  - [bbugyi200.athena.sase-221.land](https://github.com/sase-org/sase--agents/blob/main/sessions/bbugyi200.athena.sase-221.land.md)
+- **COMMITS:**
+  - [069ce4b](https://github.com/bbugyi200/bugyi-chops/commit/069ce4b03b8e24db3c6bf84d1280e65279284ced)
+    — fix(toobig_split): never record cooldown ledger on dry runs
 
 # Plan: Finish landing epic `sase-221`
 
