@@ -1,182 +1,165 @@
 ---
 tier: epic
 title: Agents tab auto-refresh converges without `rr`
-goal:
-  Every loader-visible change to a visible local Agents row appears on its own within
-  the freshness target, so `rr` fixes nothing. Quiet ticks still do O(1) stats with zero
-  loads, and exact deltas stay O(changed rows).
+goal: Every loader-visible change to a visible local Agents row appears on its own
+  within the freshness target, so `rr` fixes nothing. Quiet ticks still do O(1) stats
+  with zero loads, and exact deltas stay O(changed rows).
 decisions:
   cursor_now:
-    ask:
-      Ship the Phase 2 index change cursor in this epic, with no observation window
+    ask: Ship the Phase 2 index change cursor in this epic, with no observation window
       after Phase 1?
     choices:
-      now: core-cursor runs alongside Phase 1; cursor-adapter starts once Phase 1 lands
-      defer:
-        Cursor phases end with NO_COMMIT_REASON and a follow-up; live-verify judges
-        Phase 1 alone
+      now: core-cursor runs alongside Phase 1; cursor-adapter starts once Phase 1
+        lands
+      defer: Cursor phases end with NO_COMMIT_REASON and a follow-up; live-verify
+        judges Phase 1 alone
     default: now
-    why:
-      Telemetry shows a row missed past the 300 s floor; the witness checks the fix, not
-      gates it
+    why: Telemetry shows a row missed past the 300 s floor; the witness checks the
+      fix, not gates it
     answer: now
   freshness_slo:
-    ask:
-      Which freshness target should tests and benches enforce for visible local Agents
-      rows?
+    ask: Which freshness target should tests and benches enforce for visible local
+      Agents rows?
     choices:
-      p95_3s:
-        p95 <= 3 s, max <= 15 s; the 1 s countdown tick is enough; churn is reported,
-        not gated
-      p95_2s:
-        p95 <= 2 s, max <= 15 s; needs a 0.5 s coalesced flush armed by the watcher
+      p95_3s: p95 <= 3 s, max <= 15 s; the 1 s countdown tick is enough; churn is
+        reported, not gated
+      p95_2s: p95 <= 2 s, max <= 15 s; needs a 0.5 s coalesced flush armed by the
+        watcher
     default: p95_3s
-    why:
-      3 s is the safer target and needs no cadence faster than the existing 1 s
+    why: 3 s is the safer target and needs no cadence faster than the existing 1 s
       countdown
     answer: p95_3s
   prompt_deltas:
     ask: Keep applying bounded exact deltas while the prompt composer is open?
     choices:
-      bounded:
-        Pump-free deltas within the fast-path row cap apply while typing; broad loads
-        wait
-      catch_up_only:
-        All refresh waits while typing; closing the prompt catches up at once
+      bounded: Pump-free deltas within the fast-path row cap apply while typing; broad
+        loads wait
+      catch_up_only: All refresh waits while typing; closing the prompt catches up
+        at once
     default: bounded
-    why:
-      The tab matters most right after composing; tui_perf rules 2 and 13 still protect
-      typing
+    why: The tab matters most right after composing; tui_perf rules 2 and 13 still
+      protect typing
     answer: bounded
   terminal_grace:
     ask: How long after stop_time should a finished row keep its inotify watch?
     choices:
-      ten_min:
-        10 minutes; covers finalizer, publication, and plan-handoff writes within the
-        256 cap
-      thirty_min:
-        30 minutes; catches slower post-turn writers but spends more of the 256-watch
-        cap
+      ten_min: 10 minutes; covers finalizer, publication, and plan-handoff writes
+        within the 256 cap
+      thirty_min: 30 minutes; catches slower post-turn writers but spends more of
+        the 256-watch cap
     default: ten_min
-    why: Post-terminal writes cluster right after a turn ends (report open question 5)
+    why: Post-terminal writes cluster right after a turn ends (report open question
+      5)
     answer: ten_min
   claim_routing:
     ask: Route .sase RUNNING-claim changes to the Agents surface in this epic?
     choices:
-      defer:
-        Recorded as a follow-up; the epic stays focused on artifact-index convergence
-      include:
-        self-heal enqueues known dirs for claim changes seen in already-watched spec
-        writes
+      defer: Recorded as a follow-up; the epic stays focused on artifact-index convergence
+      include: self-heal enqueues known dirs for claim changes seen in already-watched
+        spec writes
     default: defer
-    why: The report marks it optional (Phase 1.5) and secondary to the index change feed
+    why: The report marks it optional (Phase 1.5) and secondary to the index change
+      feed
     answer: defer
 phases:
-  - id: rr-witness
-    title: Record every row a manual refresh fixes
-    depends_on: []
-    size: medium
-    description:
-      'rr-witness: log one refresh.manual_fixed JSONL event per visible row that a
-      manual "This tab" refresh changes, with root-cause attribution fields, and add
-      rows_changed / max_staleness_ms to the refresh.auto_tick span and its bench.'
-  - id: delta-fastpath
-    title: Bring back the delta-scaled fast path under a large dismissed snapshot
-    depends_on:
-      - rr-witness
-    size: medium
-    description:
-      "delta-fastpath: replace the dismissed-bundle bailout in _loading_delta_scaled.py
-      with a cached dismissed-lookup index so 1-16 row exact deltas skip full-corpus
-      prep; target p95 < 150 ms with an 80k-identity snapshot."
-  - id: scheduler-ownership
-    title: Give every piece of pending refresh work a runner
-    depends_on:
-      - rr-witness
-    size: medium
-    description:
-      "scheduler-ownership: run the auto broad load through guarded completion and drain
-      on every exit path, keep delta dirs that arrive during a load, and acknowledge
-      dirty flags and tokens only after a covering apply succeeds."
-  - id: watcher-integrity
-    title: Make watcher death visible and the token probe see WAL commits
-    depends_on:
-      - rr-witness
-    size: medium
-    description:
-      "watcher-integrity: base _watcher_active() on thread liveness, keep callback
-      errors from killing the watcher silently, add IN_CLOEXEC, stat the index -wal
-      file, stop poisoning deltas on day-shard creation, and add marker allowlist
-      parity."
-  - id: delta-latency
-    title: Apply queued exact deltas within seconds, including while composing a prompt
-    depends_on:
-      - delta-fastpath
-      - scheduler-ownership
-    size: medium
-    description:
-      "delta-latency: apply queued exact deltas from the 1 s countdown, drain when
-      loading releases, catch up when the prompt closes, and allow bounded deltas while
-      composing; add a mounted Textual freshness test with real timers."
-  - id: watch-coverage
-    title: Watch all live, waiting, and recently finished rows
-    depends_on:
-      - delta-latency
-    size: medium
-    description:
-      "watch-coverage: widen the watch-prune predicate to _LIVE_FILE_REFRESH_STATUSES
-      with a post-stop_time grace for terminal rows, and add a bounded rotating stat
-      batch of visible terminal dirs to the in-flight poll."
-  - id: self-heal
-    title: Turn capacity drift and project pulses into exact deltas
-    depends_on:
-      - watch-coverage
-    size: medium
-    description:
-      "self-heal: feed capacity_drift's missing and stale dirs into rate-limited exact
-      deltas, bridge project refresh pulses to bounded exact deltas, and dedup
-      notification-burst delta dirs against in-flight work."
-  - id: core-cursor
-    title: Add a content-only change cursor to the agent artifact index (sase-core)
-    depends_on: []
-    size: medium
-    description:
-      "core-cursor: in the linked sase-core repo, add change_seq, tombstones, a
-      monotonic head, and an index_epoch to the agent artifact index (bumped only on
-      content changes, in the writer's transaction), plus a read-only changes_since
-      binding."
-  - id: cursor-adapter
-    title: Turn index drift into exact deltas through the change cursor
-    depends_on:
-      - watcher-integrity
-      - self-heal
-      - core-cursor
-    size: medium
-    description:
-      'cursor-adapter: move the core revision pin, add a thin changes_since facade, and
-      change the Agents token rule from "index drift means skip" to "index drift means a
-      cursor query, then exact deltas"; overflow re-anchors with one Tier-1 load.'
-  - id: live-verify
-    title: Measure the epic against R1 and R3 and record follow-ups
-    depends_on:
-      - cursor-adapter
-    size: small
-    expect_commit: false
-    description:
-      "live-verify: verification only, so no commit is expected. Run the trace, j/k, and
-      delta-prep benches against R1/R3, report any absolute misses, write the user's
-      post-restart checklist (R7), and record the epic's follow-ups as PROPOSED
-      FOLLOW-UP notes."
+- id: rr-witness
+  title: Record every row a manual refresh fixes
+  depends_on: []
+  size: medium
+  description: 'rr-witness: log one refresh.manual_fixed JSONL event per visible row
+    that a manual "This tab" refresh changes, with root-cause attribution fields,
+    and add rows_changed / max_staleness_ms to the refresh.auto_tick span and its
+    bench.'
+- id: delta-fastpath
+  title: Bring back the delta-scaled fast path under a large dismissed snapshot
+  depends_on:
+  - rr-witness
+  size: medium
+  description: 'delta-fastpath: replace the dismissed-bundle bailout in _loading_delta_scaled.py
+    with a cached dismissed-lookup index so 1-16 row exact deltas skip full-corpus
+    prep; target p95 < 150 ms with an 80k-identity snapshot.'
+- id: scheduler-ownership
+  title: Give every piece of pending refresh work a runner
+  depends_on:
+  - rr-witness
+  size: medium
+  description: 'scheduler-ownership: run the auto broad load through guarded completion
+    and drain on every exit path, keep delta dirs that arrive during a load, and acknowledge
+    dirty flags and tokens only after a covering apply succeeds.'
+- id: watcher-integrity
+  title: Make watcher death visible and the token probe see WAL commits
+  depends_on:
+  - rr-witness
+  size: medium
+  description: 'watcher-integrity: base _watcher_active() on thread liveness, keep
+    callback errors from killing the watcher silently, add IN_CLOEXEC, stat the index
+    -wal file, stop poisoning deltas on day-shard creation, and add marker allowlist
+    parity.'
+- id: delta-latency
+  title: Apply queued exact deltas within seconds, including while composing a prompt
+  depends_on:
+  - delta-fastpath
+  - scheduler-ownership
+  size: medium
+  description: 'delta-latency: apply queued exact deltas from the 1 s countdown, drain
+    when loading releases, catch up when the prompt closes, and allow bounded deltas
+    while composing; add a mounted Textual freshness test with real timers.'
+- id: watch-coverage
+  title: Watch all live, waiting, and recently finished rows
+  depends_on:
+  - delta-latency
+  size: medium
+  description: 'watch-coverage: widen the watch-prune predicate to _LIVE_FILE_REFRESH_STATUSES
+    with a post-stop_time grace for terminal rows, and add a bounded rotating stat
+    batch of visible terminal dirs to the in-flight poll.'
+- id: self-heal
+  title: Turn capacity drift and project pulses into exact deltas
+  depends_on:
+  - watch-coverage
+  size: medium
+  description: 'self-heal: feed capacity_drift''s missing and stale dirs into rate-limited
+    exact deltas, bridge project refresh pulses to bounded exact deltas, and dedup
+    notification-burst delta dirs against in-flight work.'
+- id: core-cursor
+  title: Add a content-only change cursor to the agent artifact index (sase-core)
+  depends_on: []
+  size: medium
+  description: 'core-cursor: in the linked sase-core repo, add change_seq, tombstones,
+    a monotonic head, and an index_epoch to the agent artifact index (bumped only
+    on content changes, in the writer''s transaction), plus a read-only changes_since
+    binding.'
+- id: cursor-adapter
+  title: Turn index drift into exact deltas through the change cursor
+  depends_on:
+  - watcher-integrity
+  - self-heal
+  - core-cursor
+  size: medium
+  description: 'cursor-adapter: move the core revision pin, add a thin changes_since
+    facade, and change the Agents token rule from "index drift means skip" to "index
+    drift means a cursor query, then exact deltas"; overflow re-anchors with one Tier-1
+    load.'
+- id: live-verify
+  title: Measure the epic against R1 and R3 and record follow-ups
+  depends_on:
+  - cursor-adapter
+  size: small
+  expect_commit: false
+  description: 'live-verify: verification only, so no commit is expected. Run the
+    trace, j/k, and delta-prep benches against R1/R3, report any absolute misses,
+    write the user''s post-restart checklist (R7), and record the epic''s follow-ups
+    as PROPOSED FOLLOW-UP notes.'
 proposed_by: bbugyi200.athena.research.7g.plan
 proposed_with: claude/opus
 decided_by: reviewer
 decided_via: tui
 create_time: 2026-12-21 08:51:58
 status: wip
+bead_id: sase-21z
 ---
 
-- **PROMPT:**
-  [prompts/202612/agents_tab_auto_refresh.md](https://github.com/sase-org/sase--agents/blob/main/prompts/202612/agents_tab_auto_refresh.md)
+- **PROMPT:** [prompts/202612/agents_tab_auto_refresh.md](https://github.com/sase-org/sase--agents/blob/main/prompts/202612/agents_tab_auto_refresh.md)
+- **BEAD:** [sase-21z](https://github.com/sase-org/sase--beads/blob/main/pages/sase-21z/README.md)
 
 <!-- sase:links:start -->
 
