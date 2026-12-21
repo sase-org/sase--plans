@@ -1,0 +1,100 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "cursor_now",
+      "kind": "choice",
+      "ask": "Ship the Phase 2 index change cursor in this epic, with no observation window after Phase 1?",
+      "why": "Telemetry shows a row missed past the 300 s floor; the witness checks the fix, not gates it",
+      "choices": [
+        {
+          "key": "now",
+          "label": "core-cursor runs alongside Phase 1; cursor-adapter starts once Phase 1 lands"
+        },
+        {
+          "key": "defer",
+          "label": "Cursor phases end with NO_COMMIT_REASON and a follow-up; live-verify judges Phase 1 alone"
+        }
+      ],
+      "default": "now",
+      "effective_default": "now",
+      "requested_verified": false
+    },
+    {
+      "id": "freshness_slo",
+      "kind": "choice",
+      "ask": "Which freshness target should tests and benches enforce for visible local Agents rows?",
+      "why": "3 s is the safer target and needs no cadence faster than the existing 1 s countdown",
+      "choices": [
+        {
+          "key": "p95_3s",
+          "label": "p95 <= 3 s, max <= 15 s; the 1 s countdown tick is enough; churn is reported, not gated"
+        },
+        {
+          "key": "p95_2s",
+          "label": "p95 <= 2 s, max <= 15 s; needs a 0.5 s coalesced flush armed by the watcher"
+        }
+      ],
+      "default": "p95_3s",
+      "effective_default": "p95_3s",
+      "requested_verified": false
+    },
+    {
+      "id": "prompt_deltas",
+      "kind": "choice",
+      "ask": "Keep applying bounded exact deltas while the prompt composer is open?",
+      "why": "The tab matters most right after composing; tui_perf rules 2 and 13 still protect typing",
+      "choices": [
+        {
+          "key": "bounded",
+          "label": "Pump-free deltas within the fast-path row cap apply while typing; broad loads wait"
+        },
+        {
+          "key": "catch_up_only",
+          "label": "All refresh waits while typing; closing the prompt catches up at once"
+        }
+      ],
+      "default": "bounded",
+      "effective_default": "bounded",
+      "requested_verified": false
+    },
+    {
+      "id": "terminal_grace",
+      "kind": "choice",
+      "ask": "How long after stop_time should a finished row keep its inotify watch?",
+      "why": "Post-terminal writes cluster right after a turn ends (report open question 5)",
+      "choices": [
+        {
+          "key": "ten_min",
+          "label": "10 minutes; covers finalizer, publication, and plan-handoff writes within the 256 cap"
+        },
+        {
+          "key": "thirty_min",
+          "label": "30 minutes; catches slower post-turn writers but spends more of the 256-watch cap"
+        }
+      ],
+      "default": "ten_min",
+      "effective_default": "ten_min",
+      "requested_verified": false
+    },
+    {
+      "id": "claim_routing",
+      "kind": "choice",
+      "ask": "Route .sase RUNNING-claim changes to the Agents surface in this epic?",
+      "why": "The report marks it optional (Phase 1.5) and secondary to the index change feed",
+      "choices": [
+        {
+          "key": "defer",
+          "label": "Recorded as a follow-up; the epic stays focused on artifact-index convergence"
+        },
+        {
+          "key": "include",
+          "label": "self-heal enqueues known dirs for claim changes seen in already-watched spec writes"
+        }
+      ],
+      "default": "defer",
+      "effective_default": "defer",
+      "requested_verified": false
+    }
+  ]
+}
