@@ -1,18 +1,16 @@
 ---
 tier: tale
-goal:
-  sase axe batch cancel never signals its own process and reports the real coordinator
+goal: sase axe batch cancel never signals its own process and reports the real coordinator
   PID, toobig_split dry runs never write the cooldown ledger, the runner reaper is
   private, and epic sase-221 is closed with its plan marked done.
 size: small
-title:
-  Finish the sase-221 landing - stop batch cancel from killing itself, keep dry runs out
-  of the toobig_split cooldown ledger, privatize the runner reaper, then close sase-221
+title: Finish the sase-221 landing - stop batch cancel from killing itself, keep dry
+  runs out of the toobig_split cooldown ledger, privatize the runner reaper, then
+  close sase-221
 proposed_by: bbugyi200.athena.sase-221.land
 proposed_with: claude/opus
 bead: sase-221
-create_time: 2026-12-21 15:31:15
-status: wip
+status: done
 ---
 
 - **PARENT:**
