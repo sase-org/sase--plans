@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "restart_cache_server",
+      "kind": "toggle",
+      "ask": "Should the rust-cache phase restart athena's shared sccache server once?",
+      "why": "Restart only if a fresh probe confirms the server still fails to create its temp directory.",
+      "default": true,
+      "effective_default": true,
+      "requested_verified": false
+    }
+  ]
+}
