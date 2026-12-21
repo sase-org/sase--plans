@@ -1,60 +1,55 @@
 ---
 tier: epic
 title: Fix the most pressing defects behind the last day of task beads
-goal: "Master CI is green again, Rust builds and sase update work on every host, and the
-  scheduler jobs that filed error digests in the 24-hour window stop failing, with every
-  task bead those defects produced closed with evidence.
+goal: 'Master CI is green again, Rust builds and sase update work on every host, and
+  the scheduler jobs that filed error digests in the 24-hour window stop failing,
+  with every task bead those defects produced closed with evidence.
 
-  "
+  '
 phases:
-  - id: master-green
-    title: Clear every deterministic failure on the master tip
-    depends_on: []
-    size: small
-    description:
-      "master-green: privatize five unused public symbols, caption five completion
-      slots, update one stale parser test, and bring one docs page under budget so
-      Master Gate passes (sase-21y)."
-  - id: rust-cache
-    title: Stop a broken sccache server from failing Rust builds
-    depends_on: []
-    size: medium
-    description:
-      "rust-cache: make the chezmoi rustc wrapper fall back to the real compiler when
-      sccache itself fails, pin a durable server temp directory, and check whether
-      athena still needs recovery (sase-1sp)."
-  - id: update-lock
-    title: Release the code-swap lock once a strand escalation has launched
-    depends_on:
-      - master-green
-    size: medium
-    description:
-      "update-lock: make sase run adopt and release the guarded-exec lock handoff so
-      escalation agents stop blocking sase update for their whole run (sase-22h)."
-  - id: update-path
-    title: Find just and cargo when sase update runs over non-login SSH
-    depends_on:
-      - master-green
-    size: small
-    description:
-      "update-path: resolve just and put the cargo bin directory on the Rust rebuild
-      steps' PATH, and fail before any checkout moves when a tool is missing (sase-225)."
-  - id: scheduler-errors
-    title: Fix the replayed-launch error and the escalation job timeouts
-    depends_on:
-      - master-green
-    size: medium
-    description:
-      "scheduler-errors: suppress matching launch replays on finished incidents, verify
-      task triage and measure the eligible escalation_chop path to fix its 40-second
-      timeouts (sase-22i, sase-21u)."
+- id: master-green
+  title: Clear every deterministic failure on the master tip
+  depends_on: []
+  size: small
+  description: 'master-green: privatize five unused public symbols, caption five completion
+    slots, update one stale parser test, and bring one docs page under budget so Master
+    Gate passes (sase-21y).'
+- id: rust-cache
+  title: Stop a broken sccache server from failing Rust builds
+  depends_on: []
+  size: medium
+  description: 'rust-cache: make the chezmoi rustc wrapper fall back to the real compiler
+    when sccache itself fails, pin a durable server temp directory, and check whether
+    athena still needs recovery (sase-1sp).'
+- id: update-lock
+  title: Release the code-swap lock once a strand escalation has launched
+  depends_on:
+  - master-green
+  size: medium
+  description: 'update-lock: make sase run adopt and release the guarded-exec lock
+    handoff so escalation agents stop blocking sase update for their whole run (sase-22h).'
+- id: update-path
+  title: Find just and cargo when sase update runs over non-login SSH
+  depends_on:
+  - master-green
+  size: small
+  description: 'update-path: resolve just and put the cargo bin directory on the Rust
+    rebuild steps'' PATH, and fail before any checkout moves when a tool is missing
+    (sase-225).'
+- id: scheduler-errors
+  title: Fix the replayed-launch error and the escalation job timeouts
+  depends_on:
+  - master-green
+  size: medium
+  description: 'scheduler-errors: suppress matching launch replays on finished incidents,
+    verify task triage and measure the eligible escalation_chop path to fix its 40-second
+    timeouts (sase-22i, sase-21u).'
 decisions:
   restart_cache_server:
     ask: Should the rust-cache phase restart athena's shared sccache server once?
     default: true
-    why:
-      Restart only if a fresh probe confirms the server still fails to create its temp
-      directory.
+    why: Restart only if a fresh probe confirms the server still fails to create its
+      temp directory.
     answer: true
 proposed_by: bbugyi200.athena.1pj--review
 proposed_with: codex/gpt-6.3-astra
@@ -62,10 +57,11 @@ decided_by: reviewer
 decided_via: tui
 create_time: 2026-12-21 17:55:03
 status: wip
+bead_id: sase-22l
 ---
 
-- **PROMPT:**
-  [prompts/202612/fix_pressing_recent_task_beads.md](https://github.com/sase-org/sase--agents/blob/main/prompts/202612/fix_pressing_recent_task_beads.md)
+- **PROMPT:** [prompts/202612/fix_pressing_recent_task_beads.md](https://github.com/sase-org/sase--agents/blob/main/prompts/202612/fix_pressing_recent_task_beads.md)
+- **BEAD:** [sase-22l](https://github.com/sase-org/sase--beads/blob/main/pages/sase-22l/README.md)
 
 # Fix the most pressing defects behind the last day of task beads
 
