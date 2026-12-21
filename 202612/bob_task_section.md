@@ -1,116 +1,110 @@
 ---
 tier: epic
 title: Give Bob task beads their own Bob Task section on every surface
-goal: "Every surface that shows a bob task bead leads with the Obsidian task as Bryan
+goal: 'Every surface that shows a bob task bead leads with the Obsidian task as Bryan
   wrote it, agents receive the same text as inert quoted data, and the bead description
   holds only worker rules.
 
-  "
+  '
 decisions:
   description_fold:
-    ask:
-      Should a multi-line Description fold at rest when the bead has a promoted section?
+    ask: Should a multi-line Description fold at rest when the bead has a promoted
+      section?
     default: true
     why: worker rules are the wall of text in the screenshot that prompted this work
     answer: true
   field_name:
     ask: What should the new field and its label be called?
     choices:
-      bob_task: Labelled "Bob Task"; fits the lane's label column, so no other row moves
-      obsidian_task:
-        Labelled "Obsidian Task"; names the source app but widens the label column by
-        two cells
+      bob_task: Labelled "Bob Task"; fits the lane's label column, so no other row
+        moves
+      obsidian_task: Labelled "Obsidian Task"; names the source app but widens the
+        label column by two cells
     default: bob_task
     why: it matches the bead type's name and the existing Title Case labels
     answer: bob_task
   sase_block_section:
     ask: Should the task's sase block also get its own section on bead surfaces?
     default: false
-    why:
-      it says how the agent launched, already shows in the raw prompt, and pages are
-      public
+    why: it says how the agent launched, already shows in the raw prompt, and pages
+      are public
     answer: false
   search_scope:
     ask: Which typed field values should `sase bead search` match?
     choices:
       prose: Every value except sase_block and *_digest keys, for all task types
-      everything: Recipes and hex digests match too, so short queries return more noise
+      everything: Recipes and hex digests match too, so short queries return more
+        noise
     default: prose
     why: it closes the search gap for every task type without adding noise
     answer: prose
   mirror_notes_heading:
-    ask:
-      Should this epic also drop the redundant Notes drawer heading from the task
+    ask: Should this epic also drop the redundant Notes drawer heading from the task
       mirror?
     default: false
     why: it is cosmetic, and changing mirror text invalidates recorded mirror digests
     answer: false
 phases:
-  - id: core-sections
-    title: Add section fields, field search and the mobile wire to sase-core
-    size: medium
-    depends_on: []
-    description:
-      "core-sections: in sase-core, add the section field role, the quoted_data flag,
-      the render_task_type_sections binding, task_type_fields search with snippets, and
-      the mobile bead wire fields."
-  - id: cli-and-agents
-    title: Render sections in the bead CLI, agent reads and swarm briefs
-    size: medium
-    depends_on:
-      - core-sections
-    description:
-      "cli-and-agents: in sase, ratchet the core pin, add the shared section adapter,
-      and render sections in show, read, JSON, search, swarm briefs, completion
-      summaries and run protection."
-  - id: bead-lane
-    title: Lead the Agents BEAD lane with the task and fold the rules
-    size: medium
-    depends_on:
-      - cli-and-agents
-    description:
-      "bead-lane: in sase, show promoted sections above Description in the Agents BEAD
-      lane with an accent rail, a digest cap and a folded Description, then update
-      goldens and docs."
-  - id: detail-surfaces
-    title: Show sections in bead detail, modals, pages, gates and mobile
-    size: medium
-    depends_on:
-      - cli-and-agents
-    description:
-      "detail-surfaces: in sase, render promoted sections above Description in the
-      Artifacts detail, preview and editor modals, issue seeding, bead pages, gate
-      previews, TUI filter and mobile helper."
-  - id: telegram-sections
-    title: Parse bead sections safely in the Telegram bead command
-    size: small
-    depends_on: []
-    description:
-      "telegram-sections: in sase-telegram, recognize section headers only at column 0,
-      keep the indented CHILDREN subsections working, and preserve blank lines inside
-      free-text sections."
-  - id: bob-writer
-    title: Store the Obsidian task in its own field from sase-bob
-    size: medium
-    depends_on:
-      - cli-and-agents
-      - bead-lane
-      - detail-surfaces
-      - telegram-sections
-    description:
-      "bob-writer: in sase-bob, write bob_task and requested_changes behind a host
-      capability probe, trim the description to worker rules, extend the privacy scan,
-      and prove the round trip end to end."
+- id: core-sections
+  title: Add section fields, field search and the mobile wire to sase-core
+  size: medium
+  depends_on: []
+  description: 'core-sections: in sase-core, add the section field role, the quoted_data
+    flag, the render_task_type_sections binding, task_type_fields search with snippets,
+    and the mobile bead wire fields.'
+- id: cli-and-agents
+  title: Render sections in the bead CLI, agent reads and swarm briefs
+  size: medium
+  depends_on:
+  - core-sections
+  description: 'cli-and-agents: in sase, ratchet the core pin, add the shared section
+    adapter, and render sections in show, read, JSON, search, swarm briefs, completion
+    summaries and run protection.'
+- id: bead-lane
+  title: Lead the Agents BEAD lane with the task and fold the rules
+  size: medium
+  depends_on:
+  - cli-and-agents
+  description: 'bead-lane: in sase, show promoted sections above Description in the
+    Agents BEAD lane with an accent rail, a digest cap and a folded Description, then
+    update goldens and docs.'
+- id: detail-surfaces
+  title: Show sections in bead detail, modals, pages, gates and mobile
+  size: medium
+  depends_on:
+  - cli-and-agents
+  description: 'detail-surfaces: in sase, render promoted sections above Description
+    in the Artifacts detail, preview and editor modals, issue seeding, bead pages,
+    gate previews, TUI filter and mobile helper.'
+- id: telegram-sections
+  title: Parse bead sections safely in the Telegram bead command
+  size: small
+  depends_on: []
+  description: 'telegram-sections: in sase-telegram, recognize section headers only
+    at column 0, keep the indented CHILDREN subsections working, and preserve blank
+    lines inside free-text sections.'
+- id: bob-writer
+  title: Store the Obsidian task in its own field from sase-bob
+  size: medium
+  depends_on:
+  - cli-and-agents
+  - bead-lane
+  - detail-surfaces
+  - telegram-sections
+  description: 'bob-writer: in sase-bob, write bob_task and requested_changes behind
+    a host capability probe, trim the description to worker rules, extend the privacy
+    scan, and prove the round trip end to end.'
 proposed_by: bbugyi200.apollo.research.a0.plan
 proposed_with: claude/opus
 decided_by: reviewer
 decided_via: tui
 create_time: 2026-12-21 15:41:05
 status: wip
+bead_id: sase-229
 ---
 
-- **PROMPT:**
-  [prompts/202612/bob_task_section.md](https://github.com/sase-org/sase--agents/blob/main/prompts/202612/bob_task_section.md)
+- **PROMPT:** [prompts/202612/bob_task_section.md](https://github.com/sase-org/sase--agents/blob/main/prompts/202612/bob_task_section.md)
+- **BEAD:** [sase-229](https://github.com/sase-org/sase--beads/blob/main/pages/sase-229/README.md)
 
 <!-- sase:links:start -->
 
