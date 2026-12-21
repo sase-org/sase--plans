@@ -1,50 +1,43 @@
 ---
 tier: epic
 title: Start a SASE recipe with %S in Bob Mac Capture
-goal:
-  Turn %S into a ready-to-type indented recipe in one undoable edit, with clear
+goal: Turn %S into a ready-to-type indented recipe in one undoable edit, with clear
   directive hints and highlighting from the first distinctive letter through preview.
 parent_bead: sase-220
 phases:
-  - id: recipe
-    title: Recognize indented recipe text throughout Bob capture
-    depends_on: []
-    size: medium
-    description:
-      "recipe: implement and document the indented %sase: form, marker and payload
-      spans, isolation, and preview-to-write parity in bob-cli."
-  - id: assist
-    title: Teach the shortcut in Bob's directive menu
-    depends_on:
-      - recipe
-    size: medium
-    description:
-      "assist: check the caret and task context before expanding %S in bob-cli. Add
-      directive suggestions, preserve lowercase scheduling and test the JSON responses."
-  - id: panel
-    title: Make recipe entry feel native in Capture
-    depends_on:
-      - recipe
-      - assist
-    size: medium
-    description:
-      "panel: wire the native edit, continued indentation, preload, menu hints, and
-      marker styling in bob-mac-capture. Verify with real Bob fixtures, hosted tests and
-      macOS CI."
+- id: recipe
+  title: Recognize indented recipe text throughout Bob capture
+  depends_on: []
+  size: medium
+  description: 'recipe: implement and document the indented %sase: form, marker and
+    payload spans, isolation, and preview-to-write parity in bob-cli.'
+- id: assist
+  title: Teach the shortcut in Bob's directive menu
+  depends_on:
+  - recipe
+  size: medium
+  description: 'assist: check the caret and task context before expanding %S in bob-cli.
+    Add directive suggestions, preserve lowercase scheduling and test the JSON responses.'
+- id: panel
+  title: Make recipe entry feel native in Capture
+  depends_on:
+  - recipe
+  - assist
+  size: medium
+  description: 'panel: wire the native edit, continued indentation, preload, menu
+    hints, and marker styling in bob-mac-capture. Verify with real Bob fixtures, hosted
+    tests and macOS CI.'
 decisions:
   saved_text:
-    ask:
-      Should %S also fill in the saved recipe when a matching preview is already
+    ask: Should %S also fill in the saved recipe when a matching preview is already
       available?
     choices:
       blank: Always start empty. Tab or ⇧⌘E explicitly loads the saved text.
-      fill:
-        Include the matching saved text in the same edit. Start empty when no verified
-        preview is ready.
+      fill: Include the matching saved text in the same edit. Start empty when no
+        verified preview is ready.
     default: blank
-    why:
-      The requested keystroke always gives the same blank line and caret, regardless of
-      preview timing.
+    why: The requested keystroke always gives the same blank line and caret, regardless
+      of preview timing.
     answer: fill
 proposed_by: bbugyi200.athena.sase-220
 proposed_with: codex/gpt-6.3-astra
@@ -52,10 +45,11 @@ decided_by: reviewer
 decided_via: tui
 create_time: 2026-12-21 12:11:49
 status: wip
+bead_id: sase-220.1
 ---
 
-- **PROMPT:**
-  [prompts/202612/capture_sase_shortcut.md](https://github.com/sase-org/sase--agents/blob/main/prompts/202612/capture_sase_shortcut.md)
+- **PROMPT:** [prompts/202612/capture_sase_shortcut.md](https://github.com/sase-org/sase--agents/blob/main/prompts/202612/capture_sase_shortcut.md)
+- **BEAD:** [sase-220.1](https://github.com/sase-org/sase--beads/blob/main/pages/sase-220/sase-220.1.md)
 
 # Start a SASE recipe with %S
 
