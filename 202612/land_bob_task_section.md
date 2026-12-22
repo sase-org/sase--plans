@@ -2,14 +2,12 @@
 tier: tale
 size: small
 title: Finish landing the Bob Task section epic
-goal:
-  The section output of the bead CLI is covered by tests and described correctly, and
-  epic sase-229 is closed.
+goal: The section output of the bead CLI is covered by tests and described correctly,
+  and epic sase-229 is closed.
 proposed_by: bbugyi200.apollo.sase-229.land
 proposed_with: claude/opus
 bead: sase-229
-create_time: 2026-12-22 01:04:52
-status: wip
+status: done
 ---
 
 - **PARENT:**
