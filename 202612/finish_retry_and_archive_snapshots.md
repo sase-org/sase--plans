@@ -1,8 +1,9 @@
 ---
 tier: tale
 title: Finish the retry and Archive screenshots and land sase-21t
-goal: Capture a settled retry session and the updated Archive help, verify both locally
-  and close sase-21t with its plan marked done.
+goal:
+  Capture a settled retry session and the updated Archive help, verify both locally and
+  close sase-21t with its plan marked done.
 size: small
 proposed_by: bbugyi200.athena.sase-21t.land
 proposed_with: codex/gpt-6.3-astra
@@ -14,6 +15,11 @@ status: done
   [202612/repair_master_ci_and_answer_qualification_gate.md](https://github.com/sase-org/sase--plans/blob/main/202612/repair_master_ci_and_answer_qualification_gate.md)
 - **BEAD:**
   [sase-21t](https://github.com/sase-org/sase--beads/blob/main/pages/sase-21t/README.md)
+- **AGENTS:**
+  - [bbugyi200.athena.sase-21t.land](https://github.com/sase-org/sase--agents/blob/main/sessions/bbugyi200.athena.sase-21t.land.md)
+- **COMMITS:**
+  - [5a8ff17](https://github.com/sase-org/sase--plans/commit/5a8ff17007c2104314fe104f686ddb6ebb63fab5)
+    — docs(plans): mark the sase-21t master CI repair plan done
 
 # Finish the retry and Archive screenshots and land sase-21t
 
