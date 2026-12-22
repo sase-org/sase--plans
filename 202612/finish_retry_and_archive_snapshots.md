@@ -1,15 +1,13 @@
 ---
 tier: tale
 title: Finish the retry and Archive screenshots and land sase-21t
-goal:
-  Capture a settled retry session and the updated Archive help, verify both locally and
-  close sase-21t with its plan marked done.
+goal: Capture a settled retry session and the updated Archive help, verify both locally
+  and close sase-21t with its plan marked done.
 size: small
 proposed_by: bbugyi200.athena.sase-21t.land
 proposed_with: codex/gpt-6.3-astra
 bead: sase-21t
-create_time: 2026-12-22 12:49:46
-status: wip
+status: done
 ---
 
 - **PARENT:**
