@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "no_plan_result",
+      "kind": "choice",
+      "ask": "When the report recommends not building, should the planner's return count as delivered work?",
+      "why": "The research was delivered and \"don't build\" is an answer worth reviewing",
+      "choices": [
+        {
+          "key": "done",
+          "label": "The card lands in Review and cites the report"
+        },
+        {
+          "key": "declined",
+          "label": "The card lands in Declined with the report's reason"
+        }
+      ],
+      "default": "done",
+      "effective_default": "done",
+      "requested_verified": false
+    }
+  ]
+}
