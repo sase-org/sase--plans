@@ -2,8 +2,9 @@
 tier: tale
 size: small
 title: Finish landing the Bob Task section epic
-goal: The section output of the bead CLI is covered by tests and described correctly,
-  and epic sase-229 is closed.
+goal:
+  The section output of the bead CLI is covered by tests and described correctly, and
+  epic sase-229 is closed.
 proposed_by: bbugyi200.apollo.sase-229.land
 proposed_with: claude/opus
 bead: sase-229
@@ -14,6 +15,11 @@ status: done
   [202612/bob_task_section.md](https://github.com/sase-org/sase--plans/blob/main/202612/bob_task_section.md)
 - **BEAD:**
   [sase-229](https://github.com/sase-org/sase--beads/blob/main/pages/sase-229/README.md)
+- **AGENTS:**
+  - [bbugyi200.apollo.sase-229.land](https://github.com/sase-org/sase--agents/blob/main/sessions/bbugyi200.apollo.sase-229.land.md)
+- **COMMITS:**
+  - [1dc37ff](https://github.com/sase-org/sase--plans/commit/1dc37ffb5bdf65e17969b3fe56449ce371964a85)
+    — docs(plans): mark the bob_task_section epic plan done
 
 # Finish landing the Bob Task section epic
 
