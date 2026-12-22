@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "failed_over_running",
+      "kind": "choice",
+      "ask": "Should a failed member also win over a running one when no member is stopped?",
+      "why": "You asked for running-before-failed in November, and this task only adds stopped",
+      "choices": [
+        {
+          "key": "running_first",
+          "label": "Keep running first and only jump to failures when nothing is in flight"
+        },
+        {
+          "key": "failed_first",
+          "label": "Always jump to failures first, even with work in flight"
+        }
+      ],
+      "default": "running_first",
+      "effective_default": "running_first",
+      "requested_verified": false
+    }
+  ]
+}
