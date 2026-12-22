@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "header_word",
+      "kind": "choice",
+      "ask": "Should the new header count read \"monitoring\" instead of the task's literal \"monitors\"?",
+      "why": "The number counts agents, not monitor turns, and it matches the group banner.",
+      "choices": [
+        {
+          "key": "monitoring",
+          "label": "Header reads \"3 running \u00b7 8 monitoring\", the same word as the Monitoring group"
+        },
+        {
+          "key": "monitors",
+          "label": "Header reads \"3 running \u00b7 8 monitors\"; group banners still say \"monitoring\""
+        }
+      ],
+      "default": "monitoring",
+      "effective_default": "monitoring",
+      "requested_verified": false
+    }
+  ]
+}
