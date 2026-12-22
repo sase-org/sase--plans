@@ -99,7 +99,7 @@ proposed_with: claude/opus
 decided_by: reviewer
 decided_via: tui
 create_time: 2026-12-21 15:41:05
-status: wip
+status: done
 bead_id: sase-229
 ---
 
