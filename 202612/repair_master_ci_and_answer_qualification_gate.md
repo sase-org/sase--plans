@@ -54,7 +54,7 @@ proposed_with: codex/gpt-6.3-astra
 decided_by: reviewer
 decided_via: tui
 create_time: 2026-12-20 16:49:43
-status: wip
+status: done
 bead_id: sase-21t
 ---
 
