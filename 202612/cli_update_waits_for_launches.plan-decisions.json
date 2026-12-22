@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "cli_wait",
+      "kind": "choice",
+      "ask": "Should `sase update` wait for a running launch instead of giving up at once?",
+      "why": "Epic launches hold the lock for 4 to 7 minutes, so giving up at once still breaks your && chain",
+      "choices": [
+        {
+          "key": "ten_minutes",
+          "label": "It waits up to 10 minutes, showing what it waits for; Ctrl-C stops it with nothing changed"
+        },
+        {
+          "key": "fail_fast",
+          "label": "It still gives up at once and exits 1; only the message and the panel improve"
+        }
+      ],
+      "default": "ten_minutes",
+      "effective_default": "ten_minutes",
+      "requested_verified": false
+    }
+  ]
+}
