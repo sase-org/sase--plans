@@ -1,24 +1,24 @@
 ---
 tier: epic
 title: Usage Trend charts that show what is left and whether it lasts
-goal:
-  "`sase stats usage` and Admin Center → Statistics → Usage draw each allowance as a
-  wide chart of what is left over time, continued as a forecast to its next reset, and
-  no chart is ever cropped at any supported width."
+goal: '`sase stats usage` and Admin Center → Statistics → Usage draw each allowance
+  as a wide chart of what is left over time, continued as a forecast to its next reset,
+  and no chart is ever cropped at any supported width.'
 decisions:
   chart_level:
     ask: Should the charts draw the allowance as % left or % used?
     choices:
       left: Matches every number beside the chart, and running out falls to the floor
-      used:
-        Keeps today's direction, and the tallest shape is the plan closest to its limit
+      used: Keeps today's direction, and the tallest shape is the plan closest to
+        its limit
     default: left
     why: The labels, lows, and verdicts all already say "left"
     answer: left
   cards_below:
     ask: Should the four summary cards move below the charts?
     default: true
-    why: About three full charts then fit at 120x40 before scrolling, up from under two
+    why: About three full charts then fit at 120x40 before scrolling, up from under
+      two
     answer: true
   burn_strip:
     ask: Should the Drilldown also get a "when did I burn it?" strip?
@@ -36,54 +36,48 @@ decisions:
     why: Red then keeps one meaning, which is empty or running out
     answer: false
 phases:
-  - id: false-reset
-    title: Ignore readings the provider takes back
-    depends_on: []
-    size: medium
-    description:
-      "false-reset: in sase-core, drop short-lived readings whose reset time moves
-      forward and then returns, so they no longer count as resets or burn (fixes
-      sase-23c)."
-  - id: overview
-    title: Forecast charts in the Overview
-    depends_on: []
-    size: medium
-    description:
-      "overview: build the shared time axis and allowance chart, and rebuild the
-      Overview table around them for the CLI and the Admin Center."
-  - id: drilldown
-    title: Large forecast chart and period bars in the Drilldown
-    depends_on:
-      - overview
-    size: medium
-    description:
-      "drilldown: replace the hero chart with the large forecast chart, turn the reset
-      ledger into period bars, and fix the Samples column."
-  - id: report
-    title: Markdown report, shared window selection, and docs
-    depends_on:
-      - drilldown
-    size: small
-    description:
-      "report: switch the Markdown report to the chosen level, share one window
-      selection helper across renderers, and update the reference docs."
-  - id: burn-bins
-    title: Burn per time bucket in the core
-    depends_on:
-      - false-reset
-    size: medium
-    description:
-      "burn-bins: in sase-core, add burn per bucket to the usage bins so that the
-      buckets add up to the range total."
-  - id: burn-strip
-    title: Burn strip in the Drilldown
-    depends_on:
-      - report
-      - burn-bins
-    size: small
-    description:
-      "burn-strip: move sase's core pin past the new field and draw burn per column
-      under the Drilldown chart."
+- id: false-reset
+  title: Ignore readings the provider takes back
+  depends_on: []
+  size: medium
+  description: 'false-reset: in sase-core, drop short-lived readings whose reset time
+    moves forward and then returns, so they no longer count as resets or burn (fixes
+    sase-23c).'
+- id: overview
+  title: Forecast charts in the Overview
+  depends_on: []
+  size: medium
+  description: 'overview: build the shared time axis and allowance chart, and rebuild
+    the Overview table around them for the CLI and the Admin Center.'
+- id: drilldown
+  title: Large forecast chart and period bars in the Drilldown
+  depends_on:
+  - overview
+  size: medium
+  description: 'drilldown: replace the hero chart with the large forecast chart, turn
+    the reset ledger into period bars, and fix the Samples column.'
+- id: report
+  title: Markdown report, shared window selection, and docs
+  depends_on:
+  - drilldown
+  size: small
+  description: 'report: switch the Markdown report to the chosen level, share one
+    window selection helper across renderers, and update the reference docs.'
+- id: burn-bins
+  title: Burn per time bucket in the core
+  depends_on:
+  - false-reset
+  size: medium
+  description: 'burn-bins: in sase-core, add burn per bucket to the usage bins so
+    that the buckets add up to the range total.'
+- id: burn-strip
+  title: Burn strip in the Drilldown
+  depends_on:
+  - report
+  - burn-bins
+  size: small
+  description: 'burn-strip: move sase''s core pin past the new field and draw burn
+    per column under the Drilldown chart.'
 proposed_by: bbugyi200.athena.research.sase-23k.plan
 proposed_with: claude/opus
 parent_bead: sase-23k
@@ -91,10 +85,11 @@ decided_by: reviewer
 decided_via: tui
 create_time: 2026-12-22 20:34:56
 status: wip
+bead_id: sase-23k.1
 ---
 
-- **PROMPT:**
-  [prompts/202612/usage_trend_forecast.md](https://github.com/sase-org/sase--agents/blob/main/prompts/202612/usage_trend_forecast.md)
+- **PROMPT:** [prompts/202612/usage_trend_forecast.md](https://github.com/sase-org/sase--agents/blob/main/prompts/202612/usage_trend_forecast.md)
+- **BEAD:** [sase-23k.1](https://github.com/sase-org/sase--beads/blob/main/pages/sase-23k/sase-23k.1.md)
 
 # Plan: Usage Trend charts that show what is left and whether it lasts
 
