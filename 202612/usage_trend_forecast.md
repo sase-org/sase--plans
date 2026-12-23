@@ -84,7 +84,7 @@ parent_bead: sase-23k
 decided_by: reviewer
 decided_via: tui
 create_time: 2026-12-22 20:34:56
-status: wip
+status: done
 bead_id: sase-23k.1
 ---
 
