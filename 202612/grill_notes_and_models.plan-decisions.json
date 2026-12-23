@@ -1,0 +1,81 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "approval_screen",
+      "kind": "choice",
+      "ask": "Should the coder also file a task bead to show grill_notes on the plan approval screen?",
+      "why": "No grill_notes exist yet, so nobody knows if they would change an approval.",
+      "choices": [
+        {
+          "key": "later",
+          "label": "Wait until a few real runs show the notes are worth reading"
+        },
+        {
+          "key": "file",
+          "label": "File a feature bead now; this plan still changes only the macro"
+        }
+      ],
+      "default": "later",
+      "effective_default": "later",
+      "requested_verified": false
+    },
+    {
+      "id": "handoff_names",
+      "kind": "choice",
+      "ask": "Should the macro tell agents to omit --name when they hand off?",
+      "why": "All five past runs chose \"review\", so a second reviewer would probably collide.",
+      "choices": [
+        {
+          "key": "omit",
+          "label": "Handoffs never collide, but reviewers get numbered names instead of \"review\""
+        },
+        {
+          "key": "allow",
+          "label": "Names are readable, but a reused one breaks the chain until sase-23n is fixed"
+        }
+      ],
+      "default": "omit",
+      "effective_default": "omit",
+      "requested_verified": false
+    },
+    {
+      "id": "model_limit",
+      "kind": "choice",
+      "ask": "Should the macro discourage more than two reviewers?",
+      "why": "You choose the models on each call, so the cost is already visible to you.",
+      "choices": [
+        {
+          "key": "none",
+          "label": "No limit is stated; the pipe chain limit is the only backstop"
+        },
+        {
+          "key": "hint",
+          "label": "The input description says two is a sensible maximum; nothing enforces it"
+        }
+      ],
+      "default": "none",
+      "effective_default": "none",
+      "requested_verified": false
+    },
+    {
+      "id": "engine_default",
+      "kind": "choice",
+      "ask": "Should the coder also file a bead to make sase turn a plain default into a list for repeatable inputs?",
+      "why": "Only this macro needs it today, and one line covers it.",
+      "choices": [
+        {
+          "key": "skip",
+          "label": "The macro keeps its one-line workaround"
+        },
+        {
+          "key": "file",
+          "label": "File a small bead; the macro keeps the workaround until that lands"
+        }
+      ],
+      "default": "skip",
+      "effective_default": "skip",
+      "requested_verified": false
+    }
+  ]
+}
