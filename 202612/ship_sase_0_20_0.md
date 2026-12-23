@@ -1,69 +1,65 @@
 ---
 tier: epic
 title: Repair master CI, settle the CI REPAIRS gate, and get sase 0.20.0 onto PyPI
-goal: "Master Gate is green on a commit holding the CI repairs, the CI REPAIRS gate is
-  answered with that evidence, the existing release phases publish sase 0.20.0 to PyPI
-  with Bryan's separate merge approval, and sase-23j closes only on that public proof.
+goal: 'Master Gate is green on a commit holding the CI repairs, the CI REPAIRS gate
+  is answered with that evidence, the existing release phases publish sase 0.20.0
+  to PyPI with Bryan''s separate merge approval, and sase-23j closes only on that
+  public proof.
 
-  "
+  '
 decisions:
   quiet_window:
-    ask:
-      How should landings be kept off sase master while PR 327 is rehearsed and merged?
+    ask: How should landings be kept off sase master while PR 327 is rehearsed and
+      merged?
     choices:
-      hold_all:
-        Pause pending and new sase work on athena, including yours, except the release
-        clan
-      splits_only:
-        Pause only sase scheduler agents on athena and risk restarting the 90-minute
-        rehearsal
+      hold_all: Pause pending and new sase work on athena, including yours, except
+        the release clan
+      splits_only: Pause only sase scheduler agents on athena and risk restarting
+        the 90-minute rehearsal
       natural_gap: Leave launches alone and retry if master moves during the rehearsal
     default: hold_all
     why: It covers the most landings, expires on its own and changes no config
     answer: natural_gap
   live_ticks:
-    ask:
-      Should the publish phase dispatch live steward ticks after you approve the merge?
+    ask: Should the publish phase dispatch live steward ticks after you approve the
+      merge?
     default: true
     why: The tag and release can each wait hours for a scheduled tick
     answer: true
 phases:
-  - id: green-master
-    title: Land the CI repairs and prove them locally
-    depends_on: []
-    size: medium
-    description:
-      "green-master: take finalizer execution off the TUI startup path, fix the Python
-      3.12 worker crash and the config-token test race, recheck the two Statistics
-      goldens, and land it as one release-visible fix commit."
-  - id: answer-repairs-gate
-    title: Prove the landed commit and answer the CI REPAIRS gate
-    depends_on:
-      - green-master
-    size: small
-    expect_commit: false
-    description:
-      "answer-repairs-gate: require a green Master Gate, start Full CI, close sase-23d
-      and sase-1vf, hand the window rules to the release phases, and answer recheck. No
-      commit is expected because it only verifies CI and updates beads and one gate."
-  - id: carry-release
-    title: Keep the window quiet and confirm the publication
-    depends_on:
-      - answer-repairs-gate
-    size: medium
-    expect_commit: false
-    description:
-      "carry-release: coordinate the chosen pause across qualification and publication,
-      undo it and record independent PyPI proof on sase-23j. No commit is expected
-      because this phase only coordinates and verifies."
-  - id: core-timing-test
-    title: Make the sase-core revalidate timing test robust
-    depends_on:
-      - carry-release
-    size: small
-    description:
-      "core-timing-test: compare best-of-several warm and cold samples in the sase-1vv
-      test after 0.20.0 is public, keeping every existing assertion."
+- id: green-master
+  title: Land the CI repairs and prove them locally
+  depends_on: []
+  size: medium
+  description: 'green-master: take finalizer execution off the TUI startup path, fix
+    the Python 3.12 worker crash and the config-token test race, recheck the two Statistics
+    goldens, and land it as one release-visible fix commit.'
+- id: answer-repairs-gate
+  title: Prove the landed commit and answer the CI REPAIRS gate
+  depends_on:
+  - green-master
+  size: small
+  expect_commit: false
+  description: 'answer-repairs-gate: require a green Master Gate, start Full CI, close
+    sase-23d and sase-1vf, hand the window rules to the release phases, and answer
+    recheck. No commit is expected because it only verifies CI and updates beads and
+    one gate.'
+- id: carry-release
+  title: Keep the window quiet and confirm the publication
+  depends_on:
+  - answer-repairs-gate
+  size: medium
+  expect_commit: false
+  description: 'carry-release: coordinate the chosen pause across qualification and
+    publication, undo it and record independent PyPI proof on sase-23j. No commit
+    is expected because this phase only coordinates and verifies.'
+- id: core-timing-test
+  title: Make the sase-core revalidate timing test robust
+  depends_on:
+  - carry-release
+  size: small
+  description: 'core-timing-test: compare best-of-several warm and cold samples in
+    the sase-1vv test after 0.20.0 is public, keeping every existing assertion.'
 proposed_by: bbugyi200.athena.sase-23j--review
 proposed_with: codex/gpt-6.3-astra
 parent_bead: sase-23j
@@ -71,10 +67,11 @@ decided_by: reviewer
 decided_via: tui
 create_time: 2026-12-22 20:28:10
 status: wip
+bead_id: sase-23j.1
 ---
 
-- **PROMPT:**
-  [prompts/202612/ship_sase_0_20_0.md](https://github.com/sase-org/sase--agents/blob/main/prompts/202612/ship_sase_0_20_0.md)
+- **PROMPT:** [prompts/202612/ship_sase_0_20_0.md](https://github.com/sase-org/sase--agents/blob/main/prompts/202612/ship_sase_0_20_0.md)
+- **BEAD:** [sase-23j.1](https://github.com/sase-org/sase--beads/blob/main/pages/sase-23j/sase-23j.1.md)
 
 # Ship sase 0.20.0 and settle the CI REPAIRS gate
 
