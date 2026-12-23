@@ -1,0 +1,129 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "clan_memory",
+      "kind": "toggle",
+      "ask": "Should the Agent Clan and Sase Node glossary terms cover the lone stopped member rule?",
+      "default": true,
+      "effective_default": true,
+      "memory": {
+        "selectors": [
+          "glossary:agent-clan",
+          "glossary:sase-node"
+        ]
+      },
+      "corrects": "except that a clan with exactly one running member (`STARTING` included) shows exactly that node's status",
+      "provenance": "correction",
+      "requested_verified": true,
+      "resolved": [
+        {
+          "selector": "glossary:agent-clan",
+          "kind": "web",
+          "scope": "project",
+          "path": "sase/memory/glossary.md",
+          "type": "web",
+          "exists": true,
+          "strands": [
+            "Agent Clan",
+            "Sase Agent",
+            "Clan Wave",
+            "Agent Hood",
+            "Sase Node",
+            "Agent Node",
+            "Sase Agent Session",
+            "Sase Turn",
+            "Agent Turn",
+            "Named Proc",
+            "Nav Item",
+            "Artifact",
+            "Sase Monitor",
+            "Gate Turn",
+            "Sase Workspace",
+            "Proc",
+            "Nav Section",
+            "Service Proc",
+            "Oneshot Service Proc",
+            "Routine",
+            "Job",
+            "Stitch",
+            "Patch",
+            "Artifact Reference",
+            "Goal",
+            "Artifact Markdown File",
+            "Sase Gate",
+            "Agent Tribe",
+            "Sase Service",
+            "Sase Scheduler",
+            "Required Plugin",
+            "Task Type"
+          ]
+        },
+        {
+          "selector": "glossary:agent-clan",
+          "kind": "web",
+          "scope": "project",
+          "path": "sase/memory/decisions.md",
+          "type": "web",
+          "exists": true,
+          "strands": [
+            "Goal Ledger"
+          ]
+        },
+        {
+          "selector": "glossary:sase-node",
+          "kind": "web",
+          "scope": "project",
+          "path": "sase/memory/glossary.md",
+          "type": "web",
+          "exists": true,
+          "strands": [
+            "Sase Node",
+            "Sase Agent",
+            "Agent Clan",
+            "Agent Node",
+            "Sase Turn",
+            "Named Proc",
+            "Nav Item",
+            "Artifact",
+            "Sase Agent Session",
+            "Agent Turn",
+            "Clan Wave",
+            "Agent Hood",
+            "Sase Monitor",
+            "Gate Turn",
+            "Proc",
+            "Nav Section",
+            "Service Proc",
+            "Oneshot Service Proc",
+            "Routine",
+            "Job",
+            "Stitch",
+            "Patch",
+            "Artifact Reference",
+            "Goal",
+            "Artifact Markdown File",
+            "Sase Workspace",
+            "Sase Gate",
+            "Agent Tribe",
+            "Sase Service",
+            "Sase Scheduler",
+            "Required Plugin",
+            "Task Type"
+          ]
+        },
+        {
+          "selector": "glossary:sase-node",
+          "kind": "web",
+          "scope": "project",
+          "path": "sase/memory/decisions.md",
+          "type": "web",
+          "exists": true,
+          "strands": [
+            "Goal Ledger"
+          ]
+        }
+      ]
+    }
+  ]
+}
