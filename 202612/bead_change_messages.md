@@ -1,28 +1,27 @@
 ---
 tier: epic
 title: Talk to a running agent through its bead
-goal: "When someone changes a bead, the agent working on it finds out at its next sase
-  command, must read the change before it can finish, and can have its running monitor
-  stopped on request so it starts again with the note.
+goal: 'When someone changes a bead, the agent working on it finds out at its next
+  sase command, must read the change before it can finish, and can have its running
+  monitor stopped on request so it starts again with the note.
 
-  "
+  '
 decisions:
   obsidian_interrupt:
     ask: How should you interrupt a monitor from Obsidian?
     choices:
-      card_button:
-        Nothing in this epic; a later bead-card button runs `sase bead note -i`
-      text_marker:
-        Also treat a new note whose first line is `INTERRUPT:` as an interrupt
+      card_button: Nothing in this epic; a later bead-card button runs `sase bead
+        note -i`
+      text_marker: Also treat a new note whose first line is `INTERRUPT:` as an interrupt
     default: card_button
     why: Pasted or synced text should not be able to kill a process.
     answer: card_button
   enforcement:
-    ask:
-      What should happen at first when an agent still ignores a change after its one
-      retry?
+    ask: What should happen at first when an agent still ignores a change after its
+      one retry?
     choices:
-      observe: Log it and let the run finish; you turn on failing after a week of logs
+      observe: Log it and let the run finish; you turn on failing after a week of
+        logs
       enforce: Fail the run, hold its work and keep the bead open from day one
     default: observe
     why: A wrong failure holds good work, and nobody has measured false alarms yet.
@@ -38,114 +37,103 @@ decisions:
     why: The reminder already says CANCELED, and Hijack stops agents today.
     answer: false
   decision_record:
-    ask:
-      Add a decision record that a running agent follows its live bead, not the launch
-      snapshot?
+    ask: Add a decision record that a running agent follows its live bead, not the
+      launch snapshot?
     memory:
-      - decisions
+    - decisions
     default: false
     answer: true
 phases:
-  - id: events
-    title: Record who made each change and work out what is unread
-    size: medium
-    depends_on: []
-    description:
-      "events: in sase-core, add an optional origin to bead events and return the
-      unread, must-read changes for a set of seen event IDs."
-  - id: ledger
-    title: Store what each agent session has seen
-    size: medium
-    depends_on: []
-    description:
-      "ledger: in sase-core, add the per-bead signal file and per-session record with
-      locked, atomic updates and pruning."
-  - id: wiring
-    title: Track changes and reads in every bead command
-    size: medium
-    depends_on:
-      - events
-      - ledger
-    description:
-      "wiring: stamp origins, publish signals, seed and inherit session records, record
-      reads, and show what changed in sase bead read."
-  - id: reminder
-    title: Remind the agent at its next sase command
-    size: medium
-    depends_on:
-      - wiring
-    description:
-      "reminder: print the change notice after any sase command, in monitor follow-ups,
-      and teach it in the worker prompts."
-  - id: gates
-    title: Refuse to finish while changes are unread
-    size: medium
-    depends_on:
-      - wiring
-    description:
-      "gates: refuse close, declare, monitor and plan commands until changes are read,
-      and stop prepared completions from skipping them."
-  - id: status
-    title: Tell the author whether the change was seen
-    size: medium
-    depends_on:
-      - reminder
-    description:
-      "status: make edit replies say what happens next and show Saved, Shown, Read or
-      Too late on the bead in the CLI and TUI."
-  - id: recovery
-    title: Give an agent one retry, then log or fail the run
-    size: medium
-    depends_on:
-      - gates
-    description:
-      "recovery: add the single bead-change recovery turn, the finishing cutoff, and the
-      observe and enforce outcomes."
-  - id: hook
-    title: Remind Claude agents after any tool call
-    size: small
-    depends_on:
-      - reminder
-    description:
-      "hook: add a PostToolUse hook that shows the same notice to root Claude agents
-      between sase commands."
-  - id: interrupt
-    title: Stop a monitor and restart its agent with the note
-    size: medium
-    depends_on:
-      - reminder
-      - recovery
-    description:
-      "interrupt: add sase bead note -i, a durable interrupt request, a confirmed kill,
-      and exactly one follow-up."
-  - id: interrupt_tui
-    title: Interrupt from the Add note dialog
-    size: small
-    depends_on:
-      - status
-      - interrupt
-    description:
-      "interrupt_tui: add the stop-the-monitor checkbox and the INTERRUPTED label to the
-      TUI."
-  - id: prove
-    title: Prove the whole flow and document it
-    size: medium
-    depends_on:
-      - hook
-      - interrupt_tui
-    description:
-      "prove: run the end-to-end and race tests against real processes, check the
-      reminder's cost, and update the docs."
+- id: events
+  title: Record who made each change and work out what is unread
+  size: medium
+  depends_on: []
+  description: 'events: in sase-core, add an optional origin to bead events and return
+    the unread, must-read changes for a set of seen event IDs.'
+- id: ledger
+  title: Store what each agent session has seen
+  size: medium
+  depends_on: []
+  description: 'ledger: in sase-core, add the per-bead signal file and per-session
+    record with locked, atomic updates and pruning.'
+- id: wiring
+  title: Track changes and reads in every bead command
+  size: medium
+  depends_on:
+  - events
+  - ledger
+  description: 'wiring: stamp origins, publish signals, seed and inherit session records,
+    record reads, and show what changed in sase bead read.'
+- id: reminder
+  title: Remind the agent at its next sase command
+  size: medium
+  depends_on:
+  - wiring
+  description: 'reminder: print the change notice after any sase command, in monitor
+    follow-ups, and teach it in the worker prompts.'
+- id: gates
+  title: Refuse to finish while changes are unread
+  size: medium
+  depends_on:
+  - wiring
+  description: 'gates: refuse close, declare, monitor and plan commands until changes
+    are read, and stop prepared completions from skipping them.'
+- id: status
+  title: Tell the author whether the change was seen
+  size: medium
+  depends_on:
+  - reminder
+  description: 'status: make edit replies say what happens next and show Saved, Shown,
+    Read or Too late on the bead in the CLI and TUI.'
+- id: recovery
+  title: Give an agent one retry, then log or fail the run
+  size: medium
+  depends_on:
+  - gates
+  description: 'recovery: add the single bead-change recovery turn, the finishing
+    cutoff, and the observe and enforce outcomes.'
+- id: hook
+  title: Remind Claude agents after any tool call
+  size: small
+  depends_on:
+  - reminder
+  description: 'hook: add a PostToolUse hook that shows the same notice to root Claude
+    agents between sase commands.'
+- id: interrupt
+  title: Stop a monitor and restart its agent with the note
+  size: medium
+  depends_on:
+  - reminder
+  - recovery
+  description: 'interrupt: add sase bead note -i, a durable interrupt request, a confirmed
+    kill, and exactly one follow-up.'
+- id: interrupt_tui
+  title: Interrupt from the Add note dialog
+  size: small
+  depends_on:
+  - status
+  - interrupt
+  description: 'interrupt_tui: add the stop-the-monitor checkbox and the INTERRUPTED
+    label to the TUI.'
+- id: prove
+  title: Prove the whole flow and document it
+  size: medium
+  depends_on:
+  - hook
+  - interrupt_tui
+  description: 'prove: run the end-to-end and race tests against real processes, check
+    the reminder''s cost, and update the docs.'
 proposed_by: bbugyi200.athena.research.sase-23i.plan
 proposed_with: claude/opus
 decided_by: reviewer
 decided_via: tui
 create_time: 2026-12-22 19:12:32
 status: wip
+bead_id: sase-23l
 ---
 
-- **PROMPT:**
-  [prompts/202612/bead_change_messages.md](https://github.com/sase-org/sase--agents/blob/main/prompts/202612/bead_change_messages.md)
+- **PROMPT:** [prompts/202612/bead_change_messages.md](https://github.com/sase-org/sase--agents/blob/main/prompts/202612/bead_change_messages.md)
+- **BEAD:** [sase-23l](https://github.com/sase-org/sase--beads/blob/main/pages/sase-23l/README.md)
 
 <!-- sase:links:start -->
 
