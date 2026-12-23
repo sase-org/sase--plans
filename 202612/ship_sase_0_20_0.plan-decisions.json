@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "quiet_window",
+      "kind": "choice",
+      "ask": "How should landings be kept off sase master while PR 327 is rehearsed and merged?",
+      "why": "It covers the most landings, expires on its own and changes no config",
+      "choices": [
+        {
+          "key": "hold_all",
+          "label": "Pause pending and new sase work on athena, including yours, except the release clan"
+        },
+        {
+          "key": "splits_only",
+          "label": "Pause only sase scheduler agents on athena and risk restarting the 90-minute rehearsal"
+        },
+        {
+          "key": "natural_gap",
+          "label": "Leave launches alone and retry if master moves during the rehearsal"
+        }
+      ],
+      "default": "hold_all",
+      "effective_default": "hold_all",
+      "requested_verified": false
+    },
+    {
+      "id": "live_ticks",
+      "kind": "toggle",
+      "ask": "Should the publish phase dispatch live steward ticks after you approve the merge?",
+      "why": "The tag and release can each wait hours for a scheduled tick",
+      "default": true,
+      "effective_default": true,
+      "requested_verified": false
+    }
+  ]
+}
