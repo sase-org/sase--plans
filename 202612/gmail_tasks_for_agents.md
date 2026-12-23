@@ -1,31 +1,32 @@
 ---
 tier: epic
 title: Let agents work Bob's Gmail Tasks
-goal: "Bryan can tag a Gmail Task for an agent in a private project, the agent can read
-  the email and return prepared work, and accepting that work leaves the email task
-  open.
+goal: 'Bryan can tag a Gmail Task for an agent in a private project, the agent can
+  read the email and return prepared work, and accepting that work leaves the email
+  task open.
 
-  "
+  '
 decisions:
   accept_email_task:
     ask: What should Accept do with an email task that is still open?
     choices:
-      leave_open:
-        Accept settles only the agent run; you reply and close the task yourself
-      close_task: Accept also closes the task, after the Mail Close Card confirms it
+      leave_open: Accept settles only the agent run; you reply and close the task
+        yourself
+      close_task: Accept also closes the task, after the Mail Close Card confirms
+        it
     default: leave_open
-    why:
-      You usually still have to reply, and closing the last linked task stops the watch.
+    why: You usually still have to reply, and closing the last linked task stops the
+      watch.
     answer: leave_open
   proposed_reply:
     ask: Where should an agent put a reply it proposes?
     choices:
       response: In its final response, one link away from the agent note
-      gmail_draft: In its final response and as an unsent Gmail draft made through Bob
+      gmail_draft: In its final response and as an unsent Gmail draft made through
+        Bob
     default: response
-    why:
-      A draft writes to your mailbox, so an agent should make one only when the task
-      asks.
+    why: A draft writes to your mailbox, so an agent should make one only when the
+      task asks.
     answer: response
   blocked_connectors:
     ask: Which claude.ai connectors should SASE's Claude agents lose?
@@ -33,57 +34,50 @@ decisions:
       gmail: Only Gmail is blocked; Docs, Calendar, and Drive keep working
       all: Gmail, Docs, Calendar, and Drive are all blocked
     default: gmail
-    why:
-      Gmail is the one this work exposes to strangers' text; the others are a separate
+    why: Gmail is the one this work exposes to strangers' text; the others are a separate
       choice.
     answer: gmail
 phases:
-  - id: connector
-    title: Block the Gmail connector in SASE's Claude agents
-    depends_on: []
-    size: small
-    description:
-      "connector: In sase, add the claude.ai Gmail server to the Claude provider's
-      denied tools, with launch-argument tests and the provider doc."
-  - id: accept
-    title: Let Accept settle a run on an email task
-    depends_on: []
-    size: medium
-    description:
-      "accept: In bob-cli, make `bob agents accept` settle runs on open and Done Gmail
-      Tasks, and refuse when it would silently close an email subtask."
-  - id: mail-read
-    title: Report a task's email from bob
-    depends_on:
-      - accept
-    size: medium
-    description:
-      "mail-read: In bob-cli, fix the Gmail flag, add the opt-in `--mail` read to `bob
-      agents requests`, and ignore request tags inside link labels."
-  - id: worker
-    title: Give workers the email without copying it into beads
-    depends_on:
-      - mail-read
-    size: medium
-    description:
-      "worker: In sase-bob, add `sase bob mail`, the email rules and default brief, a
-      usable bead title, and redacted `#bob` prompts. Dispatch still refuses."
-  - id: allow
-    title: Replace the ban with a private-only rule
-    depends_on:
-      - worker
-    size: medium
-    description:
-      "allow: In sase-bob, replace the blanket Gmail refusals with a private-output rule
-      that fails closed, and prove the full loop in the test sandboxes."
-  - id: card
-    title: Say what Accept did on the Agent Card
-    depends_on:
-      - accept
-    size: small
-    description:
-      "card: In bob-plugins, label Accept correctly on email tasks and explain the two
-      new Accept results."
+- id: connector
+  title: Block the Gmail connector in SASE's Claude agents
+  depends_on: []
+  size: small
+  description: 'connector: In sase, add the claude.ai Gmail server to the Claude provider''s
+    denied tools, with launch-argument tests and the provider doc.'
+- id: accept
+  title: Let Accept settle a run on an email task
+  depends_on: []
+  size: medium
+  description: 'accept: In bob-cli, make `bob agents accept` settle runs on open and
+    Done Gmail Tasks, and refuse when it would silently close an email subtask.'
+- id: mail-read
+  title: Report a task's email from bob
+  depends_on:
+  - accept
+  size: medium
+  description: 'mail-read: In bob-cli, fix the Gmail flag, add the opt-in `--mail`
+    read to `bob agents requests`, and ignore request tags inside link labels.'
+- id: worker
+  title: Give workers the email without copying it into beads
+  depends_on:
+  - mail-read
+  size: medium
+  description: 'worker: In sase-bob, add `sase bob mail`, the email rules and default
+    brief, a usable bead title, and redacted `#bob` prompts. Dispatch still refuses.'
+- id: allow
+  title: Replace the ban with a private-only rule
+  depends_on:
+  - worker
+  size: medium
+  description: 'allow: In sase-bob, replace the blanket Gmail refusals with a private-output
+    rule that fails closed, and prove the full loop in the test sandboxes.'
+- id: card
+  title: Say what Accept did on the Agent Card
+  depends_on:
+  - accept
+  size: small
+  description: 'card: In bob-plugins, label Accept correctly on email tasks and explain
+    the two new Accept results.'
 proposed_by: bbugyi200.athena.research.sase-241.plan
 proposed_with: claude/opus
 parent_bead: sase-241
@@ -91,10 +85,11 @@ decided_by: reviewer
 decided_via: tui
 create_time: 2026-12-23 12:55:58
 status: wip
+bead_id: sase-241.1
 ---
 
-- **PROMPT:**
-  [prompts/202612/gmail_tasks_for_agents.md](https://github.com/sase-org/sase--agents/blob/main/prompts/202612/gmail_tasks_for_agents.md)
+- **PROMPT:** [prompts/202612/gmail_tasks_for_agents.md](https://github.com/sase-org/sase--agents/blob/main/prompts/202612/gmail_tasks_for_agents.md)
+- **BEAD:** [sase-241.1](https://github.com/sase-org/sase--beads/blob/main/pages/sase-241/sase-241.1.md)
 
 <!-- sase:links:start -->
 
