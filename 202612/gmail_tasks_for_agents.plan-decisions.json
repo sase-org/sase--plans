@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "accept_email_task",
+      "kind": "choice",
+      "ask": "What should Accept do with an email task that is still open?",
+      "why": "You usually still have to reply, and closing the last linked task stops the watch.",
+      "choices": [
+        {
+          "key": "leave_open",
+          "label": "Accept settles only the agent run; you reply and close the task yourself"
+        },
+        {
+          "key": "close_task",
+          "label": "Accept also closes the task, after the Mail Close Card confirms it"
+        }
+      ],
+      "default": "leave_open",
+      "effective_default": "leave_open",
+      "requested_verified": false
+    },
+    {
+      "id": "proposed_reply",
+      "kind": "choice",
+      "ask": "Where should an agent put a reply it proposes?",
+      "why": "A draft writes to your mailbox, so an agent should make one only when the task asks.",
+      "choices": [
+        {
+          "key": "response",
+          "label": "In its final response, one link away from the agent note"
+        },
+        {
+          "key": "gmail_draft",
+          "label": "In its final response and as an unsent Gmail draft made through Bob"
+        }
+      ],
+      "default": "response",
+      "effective_default": "response",
+      "requested_verified": false
+    },
+    {
+      "id": "blocked_connectors",
+      "kind": "choice",
+      "ask": "Which claude.ai connectors should SASE's Claude agents lose?",
+      "why": "Gmail is the one this work exposes to strangers' text; the others are a separate choice.",
+      "choices": [
+        {
+          "key": "gmail",
+          "label": "Only Gmail is blocked; Docs, Calendar, and Drive keep working"
+        },
+        {
+          "key": "all",
+          "label": "Gmail, Docs, Calendar, and Drive are all blocked"
+        }
+      ],
+      "default": "gmail",
+      "effective_default": "gmail",
+      "requested_verified": false
+    }
+  ]
+}
