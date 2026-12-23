@@ -1,0 +1,60 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "chart_level",
+      "kind": "choice",
+      "ask": "Should the charts draw the allowance as % left or % used?",
+      "why": "The labels, lows, and verdicts all already say \"left\"",
+      "choices": [
+        {
+          "key": "left",
+          "label": "Matches every number beside the chart, and running out falls to the floor"
+        },
+        {
+          "key": "used",
+          "label": "Keeps today's direction, and the tallest shape is the plan closest to its limit"
+        }
+      ],
+      "default": "left",
+      "effective_default": "left",
+      "requested_verified": false
+    },
+    {
+      "id": "cards_below",
+      "kind": "toggle",
+      "ask": "Should the four summary cards move below the charts?",
+      "why": "About three full charts then fit at 120x40 before scrolling, up from under two",
+      "default": true,
+      "effective_default": true,
+      "requested_verified": false
+    },
+    {
+      "id": "burn_strip",
+      "kind": "toggle",
+      "ask": "Should the Drilldown also get a \"when did I burn it?\" strip?",
+      "why": "It answers a question the main chart cannot, and it lands last",
+      "default": true,
+      "effective_default": true,
+      "requested_verified": false
+    },
+    {
+      "id": "rename_trend",
+      "kind": "toggle",
+      "ask": "Should the \"Trend\" column get a new name?",
+      "why": "The name still fits a chart of past and forecast",
+      "default": false,
+      "effective_default": false,
+      "requested_verified": false
+    },
+    {
+      "id": "threshold_colors",
+      "kind": "toggle",
+      "ask": "Should the warning thresholds also color the chart fill?",
+      "why": "Red then keeps one meaning, which is empty or running out",
+      "default": false,
+      "effective_default": false,
+      "requested_verified": false
+    }
+  ]
+}
