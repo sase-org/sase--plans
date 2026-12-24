@@ -1,8 +1,9 @@
 ---
 tier: tale
 title: Keep Agents-tab notes on the selected bead and finish the landing
-goal: A note can only reach the selected local assignment, and the key, footer and
-  palette agree on when it is available.
+goal:
+  A note can only reach the selected local assignment, and the key, footer and palette
+  agree on when it is available.
 size: medium
 proposed_by: bbugyi200.athena.sase-24c.1.land
 proposed_with: codex/gpt-6.3-astra
@@ -14,6 +15,11 @@ status: done
   [202612/agents_tab_bead_notes.md](https://github.com/sase-org/sase--plans/blob/main/202612/agents_tab_bead_notes.md)
 - **BEAD:**
   [sase-24c.1](https://github.com/sase-org/sase--beads/blob/main/pages/sase-24c/sase-24c.1.md)
+- **AGENTS:**
+  - [bbugyi200.athena.sase-24c.1.land](https://github.com/sase-org/sase--agents/blob/main/sessions/bbugyi200.athena.sase-24c.1.land.md)
+- **COMMITS:**
+  - [8168a06](https://github.com/sase-org/sase/commit/8168a066050df36eb9c625801e23812f8aac8eae)
+    — fix(ace): send an Agents-tab note only to the row's own bead
 
 # Finish Add note on the Agents tab
 
