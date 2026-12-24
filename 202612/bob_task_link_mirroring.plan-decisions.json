@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "public_titles",
+      "kind": "toggle",
+      "ask": "May a public bead show linked tasks that have no public bead of their own?",
+      "why": "Most bob beads are public, and each linked task must first pass the privacy rule",
+      "default": true,
+      "effective_default": true,
+      "requested_verified": false
+    },
+    {
+      "id": "snapshot_rule",
+      "kind": "choice",
+      "ask": "When should a linked task without a bead get its own file?",
+      "why": "14 of the 19 linked tasks without a bead are only a title",
+      "choices": [
+        {
+          "key": "with_content",
+          "label": "Only when it has more than a title; otherwise its line says everything"
+        },
+        {
+          "key": "always",
+          "label": "Every such task gets a file, as first written; most would only repeat the title"
+        }
+      ],
+      "default": "with_content",
+      "effective_default": "with_content",
+      "requested_verified": false
+    },
+    {
+      "id": "label_field",
+      "kind": "toggle",
+      "ask": "Should SASE links also store Bob's label in a field of its own?",
+      "why": "No labelled link joins two beads today, and the link's reason already shows the label",
+      "default": false,
+      "effective_default": false,
+      "requested_verified": false
+    },
+    {
+      "id": "interrupt_agent",
+      "kind": "toggle",
+      "ask": "Should a linked task added mid-run make the running agent stop and read it?",
+      "why": "A linked task is context, and a bead note still reaches the agent when it matters",
+      "default": false,
+      "effective_default": false,
+      "requested_verified": false
+    }
+  ]
+}
