@@ -1,80 +1,73 @@
 ---
 tier: epic
 title: Stop a canceled bead's agents and preserve unfinished work
-goal:
-  Give SASE and Bob one retryable way to stop the right turns, save their work and tell
-  when they have actually stopped.
+goal: Give SASE and Bob one retryable way to stop the right turns, save their work
+  and tell when they have actually stopped.
 phases:
-  - id: targets
-    title: Find exact turns and explain what remains
-    depends_on: []
-    size: medium
-    description:
-      "targets: define the typed result, gather project and descendant turn identities,
-      and share a bounded read-only inspection and fresh per-target Rust verdict with
-      all stop paths. Test coverage and incomplete scans."
-  - id: preserve
-    title: Keep the workspace safe until every changed checkout is saved
-    depends_on:
-      - targets
-    size: medium
-    description:
-      "preserve: protect the exact owner against early release, reuse and verify
-      recovery snapshots across all opened repositories, and make interrupted cleanup
-      resumable. Test capture failures and changed ownership."
-  - id: queue
-    title: Cancel individual queued launches and close the gap before boot
-    depends_on:
-      - targets
-    size: medium
-    description:
-      "queue: inspect and cancel covered admission units through the journal even while
-      blocked. Carry the original launch facts through dispatch and automatic strand
-      recovery. Test mixed requests and a cancel before boot."
-  - id: runners
-    title: Stop working and waiting runners without interrupting a commit
-    depends_on:
-      - targets
-      - preserve
-    size: medium
-    description:
-      "runners: serialize the final check and first signal with hijack and the start of
-      host finalization, withdraw waits and runner slots, verify tree death, and settle
-      saved work. Test both race orders and survivors."
-  - id: members
-    title: Cancel pending gates and stop exact monitors
-    depends_on:
-      - targets
-      - preserve
-    size: medium
-    description:
-      "members: apply the gate and monitor APIs to exact turns, preserve inherited work
-      and defer accepted answers and epic launches. Verify suppression of follow-ups,
-      identity changes and settlement races."
-  - id: reconcile
-    title: Repeat the stop safely and clean up late child epics
-    depends_on:
-      - targets
-      - preserve
-      - queue
-      - runners
-      - members
-    size: medium
-    description:
-      "reconcile: assemble the public stop and inspection APIs, serialize overlapping
-      passes, repair late child epics, and test retries, concurrency, reopening and an
-      eight-member swarm. Publish the API contract for wire and bob."
+- id: targets
+  title: Find exact turns and explain what remains
+  depends_on: []
+  size: medium
+  description: 'targets: define the typed result, gather project and descendant turn
+    identities, and share a bounded read-only inspection and fresh per-target Rust
+    verdict with all stop paths. Test coverage and incomplete scans.'
+- id: preserve
+  title: Keep the workspace safe until every changed checkout is saved
+  depends_on:
+  - targets
+  size: medium
+  description: 'preserve: protect the exact owner against early release, reuse and
+    verify recovery snapshots across all opened repositories, and make interrupted
+    cleanup resumable. Test capture failures and changed ownership.'
+- id: queue
+  title: Cancel individual queued launches and close the gap before boot
+  depends_on:
+  - targets
+  size: medium
+  description: 'queue: inspect and cancel covered admission units through the journal
+    even while blocked. Carry the original launch facts through dispatch and automatic
+    strand recovery. Test mixed requests and a cancel before boot.'
+- id: runners
+  title: Stop working and waiting runners without interrupting a commit
+  depends_on:
+  - targets
+  - preserve
+  size: medium
+  description: 'runners: serialize the final check and first signal with hijack and
+    the start of host finalization, withdraw waits and runner slots, verify tree death,
+    and settle saved work. Test both race orders and survivors.'
+- id: members
+  title: Cancel pending gates and stop exact monitors
+  depends_on:
+  - targets
+  - preserve
+  size: medium
+  description: 'members: apply the gate and monitor APIs to exact turns, preserve
+    inherited work and defer accepted answers and epic launches. Verify suppression
+    of follow-ups, identity changes and settlement races.'
+- id: reconcile
+  title: Repeat the stop safely and clean up late child epics
+  depends_on:
+  - targets
+  - preserve
+  - queue
+  - runners
+  - members
+  size: medium
+  description: 'reconcile: assemble the public stop and inspection APIs, serialize
+    overlapping passes, repair late child epics, and test retries, concurrency, reopening
+    and an eight-member swarm. Publish the API contract for wire and bob.'
 proposed_by: bbugyi200.athena.sase-249.1.3
 proposed_with: codex/gpt-6.3-astra
 parent_bead: sase-249.1.3
 create_time: 2026-12-24 03:56:10
 status: wip
+bead_id: sase-249.1.3.1
 ---
 
-- **PROMPT:**
-  [prompts/202612/stop_canceled_bead_agents.md](https://github.com/sase-org/sase--agents/blob/main/prompts/202612/stop_canceled_bead_agents.md)
-- **PARENT:**
-  [202612/canceled_bead_stops_agents.md](https://github.com/sase-org/sase--plans/blob/main/202612/canceled_bead_stops_agents.md)
+- **PROMPT:** [prompts/202612/stop_canceled_bead_agents.md](https://github.com/sase-org/sase--agents/blob/main/prompts/202612/stop_canceled_bead_agents.md)
+- **PARENT:** [202612/canceled_bead_stops_agents.md](https://github.com/sase-org/sase--plans/blob/main/202612/canceled_bead_stops_agents.md)
+- **BEAD:** [sase-249.1.3.1](https://github.com/sase-org/sase--beads/blob/main/pages/sase-249/sase-249.1.3.1.md)
 
 # Stop a canceled bead's agents and preserve unfinished work
 
