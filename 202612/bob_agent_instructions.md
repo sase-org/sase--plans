@@ -1,27 +1,28 @@
 ---
 tier: epic
 title: Standing agent instructions on Bob area and project notes
-goal: "An agent_instructions list on any Bob area or project note reaches every agent
+goal: 'An agent_instructions list on any Bob area or project note reaches every agent
   that works on a task at or below that note, as a readable Instructions section that
   names each source note, with no change to beads whose notes set nothing.
 
-  "
+  '
 decisions:
   property_name:
     ask: Which property name should area and project notes use?
     choices:
       agent_instructions: Reuses Bob's own word "agent", as in `#agent` and `bob agents`
-      sase_instructions: Sorts beside `sase_project`, but reads as setup for SASE itself
+      sase_instructions: Sorts beside `sase_project`, but reads as setup for SASE
+        itself
     default: agent_instructions
     why: The text is for agents, and "bead" and "SASE" are not vault words
     answer: agent_instructions
   bad_value:
     ask: What should happen when a note's instructions cannot be read safely?
     choices:
-      refuse:
-        Tasks below it wait behind a warning row that clears once the note is fixed
-      skip:
-        Tasks still run, without that note's guidance, and only previews show a warning
+      refuse: Tasks below it wait behind a warning row that clears once the note is
+        fixed
+      skip: Tasks still run, without that note's guidance, and only previews show
+        a warning
     default: refuse
     why: Skipping would silently run agents without your guidance
     answer: refuse
@@ -36,69 +37,65 @@ decisions:
   search_text:
     ask: Should bead searches keep matching inherited instruction text?
     choices:
-      searchable:
-        Searching `bob-cli` can also list sase_bob beads that only inherit the word
+      searchable: Searching `bob-cli` can also list sase_bob beads that only inherit
+        the word
       exclude_later: The land agent files a task bead to leave this text out of search
     default: searchable
     why: Excluding it is the only reason to touch sase-core
     answer: searchable
 phases:
-  - id: sase-surfaces
-    title: Show followable sections correctly in sase
-    depends_on: []
-    size: small
-    description:
-      "sase-surfaces: give sections that are not quoted data their own lead-in in the
-      swarm brief, accept note names in section headings, and reword the swarm card's
-      Description line."
-  - id: bob-read
-    title: Read and report agent_instructions in bob-cli
-    depends_on: []
-    size: medium
-    description:
-      "bob-read: parse and validate the property, report it on each parent_chain entry
-      with resolved links, show it in `bob agents requests -t`, and document it."
-  - id: card-plugin
-    title: Card chip and editor row in bob-plugins
-    depends_on: []
-    size: medium
-    description:
-      "card-plugin: accept the new settings row whether or not bob sends it, edit it
-      with the list stage, show a quiet card chip, then sync the plugin to the vault."
-  - id: bob-guard
-    title: Stop agents from writing the property
-    depends_on:
-      - bob-read
-    size: small
-    description:
-      "bob-guard: refuse agent writes that add, change or remove agent_instructions, in
-      the shared write guard and in `bob props update`, which has no agent guard today."
-  - id: bridge-bead
-    title: Put the instructions on the bead in sase-bob
-    depends_on:
-      - bob-read
-    size: medium
-    description:
-      "bridge-bead: render inherited instructions into a new Instructions section at
-      draft and redo, point the description at it, and refuse unreadable values before a
-      bead exists."
-  - id: settings-row
-    title: Settings row in bob-cli
-    depends_on:
-      - bob-guard
-      - card-plugin
-    size: medium
-    description:
-      "settings-row: add the agent_instructions setting to the area and project contract
-      with validation, quoted writes, a length warning, help and editor coverage."
-  - id: bridge-surfaces
-    title: Prompt, claim, mirror and preview in sase-bob
-    depends_on:
-      - bridge-bead
-    size: medium
-    description:
-      "bridge-surfaces: carry the instructions into `#bob` prompts, `sase bob claim`,
-      `sase bob mirror` and `sase bob preview`, and prove the whole path end to end."
+- id: sase-surfaces
+  title: Show followable sections correctly in sase
+  depends_on: []
+  size: small
+  description: 'sase-surfaces: give sections that are not quoted data their own lead-in
+    in the swarm brief, accept note names in section headings, and reword the swarm
+    card''s Description line.'
+- id: bob-read
+  title: Read and report agent_instructions in bob-cli
+  depends_on: []
+  size: medium
+  description: 'bob-read: parse and validate the property, report it on each parent_chain
+    entry with resolved links, show it in `bob agents requests -t`, and document it.'
+- id: card-plugin
+  title: Card chip and editor row in bob-plugins
+  depends_on: []
+  size: medium
+  description: 'card-plugin: accept the new settings row whether or not bob sends
+    it, edit it with the list stage, show a quiet card chip, then sync the plugin
+    to the vault.'
+- id: bob-guard
+  title: Stop agents from writing the property
+  depends_on:
+  - bob-read
+  size: small
+  description: 'bob-guard: refuse agent writes that add, change or remove agent_instructions,
+    in the shared write guard and in `bob props update`, which has no agent guard
+    today.'
+- id: bridge-bead
+  title: Put the instructions on the bead in sase-bob
+  depends_on:
+  - bob-read
+  size: medium
+  description: 'bridge-bead: render inherited instructions into a new Instructions
+    section at draft and redo, point the description at it, and refuse unreadable
+    values before a bead exists.'
+- id: settings-row
+  title: Settings row in bob-cli
+  depends_on:
+  - bob-guard
+  - card-plugin
+  size: medium
+  description: 'settings-row: add the agent_instructions setting to the area and project
+    contract with validation, quoted writes, a length warning, help and editor coverage.'
+- id: bridge-surfaces
+  title: Prompt, claim, mirror and preview in sase-bob
+  depends_on:
+  - bridge-bead
+  size: medium
+  description: 'bridge-surfaces: carry the instructions into `#bob` prompts, `sase
+    bob claim`, `sase bob mirror` and `sase bob preview`, and prove the whole path
+    end to end.'
 proposed_by: bbugyi200.apollo.research.sase-24e.plan
 proposed_with: claude/opus
 parent_bead: sase-24e
@@ -106,10 +103,11 @@ decided_by: reviewer
 decided_via: tui
 create_time: 2026-12-23 21:52:13
 status: wip
+bead_id: sase-24e.1
 ---
 
-- **PROMPT:**
-  [prompts/202612/bob_agent_instructions.md](https://github.com/sase-org/sase--agents/blob/main/prompts/202612/bob_agent_instructions.md)
+- **PROMPT:** [prompts/202612/bob_agent_instructions.md](https://github.com/sase-org/sase--agents/blob/main/prompts/202612/bob_agent_instructions.md)
+- **BEAD:** [sase-24e.1](https://github.com/sase-org/sase--beads/blob/main/pages/sase-24e/sase-24e.1.md)
 
 <!-- sase:links:start -->
 
