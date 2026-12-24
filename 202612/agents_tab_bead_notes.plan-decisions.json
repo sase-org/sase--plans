@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "note_key",
+      "kind": "choice",
+      "ask": "Which key should open Add note on the Agents tab?",
+      "why": "You press the leader about 100 times a day and have no recorded use of N on the Beads pane",
+      "choices": [
+        {
+          "key": "leader_n",
+          "label": "`,n` beside `,k` and `,x`; free today, moves nothing, and also works on the Beads pane"
+        },
+        {
+          "key": "upper_n",
+          "label": "`N`, the same key as the Beads pane; the tribe editor moves from `N` to `,N`"
+        }
+      ],
+      "default": "leader_n",
+      "effective_default": "leader_n",
+      "requested_verified": false
+    },
+    {
+      "id": "keep_draft",
+      "kind": "toggle",
+      "ask": "Should Esc keep what you typed as a draft for that bead until SASE restarts?",
+      "why": "A stray Esc should not cost a long note; the stop choice is never kept",
+      "default": true,
+      "effective_default": true,
+      "requested_verified": false
+    },
+    {
+      "id": "archived_rows",
+      "kind": "toggle",
+      "ask": "Should Add note also work on archived agents?",
+      "why": "The Archive is read-only today, and a finished agent will not read the note",
+      "default": false,
+      "effective_default": false,
+      "requested_verified": false
+    },
+    {
+      "id": "remote_rows",
+      "kind": "toggle",
+      "ask": "Should Add note also work on agents running on other machines?",
+      "why": "Those rows do not carry their bead, and nobody has tested how they behave",
+      "default": false,
+      "effective_default": false,
+      "requested_verified": false
+    }
+  ]
+}
