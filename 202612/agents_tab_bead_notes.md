@@ -1,25 +1,23 @@
 ---
 tier: epic
 title: Add a bead note from the Agents tab
-goal: "On the Agents tab, a person selects a row, presses one short key, and adds a note
-  to the bead that row's agent is working on. The dialog says who will see the note and
-  when, and can stop the monitor that agent is waiting on. No typed note is ever lost,
-  and no other monitor is ever stopped.
+goal: 'On the Agents tab, a person selects a row, presses one short key, and adds
+  a note to the bead that row''s agent is working on. The dialog says who will see
+  the note and when, and can stop the monitor that agent is waiting on. No typed note
+  is ever lost, and no other monitor is ever stopped.
 
-  "
+  '
 decisions:
   note_key:
     ask: Which key should open Add note on the Agents tab?
     choices:
-      leader_n:
-        "`,n` beside `,k` and `,x`; free today, moves nothing, and also works on the
-        Beads pane"
-      upper_n:
-        "`N`, the same key as the Beads pane; the tribe editor moves from `N` to `,N`"
+      leader_n: '`,n` beside `,k` and `,x`; free today, moves nothing, and also works
+        on the Beads pane'
+      upper_n: '`N`, the same key as the Beads pane; the tribe editor moves from `N`
+        to `,N`'
     default: leader_n
-    why:
-      You press the leader about 100 times a day and have no recorded use of N on the
-      Beads pane
+    why: You press the leader about 100 times a day and have no recorded use of N
+      on the Beads pane
     answer: leader_n
   keep_draft:
     ask: Should Esc keep what you typed as a draft for that bead until SASE restarts?
@@ -37,39 +35,36 @@ decisions:
     why: Those rows do not carry their bead, and nobody has tested how they behave
     answer: false
 phases:
-  - id: flow
-    title: Shared, loss-proof note flow
-    depends_on: []
-    size: medium
-    description:
-      "flow: move the Add note flow out of the Beads pane into a module any tab can
-      call, and fix the bugs that lose a note, lose a save result or stop the wrong
-      monitor."
-  - id: keys
-    title: Add note from an Agents-tab row
-    depends_on:
-      - flow
-    size: medium
-    description:
-      "keys: carry the assigned bead on every agent row (sase-core and sase), choose the
-      right bead for each kind of row, and add the key, footer, help, palette and docs."
-  - id: dialog
-    title: A dialog that says what will happen
-    depends_on:
-      - flow
-    size: medium
-    description:
-      "dialog: show the bead's title, who sees the note and when, and a clear amber stop
-      state, in a compact layout that never moves its buttons."
-  - id: proof
-    title: End-to-end proof from the Agents tab
-    depends_on:
-      - keys
-      - dialog
-    size: small
-    description:
-      "proof: test the whole path from an Agents-tab row to a real stopped monitor, add
-      the Agents-tab snapshots, and fix what that turns up."
+- id: flow
+  title: Shared, loss-proof note flow
+  depends_on: []
+  size: medium
+  description: 'flow: move the Add note flow out of the Beads pane into a module any
+    tab can call, and fix the bugs that lose a note, lose a save result or stop the
+    wrong monitor.'
+- id: keys
+  title: Add note from an Agents-tab row
+  depends_on:
+  - flow
+  size: medium
+  description: 'keys: carry the assigned bead on every agent row (sase-core and sase),
+    choose the right bead for each kind of row, and add the key, footer, help, palette
+    and docs.'
+- id: dialog
+  title: A dialog that says what will happen
+  depends_on:
+  - flow
+  size: medium
+  description: 'dialog: show the bead''s title, who sees the note and when, and a
+    clear amber stop state, in a compact layout that never moves its buttons.'
+- id: proof
+  title: End-to-end proof from the Agents tab
+  depends_on:
+  - keys
+  - dialog
+  size: small
+  description: 'proof: test the whole path from an Agents-tab row to a real stopped
+    monitor, add the Agents-tab snapshots, and fix what that turns up.'
 proposed_by: bbugyi200.athena.research.sase-24c.plan
 proposed_with: claude/opus
 parent_bead: sase-24c
@@ -77,10 +72,11 @@ decided_by: reviewer
 decided_via: tui
 create_time: 2026-12-23 19:43:01
 status: wip
+bead_id: sase-24c.1
 ---
 
-- **PROMPT:**
-  [prompts/202612/agents_tab_bead_notes.md](https://github.com/sase-org/sase--agents/blob/main/prompts/202612/agents_tab_bead_notes.md)
+- **PROMPT:** [prompts/202612/agents_tab_bead_notes.md](https://github.com/sase-org/sase--agents/blob/main/prompts/202612/agents_tab_bead_notes.md)
+- **BEAD:** [sase-24c.1](https://github.com/sase-org/sase--beads/blob/main/pages/sase-24c/sase-24c.1.md)
 
 <!-- sase:links:start -->
 
