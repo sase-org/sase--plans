@@ -1,11 +1,11 @@
 ---
 tier: epic
 title: Canceling a bead stops its agents
-goal: "When a person cancels a bead, in SASE or by canceling its Obsidian task, every
+goal: 'When a person cancels a bead, in SASE or by canceling its Obsidian task, every
   agent launched for that bead stops with its unfinished work saved, nothing new starts
   for it, and both SASE and Obsidian show what happened.
 
-  "
+  '
 decisions:
   merge_stops_agent:
     ask: Should merging a task into another task stop the merged task's agent?
@@ -23,69 +23,63 @@ decisions:
     why: Superseded usually means the work moved, so its agents may still be useful.
     answer: false
   decision_record:
-    ask:
-      Add a decision record for this rule and mark live-bead-not-snapshot partly
+    ask: Add a decision record for this rule and mark live-bead-not-snapshot partly
       superseded?
     default: false
     memory:
-      - decisions
+    - decisions
     answer: true
   beads_note:
     ask: Add to sase_beads.md that a person's cancel stops the bead's agents?
     default: false
     memory:
-      - sase_beads.md
+    - sase_beads.md
     answer: true
 phases:
-  - id: facts
-    title: Know which agents a cancel covers
-    depends_on: []
-    size: medium
-    description:
-      "facts: record the launch bead on every agent, store the keep-agents choice on the
-      close event, and add the sase-core rule that names the agents a cancel stops."
-  - id: guard
-    title: Start nothing new for a canceled bead
-    depends_on:
-      - facts
-    size: medium
-    description:
-      "guard: ask the core rule before every automatic start, behind a config field that
-      stays off until the stop is wired up."
-  - id: stop
-    title: Stop the agents and save their work
-    depends_on:
-      - facts
-      - guard
-    size: large
-    description:
-      "stop: build the engine that stops each covered agent according to its state,
-      saves unfinished work, proves the process is dead and repeats until nothing is
-      left."
-  - id: wire
-    title: Connect every way to cancel a bead
-    depends_on:
-      - stop
-    size: medium
-    description:
-      "wire: call the engine from the CLI and the TUI, add the 10-second job, the
-      replies, --keep-agents, notifications and docs, then turn the rule on."
-  - id: bob
-    title: Cancel the bead when its Obsidian task is canceled
-    depends_on:
-      - wire
-    size: medium
-    description:
-      "bob: in sase-bob, close the bead once a canceled task stays canceled across a
-      vault sync, and mark the agent note Dropped only when no agent is left."
-  - id: show
-    title: Show the stop in Obsidian
-    depends_on:
-      - bob
-    size: medium
-    description:
-      'show: in bob-plugins, add the "Also stops" line to the cancel step, the stopping
-      chip, and the merge and project previews.'
+- id: facts
+  title: Know which agents a cancel covers
+  depends_on: []
+  size: medium
+  description: 'facts: record the launch bead on every agent, store the keep-agents
+    choice on the close event, and add the sase-core rule that names the agents a
+    cancel stops.'
+- id: guard
+  title: Start nothing new for a canceled bead
+  depends_on:
+  - facts
+  size: medium
+  description: 'guard: ask the core rule before every automatic start, behind a config
+    field that stays off until the stop is wired up.'
+- id: stop
+  title: Stop the agents and save their work
+  depends_on:
+  - facts
+  - guard
+  size: large
+  description: 'stop: build the engine that stops each covered agent according to
+    its state, saves unfinished work, proves the process is dead and repeats until
+    nothing is left.'
+- id: wire
+  title: Connect every way to cancel a bead
+  depends_on:
+  - stop
+  size: medium
+  description: 'wire: call the engine from the CLI and the TUI, add the 10-second
+    job, the replies, --keep-agents, notifications and docs, then turn the rule on.'
+- id: bob
+  title: Cancel the bead when its Obsidian task is canceled
+  depends_on:
+  - wire
+  size: medium
+  description: 'bob: in sase-bob, close the bead once a canceled task stays canceled
+    across a vault sync, and mark the agent note Dropped only when no agent is left.'
+- id: show
+  title: Show the stop in Obsidian
+  depends_on:
+  - bob
+  size: medium
+  description: 'show: in bob-plugins, add the "Also stops" line to the cancel step,
+    the stopping chip, and the merge and project previews.'
 proposed_by: bbugyi200.athena.research.sase-249.plan
 proposed_with: claude/opus
 parent_bead: sase-249
@@ -93,10 +87,11 @@ decided_by: reviewer
 decided_via: telegram
 create_time: 2026-12-23 19:13:50
 status: wip
+bead_id: sase-249.1
 ---
 
-- **PROMPT:**
-  [prompts/202612/canceled_bead_stops_agents.md](https://github.com/sase-org/sase--agents/blob/main/prompts/202612/canceled_bead_stops_agents.md)
+- **PROMPT:** [prompts/202612/canceled_bead_stops_agents.md](https://github.com/sase-org/sase--agents/blob/main/prompts/202612/canceled_bead_stops_agents.md)
+- **BEAD:** [sase-249.1](https://github.com/sase-org/sase--beads/blob/main/pages/sase-249/sase-249.1.md)
 
 <!-- sase:links:start -->
 
