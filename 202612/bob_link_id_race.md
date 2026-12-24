@@ -2,11 +2,10 @@
 tier: tale
 size: small
 title: Repair Bob links when a new bead loses its ID, then land sase-24k.1
-goal: 'A Bob link always names the right bead, even when the bead it was drafted with
-  is renamed on its first push. Epic sase-24k.1 and its sponsor sase-24k are then
-  closed.
+goal: "A Bob link always names the right bead, even when the bead it was drafted with is
+  renamed on its first push. Epic sase-24k.1 and its sponsor sase-24k are then closed.
 
-  '
+  "
 proposed_by: bbugyi200.athena.sase-24k.1.land
 proposed_with: claude/opus
 bead: sase-24k.1
@@ -17,6 +16,11 @@ status: done
   [202612/bob_task_link_mirroring.md](https://github.com/sase-org/sase--plans/blob/main/202612/bob_task_link_mirroring.md)
 - **BEAD:**
   [sase-24k.1](https://github.com/sase-org/sase--beads/blob/main/pages/sase-24k/sase-24k.1.md)
+- **AGENTS:**
+  - [bbugyi200.athena.sase-24k.1.land](https://github.com/sase-org/sase--agents/blob/main/sessions/bbugyi200.athena.sase-24k.1.land.md)
+- **COMMITS:**
+  - [20bbfc9](https://github.com/bobs-org/sase-bob/commit/20bbfc98b7b2c1f0d01b5d2a101a68ea412be8e6)
+    — fix(dispatch): repair Bob links when a new bead loses its ID
 
 # Plan: Repair Bob links when a new bead loses its ID, then land sase-24k.1
 
