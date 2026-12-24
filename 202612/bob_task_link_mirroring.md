@@ -1,90 +1,84 @@
 ---
 tier: epic
 title: Carry a Bob task's links onto its bead
-goal: "Every `bob` bead shows the tasks its Bob task is linked to, in Bob's own words. A
-  linked task with a bead becomes a working bead link, one without a bead is copied when
-  it has more than a title, and links added later still arrive.
+goal: 'Every `bob` bead shows the tasks its Bob task is linked to, in Bob''s own words.
+  A linked task with a bead becomes a working bead link, one without a bead is copied
+  when it has more than a title, and links added later still arrive.
 
-  "
+  '
 decisions:
   public_titles:
     ask: May a public bead show linked tasks that have no public bead of their own?
     default: true
-    why:
-      Most bob beads are public, and each linked task must first pass the privacy rule
+    why: Most bob beads are public, and each linked task must first pass the privacy
+      rule
     answer: true
   snapshot_rule:
     ask: When should a linked task without a bead get its own file?
     choices:
-      with_content:
-        Only when it has more than a title; otherwise its line says everything
-      always:
-        Every such task gets a file, as first written; most would only repeat the title
+      with_content: Only when it has more than a title; otherwise its line says everything
+      always: Every such task gets a file, as first written; most would only repeat
+        the title
     default: with_content
     why: 14 of the 19 linked tasks without a bead are only a title
     answer: with_content
   label_field:
     ask: Should SASE links also store Bob's label in a field of its own?
     default: false
-    why:
-      No labelled link joins two beads today, and the link's reason already shows the
-      label
+    why: No labelled link joins two beads today, and the link's reason already shows
+      the label
     answer: false
   interrupt_agent:
     ask: Should a linked task added mid-run make the running agent stop and read it?
     default: false
-    why:
-      A linked task is context, and a bead note still reaches the agent when it matters
+    why: A linked task is context, and a bead note still reaches the agent when it
+      matters
     answer: false
 phases:
-  - id: page-links
-    title: Bead pages and link checks understand other projects' beads
-    depends_on: []
-    size: medium
-    description:
-      "page-links: in sase, link another project's bead to that project's page, and stop
-      the link health check calling such links dangling."
-  - id: bob-json
-    title: Bob reports link labels and reads archived tasks
-    depends_on: []
-    size: medium
-    description:
-      "bob-json: in bob-cli, add each link's label, sentence, and mention marker to the
-      request JSON, and read and link archived tasks without making them writable."
-  - id: bead-links
-    title: Linked tasks with beads become bead links
-    depends_on:
-      - page-links
-    size: medium
-    description:
-      "bead-links: in sase-bob, gather linked tasks, apply the privacy rule, and write
-      bead links that work across projects and never replace an existing one."
-  - id: section
-    title: The Linked Tasks section
-    depends_on:
-      - bob-json
-      - bead-links
-    size: medium
-    description:
-      "section: in sase-bob, replace the Related block with a Linked Tasks section, show
-      task titles instead of note names, and preview both in sase bob mirror."
-  - id: snapshots
-    title: Copies of linked tasks that have no bead
-    depends_on:
-      - section
-    size: medium
-    description:
-      "snapshots: in sase-bob, attach a Markdown copy of each linked task that has no
-      bead and more than a title, without ever holding a dispatch."
-  - id: late-links
-    title: Links that arrive after dispatch
-    depends_on:
-      - bob-json
-      - snapshots
-    size: medium
-    description:
-      "late-links: in sase-bob, check tracked tasks hourly for new links until three
-      days after the run ends, and report the check in sase bob doctor."
+- id: page-links
+  title: Bead pages and link checks understand other projects' beads
+  depends_on: []
+  size: medium
+  description: 'page-links: in sase, link another project''s bead to that project''s
+    page, and stop the link health check calling such links dangling.'
+- id: bob-json
+  title: Bob reports link labels and reads archived tasks
+  depends_on: []
+  size: medium
+  description: 'bob-json: in bob-cli, add each link''s label, sentence, and mention
+    marker to the request JSON, and read and link archived tasks without making them
+    writable.'
+- id: bead-links
+  title: Linked tasks with beads become bead links
+  depends_on:
+  - page-links
+  size: medium
+  description: 'bead-links: in sase-bob, gather linked tasks, apply the privacy rule,
+    and write bead links that work across projects and never replace an existing one.'
+- id: section
+  title: The Linked Tasks section
+  depends_on:
+  - bob-json
+  - bead-links
+  size: medium
+  description: 'section: in sase-bob, replace the Related block with a Linked Tasks
+    section, show task titles instead of note names, and preview both in sase bob
+    mirror.'
+- id: snapshots
+  title: Copies of linked tasks that have no bead
+  depends_on:
+  - section
+  size: medium
+  description: 'snapshots: in sase-bob, attach a Markdown copy of each linked task
+    that has no bead and more than a title, without ever holding a dispatch.'
+- id: late-links
+  title: Links that arrive after dispatch
+  depends_on:
+  - bob-json
+  - snapshots
+  size: medium
+  description: 'late-links: in sase-bob, check tracked tasks hourly for new links
+    until three days after the run ends, and report the check in sase bob doctor.'
 proposed_by: bbugyi200.athena.research.sase-24k.plan
 proposed_with: claude/opus
 parent_bead: sase-24k
@@ -92,10 +86,11 @@ decided_by: reviewer
 decided_via: tui
 create_time: 2026-12-24 10:21:56
 status: wip
+bead_id: sase-24k.1
 ---
 
-- **PROMPT:**
-  [prompts/202612/bob_task_link_mirroring.md](https://github.com/sase-org/sase--agents/blob/main/prompts/202612/bob_task_link_mirroring.md)
+- **PROMPT:** [prompts/202612/bob_task_link_mirroring.md](https://github.com/sase-org/sase--agents/blob/main/prompts/202612/bob_task_link_mirroring.md)
+- **BEAD:** [sase-24k.1](https://github.com/sase-org/sase--beads/blob/main/pages/sase-24k/sase-24k.1.md)
 
 <!-- sase:links:start -->
 
