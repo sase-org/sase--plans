@@ -1,15 +1,13 @@
 ---
 tier: tale
 title: Keep Agents-tab notes on the selected bead and finish the landing
-goal:
-  A note can only reach the selected local assignment, and the key, footer and palette
-  agree on when it is available.
+goal: A note can only reach the selected local assignment, and the key, footer and
+  palette agree on when it is available.
 size: medium
 proposed_by: bbugyi200.athena.sase-24c.1.land
 proposed_with: codex/gpt-6.3-astra
 bead: sase-24c.1
-create_time: 2026-12-24 04:55:00
-status: wip
+status: done
 ---
 
 - **PARENT:**
