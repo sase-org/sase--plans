@@ -1,0 +1,81 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "property_name",
+      "kind": "choice",
+      "ask": "Which property name should area and project notes use?",
+      "why": "The text is for agents, and \"bead\" and \"SASE\" are not vault words",
+      "choices": [
+        {
+          "key": "agent_instructions",
+          "label": "Reuses Bob's own word \"agent\", as in `#agent` and `bob agents`"
+        },
+        {
+          "key": "sase_instructions",
+          "label": "Sorts beside `sase_project`, but reads as setup for SASE itself"
+        }
+      ],
+      "default": "agent_instructions",
+      "effective_default": "agent_instructions",
+      "requested_verified": false
+    },
+    {
+      "id": "bad_value",
+      "kind": "choice",
+      "ask": "What should happen when a note's instructions cannot be read safely?",
+      "why": "Skipping would silently run agents without your guidance",
+      "choices": [
+        {
+          "key": "refuse",
+          "label": "Tasks below it wait behind a warning row that clears once the note is fixed"
+        },
+        {
+          "key": "skip",
+          "label": "Tasks still run, without that note's guidance, and only previews show a warning"
+        }
+      ],
+      "default": "refuse",
+      "effective_default": "refuse",
+      "requested_verified": false
+    },
+    {
+      "id": "first_sentence",
+      "kind": "choice",
+      "ask": "Which wording should the handoff give you to paste into sase_bob.md?",
+      "why": "It is your sentence, and you paste it yourself",
+      "choices": [
+        {
+          "key": "as_written",
+          "label": "Your sentence, naming the sase, bob-cli and sase-bob repos"
+        },
+        {
+          "key": "add_bob_plugins",
+          "label": "The same sentence with bob-plugins added to the list"
+        }
+      ],
+      "default": "as_written",
+      "effective_default": "as_written",
+      "requested_verified": false
+    },
+    {
+      "id": "search_text",
+      "kind": "choice",
+      "ask": "Should bead searches keep matching inherited instruction text?",
+      "why": "Excluding it is the only reason to touch sase-core",
+      "choices": [
+        {
+          "key": "searchable",
+          "label": "Searching `bob-cli` can also list sase_bob beads that only inherit the word"
+        },
+        {
+          "key": "exclude_later",
+          "label": "The land agent files a task bead to leave this text out of search"
+        }
+      ],
+      "default": "searchable",
+      "effective_default": "searchable",
+      "requested_verified": false
+    }
+  ]
+}
