@@ -2,15 +2,13 @@
 tier: tale
 size: medium
 title: Finish and close the epic that stops a canceled bead's agents
-goal:
-  An agent that a person edits and relaunches still stops when its bead is canceled, the
-  epic's tests pass on every Python SASE runs on, the bob-cli docs describe the stopping
-  chip, and epic sase-249.1 and its task sase-249 are closed.
+goal: An agent that a person edits and relaunches still stops when its bead is canceled,
+  the epic's tests pass on every Python SASE runs on, the bob-cli docs describe the
+  stopping chip, and epic sase-249.1 and its task sase-249 are closed.
 proposed_by: bbugyi200.athena.sase-249.1.land
 proposed_with: claude/opus
 bead: sase-249.1
-create_time: 2026-12-25 07:48:10
-status: wip
+status: done
 ---
 
 - **BEAD:**
