@@ -86,7 +86,7 @@ parent_bead: sase-249
 decided_by: reviewer
 decided_via: telegram
 create_time: 2026-12-23 19:13:50
-status: wip
+status: done
 bead_id: sase-249.1
 ---
 
