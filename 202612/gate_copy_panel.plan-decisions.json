@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "panel_keys",
+      "kind": "choice",
+      "ask": "Which keys should pick a value inside the gate copy panel?",
+      "why": "One habit across questions and gates; the gate only ever advertises y first",
+      "choices": [
+        {
+          "key": "digits",
+          "label": "Same keys as questions; a second bare digit after the panel closes submits a decision"
+        },
+        {
+          "key": "letters",
+          "label": "No overlap with decision keys, but different from the question panel"
+        }
+      ],
+      "default": "digits",
+      "effective_default": "digits",
+      "requested_verified": false
+    },
+    {
+      "id": "copy_shelf",
+      "kind": "toggle",
+      "ask": "Should gates also list every declared snippet as a card under Context?",
+      "why": "At 120x40 a five-card shelf pushed nine more rows off screen, near the decisions",
+      "default": false,
+      "effective_default": false,
+      "requested_verified": false
+    },
+    {
+      "id": "detected_limit",
+      "kind": "toggle",
+      "ask": "Should the panel offer ten automatically found values instead of five?",
+      "why": "Only three stored custom gates exceed five, and declared snippets do not count",
+      "default": false,
+      "effective_default": false,
+      "requested_verified": false
+    }
+  ]
+}
