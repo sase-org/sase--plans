@@ -1,11 +1,11 @@
 ---
 tier: epic
 title: Seamless reboots
-goal: "After any restart of a machine, SASE brings back the agents that were cut off
+goal: 'After any restart of a machine, SASE brings back the agents that were cut off
   without losing their work, and `sase reboot` (terminal or TUI) shows what will happen,
   pauses working agents safely, reboots, and continues them.
 
-  "
+  '
 decisions:
   unplanned_restart:
     ask: After a crash or a plain reboot, what should agents that were working do?
@@ -13,10 +13,12 @@ decisions:
       ask: They stay paused with their work, and one key continues all of them
       continue: They continue without asking, which can repeat a push or a message
     default: ask
-    why: Nobody agreed to it, and a cut-off agent may have been halfway through a push.
+    why: Nobody agreed to it, and a cut-off agent may have been halfway through a
+      push.
     answer: ask
   cut_off_commands:
-    ask: Should a watched command cut off by a restart be handed to its follow-up agent?
+    ask: Should a watched command cut off by a restart be handed to its follow-up
+      agent?
     default: true
     why: The agent is told the result is unknown and checks. Nothing is rerun blindly.
     answer: true
@@ -26,112 +28,102 @@ decisions:
     why: It is your habit already, and `sudo reboot` still works if SASE is broken.
     answer: true
   monitor_note:
-    ask:
-      Correct the monitor glossary entry, which says lost monitors never launch a
-      follow-up?
+    ask: Correct the monitor glossary entry, which says lost monitors never launch
+      a follow-up?
     default: true
     memory:
-      - glossary:sase-monitor
+    - glossary:sase-monitor
     corrects: only the first three launch the follow-up agent
     answer: true
   stop_record:
     ask: Add a decision record for "believe a stop only when someone asked for it"?
     default: false
     memory:
-      - decisions
+    - decisions
     answer: true
 phases:
-  - id: stops
-    title: Every deliberate stop says so
-    depends_on: []
-    size: medium
-    description:
-      "stops: find every place that stops an agent or watched command on purpose, make
-      each one record the request first, and add a test that catches new ones."
-  - id: rules
-    title: One rule for what comes back
-    depends_on: []
-    size: medium
-    description:
-      "rules: add the pure sase-core rule that decides what happens to each agent before
-      and after a restart, plus the restart record, with Python bindings."
-  - id: epics
-    title: Never launch a paused phase twice
-    depends_on: []
-    size: small
-    description:
-      "epics: make bead work preserve a phase whose agent is held for recovery, where
-      today it deletes that agent and launches the phase again."
-  - id: records
-    title: A shutdown stops erasing the evidence
-    depends_on:
-      - stops
-    size: medium
-    description:
-      "records: when an agent or watched command is told to exit and nobody asked for
-      it, leave its record in place so the next boot can tell it was cut off."
-  - id: waiters
-    title: Bring back everything that was waiting
-    depends_on:
-      - rules
-      - epics
-      - records
-    size: large
-    description:
-      "waiters: add the startup step and recovery job, and start agents that had not
-      begun work again under the same name, in the same place, exactly once."
-  - id: commands
-    title: Hand over commands that were cut off
-    depends_on:
-      - waiters
-    size: medium
-    description:
-      "commands: start the follow-up agent of a watched command lost to a restart and
-      tell it the result is unknown, without ever committing on an unknown result."
-  - id: pause
-    title: Pause working agents and continue them
-    depends_on:
-      - waiters
-    size: large
-    description:
-      "pause: add a reboot-labelled hijack hold with a verified snapshot, hold agents
-      cut off while working, continue them in place, and add sase reboot status and
-      resume."
-  - id: reboot
-    title: The sase reboot command
-    depends_on:
-      - pause
-      - commands
-    size: large
-    description:
-      "reboot: add the preview, confirmation, password-first step, commit wait, pausing,
-      cancel and rollback, and finally the real reboot."
-  - id: tui
-    title: Reboot from the TUI
-    depends_on:
-      - reboot
-    size: large
-    description:
-      "tui: add Reboot to the Q menu and command palette, the preview and live
-      checklist, the return line above the agent list, and the one-key continue."
-  - id: proof
-    title: Prove it with real shutdowns
-    depends_on:
-      - reboot
-    size: medium
-    description:
-      "proof: build a disposable virtual machine test that runs sase reboot, a plain
-      reboot and a forced power-off against an agent in every state, and fix what it
-      finds."
-  - id: switch
-    title: Guide and the reboot alias
-    depends_on:
-      - tui
-      - proof
-    size: small
-    description:
-      "switch: write the rebooting guide in the docs and point the reboot alias on
-      athena at sase reboot."
+- id: stops
+  title: Every deliberate stop says so
+  depends_on: []
+  size: medium
+  description: 'stops: find every place that stops an agent or watched command on
+    purpose, make each one record the request first, and add a test that catches new
+    ones.'
+- id: rules
+  title: One rule for what comes back
+  depends_on: []
+  size: medium
+  description: 'rules: add the pure sase-core rule that decides what happens to each
+    agent before and after a restart, plus the restart record, with Python bindings.'
+- id: epics
+  title: Never launch a paused phase twice
+  depends_on: []
+  size: small
+  description: 'epics: make bead work preserve a phase whose agent is held for recovery,
+    where today it deletes that agent and launches the phase again.'
+- id: records
+  title: A shutdown stops erasing the evidence
+  depends_on:
+  - stops
+  size: medium
+  description: 'records: when an agent or watched command is told to exit and nobody
+    asked for it, leave its record in place so the next boot can tell it was cut off.'
+- id: waiters
+  title: Bring back everything that was waiting
+  depends_on:
+  - rules
+  - epics
+  - records
+  size: large
+  description: 'waiters: add the startup step and recovery job, and start agents that
+    had not begun work again under the same name, in the same place, exactly once.'
+- id: commands
+  title: Hand over commands that were cut off
+  depends_on:
+  - waiters
+  size: medium
+  description: 'commands: start the follow-up agent of a watched command lost to a
+    restart and tell it the result is unknown, without ever committing on an unknown
+    result.'
+- id: pause
+  title: Pause working agents and continue them
+  depends_on:
+  - waiters
+  size: large
+  description: 'pause: add a reboot-labelled hijack hold with a verified snapshot,
+    hold agents cut off while working, continue them in place, and add sase reboot
+    status and resume.'
+- id: reboot
+  title: The sase reboot command
+  depends_on:
+  - pause
+  - commands
+  size: large
+  description: 'reboot: add the preview, confirmation, password-first step, commit
+    wait, pausing, cancel and rollback, and finally the real reboot.'
+- id: tui
+  title: Reboot from the TUI
+  depends_on:
+  - reboot
+  size: large
+  description: 'tui: add Reboot to the Q menu and command palette, the preview and
+    live checklist, the return line above the agent list, and the one-key continue.'
+- id: proof
+  title: Prove it with real shutdowns
+  depends_on:
+  - reboot
+  size: medium
+  description: 'proof: build a disposable virtual machine test that runs sase reboot,
+    a plain reboot and a forced power-off against an agent in every state, and fix
+    what it finds.'
+- id: switch
+  title: Guide and the reboot alias
+  depends_on:
+  - tui
+  - proof
+  size: small
+  description: 'switch: write the rebooting guide in the docs and point the reboot
+    alias on athena at sase reboot.'
 proposed_by: bbugyi200.athena.research.sase-252.plan
 proposed_with: claude/opus
 parent_bead: sase-252
@@ -139,10 +131,11 @@ decided_by: reviewer
 decided_via: tui
 create_time: 2026-12-26 11:37:02
 status: wip
+bead_id: sase-252.1
 ---
 
-- **PROMPT:**
-  [prompts/202612/seamless_reboots.md](https://github.com/sase-org/sase--agents/blob/main/prompts/202612/seamless_reboots.md)
+- **PROMPT:** [prompts/202612/seamless_reboots.md](https://github.com/sase-org/sase--agents/blob/main/prompts/202612/seamless_reboots.md)
+- **BEAD:** [sase-252.1](https://github.com/sase-org/sase--beads/blob/main/pages/sase-252/sase-252.1.md)
 
 # Plan: Seamless reboots
 
