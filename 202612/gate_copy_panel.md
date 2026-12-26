@@ -1,16 +1,14 @@
 ---
 tier: epic
 title: Copyable text on every SASE gate
-goal:
-  On any gate, Bryan can press y and copy an exact command, URL, document or note
+goal: On any gate, Bryan can press y and copy an exact command, URL, document or note
   without answering the gate.
 decisions:
   panel_keys:
     ask: Which keys should pick a value inside the gate copy panel?
     choices:
-      digits:
-        Same keys as questions; a second bare digit after the panel closes submits a
-        decision
+      digits: Same keys as questions; a second bare digit after the panel closes submits
+        a decision
       letters: No overlap with decision keys, but different from the question panel
     default: digits
     why: One habit across questions and gates; the gate only ever advertises y first
@@ -18,53 +16,48 @@ decisions:
   copy_shelf:
     ask: Should gates also list every declared snippet as a card under Context?
     default: false
-    why:
-      At 120x40 a five-card shelf pushed nine more rows off screen, near the decisions
+    why: At 120x40 a five-card shelf pushed nine more rows off screen, near the decisions
     answer: false
   detected_limit:
     ask: Should the panel offer ten automatically found values instead of five?
     default: false
-    why: Only three stored custom gates exceed five, and declared snippets do not count
+    why: Only three stored custom gates exceed five, and declared snippets do not
+      count
     answer: false
 phases:
-  - id: panel
-    title: Copy panel on the shared gate modal
-    depends_on: []
-    size: medium
-    description:
-      "panel: Share the question copy seam, then give the six kinds that use
-      CustomGateModal a safe priority y key, a clickable cue and a copy panel."
-  - id: other-gates
-    title: Copy keys on sudo, launch and HITL gates
-    depends_on:
-      - panel
-    size: small
-    description:
-      "other-gates: Add a full-command panel to sudo, direct copy to launch and HITL,
-      and a test that makes every registered gate kind choose its copy behavior."
-  - id: detector
-    title: Stop offering fragments of longer words
-    depends_on: []
-    size: small
-    description:
-      "detector: Fix the reference boundary check in the sase-core copy detector and
-      move the sase pin, which improves both the gate and question panels."
-  - id: declare
-    title: Let custom gates declare snippets
-    depends_on:
-      - panel
-    size: medium
-    description:
-      "declare: Add a validated presentation.copy to custom gates, show it in the panel
-      and sase gate show, and teach the sase_gate skill to use it."
-  - id: telegram
-    title: Copy buttons on Telegram gates
-    depends_on:
-      - declare
-    size: medium
-    description:
-      "telegram: Show declared snippets as copy buttons under the decisions and render
-      backtick text in gate notes as tappable code."
+- id: panel
+  title: Copy panel on the shared gate modal
+  depends_on: []
+  size: medium
+  description: 'panel: Share the question copy seam, then give the six kinds that
+    use CustomGateModal a safe priority y key, a clickable cue and a copy panel.'
+- id: other-gates
+  title: Copy keys on sudo, launch and HITL gates
+  depends_on:
+  - panel
+  size: small
+  description: 'other-gates: Add a full-command panel to sudo, direct copy to launch
+    and HITL, and a test that makes every registered gate kind choose its copy behavior.'
+- id: detector
+  title: Stop offering fragments of longer words
+  depends_on: []
+  size: small
+  description: 'detector: Fix the reference boundary check in the sase-core copy detector
+    and move the sase pin, which improves both the gate and question panels.'
+- id: declare
+  title: Let custom gates declare snippets
+  depends_on:
+  - panel
+  size: medium
+  description: 'declare: Add a validated presentation.copy to custom gates, show it
+    in the panel and sase gate show, and teach the sase_gate skill to use it.'
+- id: telegram
+  title: Copy buttons on Telegram gates
+  depends_on:
+  - declare
+  size: medium
+  description: 'telegram: Show declared snippets as copy buttons under the decisions
+    and render backtick text in gate notes as tappable code.'
 proposed_by: bbugyi200.athena.research.sase-259.plan
 proposed_with: claude/opus
 parent_bead: sase-259
@@ -72,10 +65,11 @@ decided_by: reviewer
 decided_via: tui
 create_time: 2026-12-26 18:09:44
 status: wip
+bead_id: sase-259.1
 ---
 
-- **PROMPT:**
-  [prompts/202612/gate_copy_panel.md](https://github.com/sase-org/sase--agents/blob/main/prompts/202612/gate_copy_panel.md)
+- **PROMPT:** [prompts/202612/gate_copy_panel.md](https://github.com/sase-org/sase--agents/blob/main/prompts/202612/gate_copy_panel.md)
+- **BEAD:** [sase-259.1](https://github.com/sase-org/sase--beads/blob/main/pages/sase-259/sase-259.1.md)
 
 <!-- sase:links:start -->
 
