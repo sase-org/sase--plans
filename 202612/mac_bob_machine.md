@@ -1,92 +1,86 @@
 ---
 tier: epic
 title: Run Obsidian tasks on the MacBook with @mac
-goal: "A Bob task whose sase block says `@mac` runs on the MacBook, its gates can be
-  answered from its Agent Card in Obsidian, and the MacBook keeps its own SASE up to
-  date at night without getting in the way.
+goal: 'A Bob task whose sase block says `@mac` runs on the MacBook, its gates can
+  be answered from its Agent Card in Obsidian, and the MacBook keeps its own SASE
+  up to date at night without getting in the way.
 
-  "
+  '
 decisions:
   auto_launch:
     ask: After about five good pilot runs, should Mac tasks launch without asking?
     default: true
-    why:
-      athena and apollo already work this way. A task bead reminds you to switch it on.
+    why: athena and apollo already work this way. A task bead reminds you to switch
+      it on.
     answer: true
   mac_projects:
     ask: Which more projects should the Mac be able to run tasks for?
     choices:
-      dev_tools: dev, fleet and roost, next to sase and bob-cli, which it already has
+      dev_tools: dev, fleet and roost, next to sase and bob-cli, which it already
+        has
       current_only: None. Only sase and bob-cli tasks can run there
       everything: dev, fleet and roost, plus the private body, cash, job and love
     default: dev_tools
-    why:
-      These are the ones Mac work touches, and your private areas stay off the laptop.
+    why: These are the ones Mac work touches, and your private areas stay off the
+      laptop.
     answer: dev_tools
   keep_awake:
     ask: Should the Mac stay awake on battery while an agent is running?
     default: false
-    why:
-      On AC power it stays awake already. On battery, a roost session does this when you
-      want it.
+    why: On AC power it stays awake already. On battery, a roost session does this
+      when you want it.
     answer: false
   block_research:
     ask: Should research swarms be refused on the Mac?
     default: false
-    why: The one-agent limit already protects the Mac. A swarm there would only be slow.
+    why: The one-agent limit already protects the Mac. A swarm there would only be
+      slow.
     answer: false
   ownership_record:
-    ask:
-      Update bob-cli's decision record and glossary entry on how a machine is
-      recognized?
+    ask: Update bob-cli's decision record and glossary entry on how a machine is recognized?
     default: false
     memory:
-      - decisions:machine-owns-agent-request
-      - decisions:machine-is-known-by-its-row
-      - glossary:agent-machine
+    - decisions:machine-owns-agent-request
+    - decisions:machine-is-known-by-its-row
+    - glossary:agent-machine
     answer: true
 phases:
-  - id: hosts
-    title: A Bob machine can list its hostnames
-    depends_on: []
-    size: medium
-    description:
-      "hosts: let an agents.machines row in bob-cli list hostnames, use the row's name
-      wherever Bob decides who owns a request, and prove it with sase-bob."
-  - id: gateway
-    title: sase update restarts the gateway
-    depends_on: []
-    size: small
-    description:
-      "gateway: make `sase update` restart a running gateway as well as the scheduler,
-      and report it."
-  - id: nightly
-    title: Update SASE on the Mac when it is safe
-    depends_on: []
-    size: medium
-    description:
-      "nightly: add a guarded script and an hourly Mac cron job in chezmoi that updates
-      SASE at most once a day."
-  - id: switch_on
-    title: Add the Mac to the configuration
-    depends_on:
-      - hosts
-    size: small
-    description:
-      "switch_on: confirm with Bryan that the Mac can run an agent, install the new Bob
-      there, then land the mac row and the Mac's SASE settings in chezmoi."
-  - id: pilot
-    title: Turn it on and prove it
-    depends_on:
-      - gateway
-      - nightly
-      - switch_on
-    size: medium
-    expect_commit: false
-    description:
-      "pilot: apply the configuration on the Mac, pair Obsidian with its gateway, and
-      check real @mac tasks end to end. It only runs commands and checks live state, so
-      it ends without a commit."
+- id: hosts
+  title: A Bob machine can list its hostnames
+  depends_on: []
+  size: medium
+  description: 'hosts: let an agents.machines row in bob-cli list hostnames, use the
+    row''s name wherever Bob decides who owns a request, and prove it with sase-bob.'
+- id: gateway
+  title: sase update restarts the gateway
+  depends_on: []
+  size: small
+  description: 'gateway: make `sase update` restart a running gateway as well as the
+    scheduler, and report it.'
+- id: nightly
+  title: Update SASE on the Mac when it is safe
+  depends_on: []
+  size: medium
+  description: 'nightly: add a guarded script and an hourly Mac cron job in chezmoi
+    that updates SASE at most once a day.'
+- id: switch_on
+  title: Add the Mac to the configuration
+  depends_on:
+  - hosts
+  size: small
+  description: 'switch_on: confirm with Bryan that the Mac can run an agent, install
+    the new Bob there, then land the mac row and the Mac''s SASE settings in chezmoi.'
+- id: pilot
+  title: Turn it on and prove it
+  depends_on:
+  - gateway
+  - nightly
+  - switch_on
+  size: medium
+  expect_commit: false
+  description: 'pilot: apply the configuration on the Mac, pair Obsidian with its
+    gateway, and check real @mac tasks end to end. It only runs commands and checks
+    live state, so it ends without a commit.'
 proposed_by: bbugyi200.athena.research.sase-254.plan
 proposed_with: claude/opus
 parent_bead: sase-254
@@ -94,10 +88,11 @@ decided_by: reviewer
 decided_via: tui
 create_time: 2026-12-26 15:07:53
 status: wip
+bead_id: sase-254.1
 ---
 
-- **PROMPT:**
-  [prompts/202612/mac_bob_machine.md](https://github.com/sase-org/sase--agents/blob/main/prompts/202612/mac_bob_machine.md)
+- **PROMPT:** [prompts/202612/mac_bob_machine.md](https://github.com/sase-org/sase--agents/blob/main/prompts/202612/mac_bob_machine.md)
+- **BEAD:** [sase-254.1](https://github.com/sase-org/sase--beads/blob/main/pages/sase-254/sase-254.1.md)
 
 <!-- sase:links:start -->
 
