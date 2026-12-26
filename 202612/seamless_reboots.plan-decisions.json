@@ -1,0 +1,139 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "unplanned_restart",
+      "kind": "choice",
+      "ask": "After a crash or a plain reboot, what should agents that were working do?",
+      "why": "Nobody agreed to it, and a cut-off agent may have been halfway through a push.",
+      "choices": [
+        {
+          "key": "ask",
+          "label": "They stay paused with their work, and one key continues all of them"
+        },
+        {
+          "key": "continue",
+          "label": "They continue without asking, which can repeat a push or a message"
+        }
+      ],
+      "default": "ask",
+      "effective_default": "ask",
+      "requested_verified": false
+    },
+    {
+      "id": "cut_off_commands",
+      "kind": "toggle",
+      "ask": "Should a watched command cut off by a restart be handed to its follow-up agent?",
+      "why": "The agent is told the result is unknown and checks. Nothing is rerun blindly.",
+      "default": true,
+      "effective_default": true,
+      "requested_verified": false
+    },
+    {
+      "id": "reboot_alias",
+      "kind": "toggle",
+      "ask": "Should typing `reboot` on athena run `sase reboot`?",
+      "why": "It is your habit already, and `sudo reboot` still works if SASE is broken.",
+      "default": true,
+      "effective_default": true,
+      "requested_verified": false
+    },
+    {
+      "id": "monitor_note",
+      "kind": "toggle",
+      "ask": "Correct the monitor glossary entry, which says lost monitors never launch a follow-up?",
+      "default": true,
+      "effective_default": true,
+      "memory": {
+        "selectors": [
+          "glossary:sase-monitor"
+        ]
+      },
+      "corrects": "only the first three launch the follow-up agent",
+      "provenance": "correction",
+      "requested_verified": true,
+      "resolved": [
+        {
+          "selector": "glossary:sase-monitor",
+          "kind": "web",
+          "scope": "project",
+          "path": "sase/memory/glossary.md",
+          "type": "web",
+          "exists": true,
+          "strands": [
+            "Sase Monitor",
+            "Sase Agent",
+            "Sase Turn",
+            "Sase Agent Session",
+            "Agent Turn",
+            "Gate Turn",
+            "Sase Workspace",
+            "Sase Gate"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "stop_record",
+      "kind": "toggle",
+      "ask": "Add a decision record for \"believe a stop only when someone asked for it\"?",
+      "default": false,
+      "effective_default": false,
+      "memory": {
+        "selectors": [
+          "decisions"
+        ]
+      },
+      "provenance": "not_asked",
+      "requested_verified": false,
+      "resolved": [
+        {
+          "selector": "decisions",
+          "kind": "web",
+          "scope": "project",
+          "path": "sase/memory/decisions.md",
+          "type": "web",
+          "exists": true,
+          "strands": [
+            "A Gate Never Blocks An Agent",
+            "Adapters Normalize Harnesses",
+            "Agents Are Single-Turn",
+            "Agents-Sync Is Publish-Only, The Import Leg Is Deleted",
+            "Below-Floor Human Boundaries Escalate Before a Human",
+            "Below-Floor Strands Escalate",
+            "Canceling A Bead Stops Its Agents",
+            "Check-Full Is Explicit-Only",
+            "CI Is Two-Speed",
+            "Completion Is Host-Owned",
+            "Expensive Commands Are Recorded Before They Are Admitted",
+            "Explicit Handoff Fails Closed",
+            "Global Install Is Human-Only",
+            "Goal Ledger",
+            "Goals Host Binds",
+            "Guarded Recipes Refuse Raw Agent Runs",
+            "Handoffs End Through Host Completion",
+            "Hold Admission Uses Pull Evaluation With Fail-Open TTL",
+            "Instructions Are Rendered Per Invocation And Delivered By Adapters",
+            "Legacy V1 Agent Transport Is Read-Only History, Not An Import Source",
+            "Machine Artifact-Link Writes Stay Off the Primary",
+            "Memory Links Are Authored",
+            "Memory Webs",
+            "Memory Webs Render In Their Own Section",
+            "Native Helpers Return; Only Roots Declare",
+            "No Retrieval Mechanism Before Its Corpus",
+            "Plugins May Mount Top-Level Commands",
+            "Projects Are Shown By Name, Never By Directory Key",
+            "Receipts Prove Before They Skip",
+            "Rosters Load On Demand",
+            "Running Agents Follow The Live Bead",
+            "Size Aliases Descend The Effort Ladder",
+            "The Committed AGENTS.md Stays A Readable Projection",
+            "The Rust Core Is Required",
+            "Triage Annotates; It Never Changes an Exit Code",
+            "Verification Is Two-Speed"
+          ]
+        }
+      ]
+    }
+  ]
+}
