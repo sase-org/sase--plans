@@ -1,0 +1,80 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "network_default",
+      "kind": "choice",
+      "ask": "Should a plain `sase stats project` contact every repo's origin on each run, including runs by agents?",
+      "why": "The complaint is that the default output is wrong, so the default run has to be the correct one.",
+      "choices": [
+        {
+          "key": "always",
+          "label": "Check on every run, about half a second; `-N` skips it"
+        },
+        {
+          "key": "opt_in",
+          "label": "Stay offline unless `-F` is given; plain runs say the counts were not checked"
+        }
+      ],
+      "default": "always",
+      "effective_default": "always",
+      "requested_verified": false
+    },
+    {
+      "id": "tui_check",
+      "kind": "toggle",
+      "ask": "Should the TUI Projects tab also check origin in the background when it opens?",
+      "why": "The tab already gets the main fix, and the check should settle in the CLI first.",
+      "default": false,
+      "effective_default": false,
+      "requested_verified": false
+    },
+    {
+      "id": "disabled_projects",
+      "kind": "choice",
+      "ask": "Should the check cover disabled projects that have a clone, even when the report hides them?",
+      "why": "Core picks which disabled projects appear only after counting; skipping them marks good rows.",
+      "choices": [
+        {
+          "key": "check_all",
+          "label": "Check them all, but name and count only repos the report shows"
+        },
+        {
+          "key": "shown_only",
+          "label": "Check only projects certain to be shown; a disabled project that appears is marked unconfirmed"
+        }
+      ],
+      "default": "check_all",
+      "effective_default": "check_all",
+      "requested_verified": false
+    },
+    {
+      "id": "no_origin",
+      "kind": "choice",
+      "ask": "How should a repo with no `origin` remote be counted?",
+      "why": "There is nothing to compare against, so a permanent warning would be noise.",
+      "choices": [
+        {
+          "key": "plain",
+          "label": "Count its local branch, unmarked, and leave it out of \"repos checked\""
+        },
+        {
+          "key": "marked",
+          "label": "Count its local branch and mark it as unconfirmed"
+        }
+      ],
+      "default": "plain",
+      "effective_default": "plain",
+      "requested_verified": false
+    },
+    {
+      "id": "markdown_closing",
+      "kind": "toggle",
+      "ask": "Should Markdown output repeat the status and runtime lines?",
+      "why": "A saved report should carry its own evidence that the counts were confirmed.",
+      "default": true,
+      "effective_default": true,
+      "requested_verified": false
+    }
+  ]
+}
