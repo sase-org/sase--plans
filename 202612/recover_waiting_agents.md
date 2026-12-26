@@ -1,91 +1,83 @@
 ---
 tier: epic
 title: Bring waiting agents back in place after a reboot
-goal: "A local agent that was waiting or queued comes back once, under its original name
-  with its place and claims intact. If a safe start cannot be proved, the user sees the
-  reason and what to do.
+goal: 'A local agent that was waiting or queued comes back once, under its original
+  name with its place and claims intact. If a safe start cannot be proved, the user
+  sees the reason and what to do.
 
-  "
+  '
 phases:
-  - id: capture
-    title: Save the inputs for one runner
-    size: medium
-    depends_on: []
-    description:
-      "capture: persist a private, validated start file for each launch and preserve
-      one-shot inputs across loss of temporary storage."
-  - id: clocks
-    title: Keep the original wait and queue position
-    size: medium
-    depends_on: []
-    description:
-      "clocks: persist timer bounds and preserve releases, dependencies and queue fields
-      when a waiting runner boots again."
-  - id: store
-    title: Remember which boots the service has handled
-    size: medium
-    depends_on: []
-    description:
-      "store: serialize restart updates, boot history and interrupted scans using the
-      existing core state machine."
-  - id: inventory
-    title: Find and classify interrupted turns
-    size: medium
-    depends_on:
-      - capture
-      - store
-    description:
-      "inventory: gather local facts from exact turns, ask the core for verdicts and
-      checkpoint a bounded startup scan."
-  - id: claims
-    title: Keep each claim under one owner
-    size: medium
-    depends_on:
-      - inventory
-    description:
-      "claims: protect returning agents from cleanup and competing launches, including
-      the legacy epic recovery path."
-  - id: replay
-    title: Start the same runner exactly once
-    size: medium
-    depends_on:
-      - capture
-      - clocks
-      - inventory
-      - claims
-    description:
-      "replay: transfer ownership to a detached runner, require proof of identity and
-      reconcile each interrupted launch."
-  - id: service
-    title: Recover at startup and on scheduler ticks
-    size: medium
-    depends_on:
-      - store
-      - inventory
-      - claims
-      - replay
-    description:
-      "service: connect the startup hook and waits job, check readiness, honor the off
-      switch and send one settlement notice."
-  - id: exercise
-    title: Prove recovery across process failures and document it
-    size: medium
-    depends_on:
-      - service
-    description:
-      "exercise: test the whole path with real local processes and simulated boots, then
-      update scheduler and notification references."
+- id: capture
+  title: Save the inputs for one runner
+  size: medium
+  depends_on: []
+  description: 'capture: persist a private, validated start file for each launch and
+    preserve one-shot inputs across loss of temporary storage.'
+- id: clocks
+  title: Keep the original wait and queue position
+  size: medium
+  depends_on: []
+  description: 'clocks: persist timer bounds and preserve releases, dependencies and
+    queue fields when a waiting runner boots again.'
+- id: store
+  title: Remember which boots the service has handled
+  size: medium
+  depends_on: []
+  description: 'store: serialize restart updates, boot history and interrupted scans
+    using the existing core state machine.'
+- id: inventory
+  title: Find and classify interrupted turns
+  size: medium
+  depends_on:
+  - capture
+  - store
+  description: 'inventory: gather local facts from exact turns, ask the core for verdicts
+    and checkpoint a bounded startup scan.'
+- id: claims
+  title: Keep each claim under one owner
+  size: medium
+  depends_on:
+  - inventory
+  description: 'claims: protect returning agents from cleanup and competing launches,
+    including the legacy epic recovery path.'
+- id: replay
+  title: Start the same runner exactly once
+  size: medium
+  depends_on:
+  - capture
+  - clocks
+  - inventory
+  - claims
+  description: 'replay: transfer ownership to a detached runner, require proof of
+    identity and reconcile each interrupted launch.'
+- id: service
+  title: Recover at startup and on scheduler ticks
+  size: medium
+  depends_on:
+  - store
+  - inventory
+  - claims
+  - replay
+  description: 'service: connect the startup hook and waits job, check readiness,
+    honor the off switch and send one settlement notice.'
+- id: exercise
+  title: Prove recovery across process failures and document it
+  size: medium
+  depends_on:
+  - service
+  description: 'exercise: test the whole path with real local processes and simulated
+    boots, then update scheduler and notification references.'
 proposed_by: bbugyi200.athena.sase-252.1.5
 proposed_with: codex/gpt-6.3-astra
 parent_bead: sase-252.1.5
 create_time: 2026-12-26 17:03:40
 status: wip
+bead_id: sase-252.1.5.1
 ---
 
-- **PROMPT:**
-  [prompts/202612/recover_waiting_agents.md](https://github.com/sase-org/sase--agents/blob/main/prompts/202612/recover_waiting_agents.md)
-- **PARENT:**
-  [202612/seamless_reboots.md](https://github.com/sase-org/sase--plans/blob/main/202612/seamless_reboots.md)
+- **PROMPT:** [prompts/202612/recover_waiting_agents.md](https://github.com/sase-org/sase--agents/blob/main/prompts/202612/recover_waiting_agents.md)
+- **PARENT:** [202612/seamless_reboots.md](https://github.com/sase-org/sase--plans/blob/main/202612/seamless_reboots.md)
+- **BEAD:** [sase-252.1.5.1](https://github.com/sase-org/sase--beads/blob/main/pages/sase-252/sase-252.1.5.1.md)
 
 # Bring waiting agents back in place after a reboot
 
