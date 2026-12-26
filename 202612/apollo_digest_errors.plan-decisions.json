@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "restart_w6",
+      "kind": "toggle",
+      "ask": "Should the rollout restart the landing of `bob-cli-w6` on apollo?",
+      "why": "It has been stuck since 9 December, and it proves the fix on the epic that failed",
+      "default": true,
+      "effective_default": true,
+      "requested_verified": false
+    }
+  ]
+}
