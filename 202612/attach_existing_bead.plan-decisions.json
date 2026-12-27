@@ -1,0 +1,89 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "close_timing",
+      "kind": "choice",
+      "ask": "When should the bead close?",
+      "why": "It is what you asked for, and it is how bob beads close today",
+      "choices": [
+        {
+          "key": "finish",
+          "label": "As soon as the agent finishes with a done return; Request changes reopens it"
+        },
+        {
+          "key": "accept",
+          "label": "Only after you accept the run in Bob; finished work looks open until then"
+        }
+      ],
+      "default": "finish",
+      "effective_default": "finish",
+      "requested_verified": false
+    },
+    {
+      "id": "research_closes",
+      "kind": "toggle",
+      "ask": "Should a research-only run close the bead when it returns done?",
+      "why": "A report rarely fixes a bug, so the bead stays open unless the swarm also plans",
+      "default": false,
+      "effective_default": false,
+      "requested_verified": false
+    },
+    {
+      "id": "guard_close",
+      "kind": "toggle",
+      "ask": "Should SASE refuse to close a bead by hand while a run is working on it?",
+      "why": "SASE allows it today, and the run's review will say the bead was already closed",
+      "default": false,
+      "effective_default": false,
+      "requested_verified": false
+    },
+    {
+      "id": "macro_word",
+      "kind": "choice",
+      "ask": "Which word names the bead in the sase block?",
+      "why": "It stays true when the bead is meant to stay open",
+      "choices": [
+        {
+          "key": "for",
+          "label": "#for:sase-lk reads well with and without keep=true"
+        },
+        {
+          "key": "fixes",
+          "label": "#fixes:sase-lk is clearer for bugs, but false when the bead stays open"
+        },
+        {
+          "key": "bead",
+          "label": "#bead:sase-lk is literal, but close to the citation @bead:sase-lk"
+        }
+      ],
+      "default": "for",
+      "effective_default": "for",
+      "requested_verified": false
+    },
+    {
+      "id": "record_link_rule",
+      "kind": "toggle",
+      "ask": "Add a decision record that a run links to the bead it works on instead of nesting?",
+      "default": false,
+      "effective_default": false,
+      "memory": {
+        "selectors": [
+          "decisions:run-links-to-its-bead"
+        ]
+      },
+      "provenance": "not_asked",
+      "requested_verified": false,
+      "resolved": [
+        {
+          "selector": "decisions:run-links-to-its-bead",
+          "kind": "strand",
+          "scope": "project",
+          "path": "sase/memory/decisions/run-links-to-its-bead.md",
+          "type": "strand",
+          "exists": false
+        }
+      ]
+    }
+  ]
+}
