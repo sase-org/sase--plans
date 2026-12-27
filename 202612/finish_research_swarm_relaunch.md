@@ -1,15 +1,13 @@
 ---
 tier: tale
 title: Keep research retries in their swarm and protect unrelated agents
-goal:
-  Phone retries retain swarm identity, task relaunches protect other agents, and
+goal: Phone retries retain swarm identity, task relaunches protect other agents, and
   sase-25o.1 and its sponsoring task close with evidence.
 size: medium
 proposed_by: bbugyi200.athena.sase-25o.1.land
 proposed_with: codex/gpt-6.3-astra
 bead: sase-25o.1
-create_time: 2026-12-27 14:32:38
-status: wip
+status: done
 ---
 
 - **PARENT:**
