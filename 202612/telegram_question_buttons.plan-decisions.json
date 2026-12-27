@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "after_custom",
+      "kind": "choice",
+      "ask": "What should happen to a question's \ud83d\udccb copy buttons when you tap \ud83d\udcac Custom?",
+      "why": "Custom is where you paste, so that is when a copy button is needed most",
+      "choices": [
+        {
+          "key": "keep",
+          "label": "They stay, so you can copy the text you were asked to send while you reply"
+        },
+        {
+          "key": "remove",
+          "label": "They disappear with the other buttons, as they do today"
+        }
+      ],
+      "default": "keep",
+      "effective_default": "keep",
+      "requested_verified": false
+    }
+  ]
+}
