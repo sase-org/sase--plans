@@ -1,0 +1,99 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "rollout",
+      "kind": "choice",
+      "ask": "How should pacing reach your own config when this lands?",
+      "why": "With your overrides still in place, turning it on changes almost nothing",
+      "choices": [
+        {
+          "key": "enable",
+          "label": "Turned on at landing; your overrides still win until you press Hand over"
+        },
+        {
+          "key": "preview_first",
+          "label": "Settings added but left off; you compare picks, then turn it on yourself"
+        }
+      ],
+      "default": "enable",
+      "effective_default": "enable",
+      "requested_verified": false
+    },
+    {
+      "id": "overflow",
+      "kind": "choice",
+      "ask": "What should Grok and Muse do under pacing?",
+      "why": "Your pools already work this way, and the contributor model's share should fall",
+      "choices": [
+        {
+          "key": "overflow_only",
+          "label": "Serve overflow only, including Muse's contributor model, which trains on your data"
+        },
+        {
+          "key": "add_grok",
+          "label": "Same, and Grok 4.7 joins your @large pool so it can take larger work"
+        },
+        {
+          "key": "no_contributor",
+          "label": "Serve overflow only, with Muse's contributor model swapped for the regular one"
+        }
+      ],
+      "default": "overflow_only",
+      "effective_default": "overflow_only",
+      "requested_verified": false
+    },
+    {
+      "id": "borrowed_effort",
+      "kind": "choice",
+      "ask": "What effort should Opus run at when a smaller size borrows it?",
+      "why": "The simulation that supports this design used the @large entries as written",
+      "choices": [
+        {
+          "key": "match_large",
+          "label": "Runs at high, exactly like @large"
+        },
+        {
+          "key": "match_xlarge",
+          "label": "Runs at xhigh, like @xlarge, and uses allowance faster"
+        }
+      ],
+      "default": "match_large",
+      "effective_default": "match_large",
+      "requested_verified": false
+    },
+    {
+      "id": "edited_pools",
+      "kind": "toggle",
+      "ask": "Should pacing also manage a size whose pool you have edited?",
+      "why": "It uses your entries; pointing a size at a single model still pins it",
+      "default": true,
+      "effective_default": true,
+      "requested_verified": false
+    },
+    {
+      "id": "decision_record",
+      "kind": "toggle",
+      "ask": "Add a decision record explaining why small sizes may borrow the @large model?",
+      "default": false,
+      "effective_default": false,
+      "memory": {
+        "selectors": [
+          "decisions:usage-pacing"
+        ]
+      },
+      "provenance": "not_asked",
+      "requested_verified": false,
+      "resolved": [
+        {
+          "selector": "decisions:usage-pacing",
+          "kind": "strand",
+          "scope": "project",
+          "path": "sase/memory/decisions/usage-pacing.md",
+          "type": "strand",
+          "exists": false
+        }
+      ]
+    }
+  ]
+}
