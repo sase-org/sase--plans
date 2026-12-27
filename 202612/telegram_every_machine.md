@@ -1,19 +1,18 @@
 ---
 tier: epic
 title: Telegram on every machine, one bot each in one group
-goal: "Bryan can approve plans, read agent output, and launch agents on athena, apollo,
-  and the Mac from one private Telegram group, where each machine speaks as its own bot
-  and a message that starts with `@<machine>` runs on that machine.
+goal: 'Bryan can approve plans, read agent output, and launch agents on athena, apollo,
+  and the Mac from one private Telegram group, where each machine speaks as its own
+  bot and a message that starts with `@<machine>` runs on that machine.
 
-  "
+  '
 decisions:
   include_mac:
-    ask:
-      Should this epic also bring the Mac into the group, after apollo and athena work
-      there?
+    ask: Should this epic also bring the Mac into the group, after apollo and athena
+      work there?
     default: true
-    why:
-      The task asks for all three machines; the Mac goes last because it sends the least
+    why: The task asks for all three machines; the Mac goes last because it sends
+      the least
     answer: true
   machine_label:
     ask: Should every notification also print the machine name in its text?
@@ -23,85 +22,77 @@ decisions:
   doctor:
     ask: Should this epic add a `sase telegram doctor` command now?
     default: false
-    why:
-      The startup check already catches the dangerous case, a token on the wrong machine
+    why: The startup check already catches the dangerous case, a token on the wrong
+      machine
     answer: true
   record_decision:
-    ask:
-      Should "one Telegram bot per machine" be saved as a decision record in SASE
+    ask: Should "one Telegram bot per machine" be saved as a decision record in SASE
       memory?
     memory:
-      - decisions
+    - decisions
     default: false
     answer: true
 phases:
-  - id: setup
-    title: Create apollo's bot and the group, test replies, start the apollo pilot
-    depends_on: []
-    size: medium
-    description:
-      "setup: walk Bryan through the bot and group, run the go/no-go reply test, then
-      turn on apollo in its own private chat by configuration alone."
-  - id: schema
-    title: Accept telegram.group in the SASE config schema
-    depends_on: []
-    size: small
-    description:
-      "schema: add the telegram.group shape to the sase config schema, its tests, and
-      the configuration reference."
-  - id: routing
-    title: Group config, routing rules, and the token check
-    depends_on: []
-    size: medium
-    description:
-      "routing: add the pure who-acts function, the group config loader, and the startup
-      check that a token belongs to this machine; nothing changes until a group is
-      configured."
-  - id: inbound
-    title: Route every incoming update to exactly one machine
-    depends_on:
-      - setup
-      - routing
-    size: medium
-    description:
-      "inbound: apply the rules to text, commands, photos, albums and button taps, check
-      chat and sender separately, and react with eyes when a machine takes a message."
-  - id: replies
-    title: Reply boxes and copy buttons that stay on the right machine
-    depends_on:
-      - setup
-      - routing
-    size: medium
-    description:
-      "replies: open a reply box for feedback and custom answers, and start copied
-      prompts with the machine's tag."
-  - id: late
-    title: Late launches, sleeping machines, and the group guide
-    depends_on:
-      - inbound
-      - replies
-    size: medium
-    description:
-      "late: ask before running a launch that arrives over 15 minutes late, say when a
-      tagged machine is offline, add the three-machine end-to-end tests, and write the
-      group guide."
-  - id: switch
-    title: Move apollo, then athena, into the group
-    depends_on:
-      - schema
-      - late
-    size: medium
-    description:
-      "switch: configure the group on apollo, confirm it on Bryan's phone, then move the
-      list to the shared config so athena joins."
-  - id: mac
-    title: Bring the Mac into the group
-    depends_on:
-      - switch
-    size: small
-    description:
-      "mac: create the Mac's bot with Bryan, mute its error reports in Telegram, and
-      turn it on; skipped when include_mac is off."
+- id: setup
+  title: Create apollo's bot and the group, test replies, start the apollo pilot
+  depends_on: []
+  size: medium
+  description: 'setup: walk Bryan through the bot and group, run the go/no-go reply
+    test, then turn on apollo in its own private chat by configuration alone.'
+- id: schema
+  title: Accept telegram.group in the SASE config schema
+  depends_on: []
+  size: small
+  description: 'schema: add the telegram.group shape to the sase config schema, its
+    tests, and the configuration reference.'
+- id: routing
+  title: Group config, routing rules, and the token check
+  depends_on: []
+  size: medium
+  description: 'routing: add the pure who-acts function, the group config loader,
+    and the startup check that a token belongs to this machine; nothing changes until
+    a group is configured.'
+- id: inbound
+  title: Route every incoming update to exactly one machine
+  depends_on:
+  - setup
+  - routing
+  size: medium
+  description: 'inbound: apply the rules to text, commands, photos, albums and button
+    taps, check chat and sender separately, and react with eyes when a machine takes
+    a message.'
+- id: replies
+  title: Reply boxes and copy buttons that stay on the right machine
+  depends_on:
+  - setup
+  - routing
+  size: medium
+  description: 'replies: open a reply box for feedback and custom answers, and start
+    copied prompts with the machine''s tag.'
+- id: late
+  title: Late launches, sleeping machines, and the group guide
+  depends_on:
+  - inbound
+  - replies
+  size: medium
+  description: 'late: ask before running a launch that arrives over 15 minutes late,
+    say when a tagged machine is offline, add the three-machine end-to-end tests,
+    and write the group guide.'
+- id: switch
+  title: Move apollo, then athena, into the group
+  depends_on:
+  - schema
+  - late
+  size: medium
+  description: 'switch: configure the group on apollo, confirm it on Bryan''s phone,
+    then move the list to the shared config so athena joins.'
+- id: mac
+  title: Bring the Mac into the group
+  depends_on:
+  - switch
+  size: small
+  description: 'mac: create the Mac''s bot with Bryan, mute its error reports in Telegram,
+    and turn it on; skipped when include_mac is off.'
 proposed_by: bbugyi200.apollo.research.sase-25a.plan
 proposed_with: claude/opus
 parent_bead: sase-25a
@@ -109,10 +100,11 @@ decided_by: reviewer
 decided_via: tui
 create_time: 2026-12-26 20:51:38
 status: wip
+bead_id: sase-25a.1
 ---
 
-- **PROMPT:**
-  [prompts/202612/telegram_every_machine.md](https://github.com/sase-org/sase--agents/blob/main/prompts/202612/telegram_every_machine.md)
+- **PROMPT:** [prompts/202612/telegram_every_machine.md](https://github.com/sase-org/sase--agents/blob/main/prompts/202612/telegram_every_machine.md)
+- **BEAD:** [sase-25a.1](https://github.com/sase-org/sase--beads/blob/main/pages/sase-25a/sase-25a.1.md)
 
 <!-- sase:links:start -->
 
