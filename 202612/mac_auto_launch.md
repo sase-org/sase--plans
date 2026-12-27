@@ -1,16 +1,14 @@
 ---
 tier: tale
 title: Let the Mac launch @mac tasks by itself, then close the epic
-goal:
-  A Bob task tagged `sase @mac` starts on the MacBook without an approval, two agents
-  can run there at once, and epic sase-254.1 and its task sase-254 are closed.
+goal: A Bob task tagged `sase @mac` starts on the MacBook without an approval, two
+  agents can run there at once, and epic sase-254.1 and its task sase-254 are closed.
 size: small
 expect_commit: false
 proposed_by: bbugyi200.athena.sase-254.1.land
 proposed_with: claude/opus
 bead: sase-254.1
-create_time: 2026-12-26 21:28:09
-status: wip
+status: done
 ---
 
 - **PARENT:**
