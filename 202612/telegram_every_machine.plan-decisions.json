@@ -1,0 +1,94 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "include_mac",
+      "kind": "toggle",
+      "ask": "Should this epic also bring the Mac into the group, after apollo and athena work there?",
+      "why": "The task asks for all three machines; the Mac goes last because it sends the least",
+      "default": true,
+      "effective_default": true,
+      "requested_verified": false
+    },
+    {
+      "id": "machine_label",
+      "kind": "toggle",
+      "ask": "Should every notification also print the machine name in its text?",
+      "why": "The bot's name and picture already mark every message, photo and PDF",
+      "default": false,
+      "effective_default": false,
+      "requested_verified": false
+    },
+    {
+      "id": "doctor",
+      "kind": "toggle",
+      "ask": "Should this epic add a `sase telegram doctor` command now?",
+      "why": "The startup check already catches the dangerous case, a token on the wrong machine",
+      "default": false,
+      "effective_default": false,
+      "requested_verified": false
+    },
+    {
+      "id": "record_decision",
+      "kind": "toggle",
+      "ask": "Should \"one Telegram bot per machine\" be saved as a decision record in SASE memory?",
+      "default": false,
+      "effective_default": false,
+      "memory": {
+        "selectors": [
+          "decisions"
+        ]
+      },
+      "provenance": "not_asked",
+      "requested_verified": false,
+      "resolved": [
+        {
+          "selector": "decisions",
+          "kind": "web",
+          "scope": "project",
+          "path": "sase/memory/decisions.md",
+          "type": "web",
+          "exists": true,
+          "strands": [
+            "A Gate Never Blocks An Agent",
+            "Adapters Normalize Harnesses",
+            "Agents Are Single-Turn",
+            "Agents-Sync Is Publish-Only, The Import Leg Is Deleted",
+            "Below-Floor Human Boundaries Escalate Before a Human",
+            "Below-Floor Strands Escalate",
+            "Canceling A Bead Stops Its Agents",
+            "Check-Full Is Explicit-Only",
+            "CI Is Two-Speed",
+            "Completion Is Host-Owned",
+            "Expensive Commands Are Recorded Before They Are Admitted",
+            "Explicit Handoff Fails Closed",
+            "Global Install Is Human-Only",
+            "Goal Ledger",
+            "Goals Host Binds",
+            "Guarded Recipes Refuse Raw Agent Runs",
+            "Handoffs End Through Host Completion",
+            "Hold Admission Uses Pull Evaluation With Fail-Open TTL",
+            "Instructions Are Rendered Per Invocation And Delivered By Adapters",
+            "Legacy V1 Agent Transport Is Read-Only History, Not An Import Source",
+            "Machine Artifact-Link Writes Stay Off the Primary",
+            "Memory Links Are Authored",
+            "Memory Webs",
+            "Memory Webs Render In Their Own Section",
+            "Native Helpers Return; Only Roots Declare",
+            "No Retrieval Mechanism Before Its Corpus",
+            "Plugins May Mount Top-Level Commands",
+            "Projects Are Shown By Name, Never By Directory Key",
+            "Receipts Prove Before They Skip",
+            "Rosters Load On Demand",
+            "Running Agents Follow The Live Bead",
+            "Size Aliases Descend The Effort Ladder",
+            "The Committed AGENTS.md Stays A Readable Projection",
+            "The Rust Core Is Required",
+            "Triage Annotates; It Never Changes an Exit Code",
+            "Verification Is Two-Speed"
+          ]
+        }
+      ]
+    }
+  ]
+}
