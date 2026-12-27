@@ -1,48 +1,46 @@
 ---
 tier: epic
 title: Name research swarms after their bead, without the research. prefix
-goal: "`#research_swarm` launches the clan `<bead-id>` (or a bare auto name when no bead
-  is bound) instead of `research.<id>`, the swarm and the epic its planner creates are
-  neighbors, and every consumer that relied on the prefix keeps working for both new and
-  historical swarms.
+goal: '`#research_swarm` launches the clan `<bead-id>` (or a bare auto name when no
+  bead is bound) instead of `research.<id>`, the swarm and the epic its planner creates
+  are neighbors, and every consumer that relied on the prefix keeps working for both
+  new and historical swarms.
 
-  "
+  '
 phases:
-  - id: host
-    title: Make the sase host independent of the prefix
-    depends_on: []
-    size: medium
-    description:
-      "host: record the declared clan tribe on every member, stop counting a nested epic
-      as swarm members, and let one bead ID move safely between a single worker, a new
-      swarm, and an old `research.` swarm. Changes no names."
-  - id: consumers
-    title: Teach sase-bob and the capture hook both name forms
-    depends_on: []
-    size: small
-    description:
-      "consumers: recognize a research swarm by its recorded tribe or member list in
-      sase-bob, derive clans and owners from any `<clan>.<role>` name, and accept both
-      forms in the chezmoi research capture hook. Changes no names."
-  - id: flip
-    title: Drop the prefix in the research_swarm macro
-    depends_on:
-      - host
-      - consumers
-    size: small
-    description:
-      "flip: change the clan name in the `sase-research-artifacts` macro, update its
-      file hook veto, docs and tests, then update sase's real-plugin test, docs and
-      skill examples, and prove the renamed swarm end to end."
+- id: host
+  title: Make the sase host independent of the prefix
+  depends_on: []
+  size: medium
+  description: 'host: record the declared clan tribe on every member, stop counting
+    a nested epic as swarm members, and let one bead ID move safely between a single
+    worker, a new swarm, and an old `research.` swarm. Changes no names.'
+- id: consumers
+  title: Teach sase-bob and the capture hook both name forms
+  depends_on: []
+  size: small
+  description: 'consumers: recognize a research swarm by its recorded tribe or member
+    list in sase-bob, derive clans and owners from any `<clan>.<role>` name, and accept
+    both forms in the chezmoi research capture hook. Changes no names.'
+- id: flip
+  title: Drop the prefix in the research_swarm macro
+  depends_on:
+  - host
+  - consumers
+  size: small
+  description: 'flip: change the clan name in the `sase-research-artifacts` macro,
+    update its file hook veto, docs and tests, then update sase''s real-plugin test,
+    docs and skill examples, and prove the renamed swarm end to end.'
 proposed_by: bbugyi200.athena.sase-25o--review
 proposed_with: codex/gpt-6.3-astra
 parent_bead: sase-25o
 create_time: 2026-12-27 09:00:54
 status: wip
+bead_id: sase-25o.1
 ---
 
-- **PROMPT:**
-  [prompts/202612/strip_research_clan_prefix.md](https://github.com/sase-org/sase--agents/blob/main/prompts/202612/strip_research_clan_prefix.md)
+- **PROMPT:** [prompts/202612/strip_research_clan_prefix.md](https://github.com/sase-org/sase--agents/blob/main/prompts/202612/strip_research_clan_prefix.md)
+- **BEAD:** [sase-25o.1](https://github.com/sase-org/sase--beads/blob/main/pages/sase-25o/sase-25o.1.md)
 
 # Plan: Name research swarms after their bead, without the `research.` prefix
 
