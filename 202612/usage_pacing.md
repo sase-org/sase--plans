@@ -1,111 +1,103 @@
 ---
 tier: epic
-title: "Usage pacing: let weekly allowance pick the model behind a size alias"
-goal: "With one config block, SASE picks the model behind each size alias from the
-  providers' weekly usage at the moment an agent starts, protects the preferred provider
-  for large work, always yields to a person's own choice, and explains every pick where
-  people look.
+title: 'Usage pacing: let weekly allowance pick the model behind a size alias'
+goal: 'With one config block, SASE picks the model behind each size alias from the
+  providers'' weekly usage at the moment an agent starts, protects the preferred provider
+  for large work, always yields to a person''s own choice, and explains every pick
+  where people look.
 
-  "
+  '
 phases:
-  - id: core
-    title: Pacing rule in sase-core
-    depends_on: []
-    size: medium
-    description:
-      "core: add the pure pacing rule, its config validation, the Python bindings, and
-      the model_pacing scan field to sase-core."
-  - id: preview
-    title: Settings and sase usage pace
-    depends_on:
-      - core
-    size: medium
-    description:
-      "preview: move the core pin, parse the preference and reserve settings, and ship
-      the read-only sase usage pace table."
-  - id: routing
-    title: Paced alias resolution
-    depends_on:
-      - preview
-    size: medium
-    description:
-      "routing: add the enabled setting and apply the rule in alias resolution, so
-      launches and displays share one answer."
-  - id: start-pick
-    title: Decide when the agent starts
-    depends_on:
-      - routing
-    size: medium
-    description:
-      "start-pick: make the queue-time model provisional, decide again once a runner
-      slot is claimed, and record why."
-  - id: launch-control
-    title: Launch Control section and hand over
-    depends_on:
-      - routing
-    size: medium
-    description:
-      "launch-control: add the usage pacing section, paced alias rows, the explanation
-      strip, the pacing card, and the confirmed hand over action."
-  - id: surfaces
-    title: Status row, completion, and Context card
-    depends_on:
-      - start-pick
-    size: medium
-    description:
-      "surfaces: show the paced model beside the prompt and in model completion, and
-      answer why this model on the agent's Context card."
-  - id: alerts
-    title: Reserve notification and doctor check
-    depends_on:
-      - routing
-    size: small
-    description:
-      "alerts: notify once per weekly window when a top provider reaches its reserve,
-      and report blocked or blind pacing in sase doctor."
-  - id: docs
-    title: Documentation
-    depends_on:
-      - start-pick
-      - launch-control
-      - surfaces
-      - alerts
-    size: small
-    description:
-      "docs: document the rule, settings, surfaces, and precedence, and correct the
-      routing page's outdated account of launch reservations."
-  - id: cutover
-    title: Bryan's configuration
-    depends_on:
-      - start-pick
-      - launch-control
-      - surfaces
-      - alerts
-    size: small
-    description:
-      "cutover: add the pacing block to the chezmoi config, apply it, and verify the
-      live picks without touching any override."
+- id: core
+  title: Pacing rule in sase-core
+  depends_on: []
+  size: medium
+  description: 'core: add the pure pacing rule, its config validation, the Python
+    bindings, and the model_pacing scan field to sase-core.'
+- id: preview
+  title: Settings and sase usage pace
+  depends_on:
+  - core
+  size: medium
+  description: 'preview: move the core pin, parse the preference and reserve settings,
+    and ship the read-only sase usage pace table.'
+- id: routing
+  title: Paced alias resolution
+  depends_on:
+  - preview
+  size: medium
+  description: 'routing: add the enabled setting and apply the rule in alias resolution,
+    so launches and displays share one answer.'
+- id: start-pick
+  title: Decide when the agent starts
+  depends_on:
+  - routing
+  size: medium
+  description: 'start-pick: make the queue-time model provisional, decide again once
+    a runner slot is claimed, and record why.'
+- id: launch-control
+  title: Launch Control section and hand over
+  depends_on:
+  - routing
+  size: medium
+  description: 'launch-control: add the usage pacing section, paced alias rows, the
+    explanation strip, the pacing card, and the confirmed hand over action.'
+- id: surfaces
+  title: Status row, completion, and Context card
+  depends_on:
+  - start-pick
+  size: medium
+  description: 'surfaces: show the paced model beside the prompt and in model completion,
+    and answer why this model on the agent''s Context card.'
+- id: alerts
+  title: Reserve notification and doctor check
+  depends_on:
+  - routing
+  size: small
+  description: 'alerts: notify once per weekly window when a top provider reaches
+    its reserve, and report blocked or blind pacing in sase doctor.'
+- id: docs
+  title: Documentation
+  depends_on:
+  - start-pick
+  - launch-control
+  - surfaces
+  - alerts
+  size: small
+  description: 'docs: document the rule, settings, surfaces, and precedence, and correct
+    the routing page''s outdated account of launch reservations.'
+- id: cutover
+  title: Bryan's configuration
+  depends_on:
+  - start-pick
+  - launch-control
+  - surfaces
+  - alerts
+  size: small
+  description: 'cutover: add the pacing block to the chezmoi config, apply it, and
+    verify the live picks without touching any override.'
 decisions:
   rollout:
     ask: How should pacing reach your own config when this lands?
     choices:
-      enable: Turned on at landing; your overrides still win until you press Hand over
-      preview_first:
-        Settings added but left off; you compare picks, then turn it on yourself
+      enable: Turned on at landing; your overrides still win until you press Hand
+        over
+      preview_first: Settings added but left off; you compare picks, then turn it
+        on yourself
     default: enable
     why: With your overrides still in place, turning it on changes almost nothing
     answer: enable
   overflow:
     ask: What should Grok and Muse do under pacing?
     choices:
-      overflow_only:
-        Serve overflow only, including Muse's contributor model, which trains on your
-        data
+      overflow_only: Serve overflow only, including Muse's contributor model, which
+        trains on your data
       add_grok: Same, and Grok 4.7 joins your @large pool so it can take larger work
-      no_contributor:
-        Serve overflow only, with Muse's contributor model swapped for the regular one
+      no_contributor: Serve overflow only, with Muse's contributor model swapped for
+        the regular one
     default: overflow_only
-    why: Your pools already work this way, and the contributor model's share should fall
+    why: Your pools already work this way, and the contributor model's share should
+      fall
     answer: overflow_only
   borrowed_effort:
     ask: What effort should Opus run at when a smaller size borrows it?
@@ -124,7 +116,7 @@ decisions:
     ask: Add a decision record explaining why small sizes may borrow the @large model?
     default: false
     memory:
-      - decisions:usage-pacing
+    - decisions:usage-pacing
     answer: true
 proposed_by: bbugyi200.athena.research.sase-262.plan
 proposed_with: claude/opus
@@ -133,10 +125,11 @@ decided_by: reviewer
 decided_via: tui
 create_time: 2026-12-27 17:27:25
 status: wip
+bead_id: sase-262.1
 ---
 
-- **PROMPT:**
-  [prompts/202612/usage_pacing.md](https://github.com/sase-org/sase--agents/blob/main/prompts/202612/usage_pacing.md)
+- **PROMPT:** [prompts/202612/usage_pacing.md](https://github.com/sase-org/sase--agents/blob/main/prompts/202612/usage_pacing.md)
+- **BEAD:** [sase-262.1](https://github.com/sase-org/sase--beads/blob/main/pages/sase-262/sase-262.1.md)
 
 # Plan: Usage pacing for size aliases
 
