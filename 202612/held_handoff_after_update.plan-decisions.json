@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "auto_readopt",
+      "kind": "toggle",
+      "ask": "Should SASE start a broken handoff again by itself when a sase update caused the break?",
+      "why": "Only the handoff repeats, preserving the finished turn and any uncommitted work",
+      "default": true,
+      "effective_default": true,
+      "requested_verified": false
+    },
+    {
+      "id": "restart_two",
+      "kind": "toggle",
+      "ask": "Should the coder start the two stalled apollo agents again as its first step?",
+      "why": "Both beads are still in progress and their finished work is waiting",
+      "default": true,
+      "effective_default": true,
+      "requested_verified": false
+    }
+  ]
+}
