@@ -1,0 +1,90 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "retired_projects",
+      "kind": "choice",
+      "ask": "Should the config also list the two disabled projects, tailnet-old and bob-sase?",
+      "why": "GitHub redirects both old names to repositories already in the list",
+      "choices": [
+        {
+          "key": "leave_out",
+          "label": "List the 14 enabled projects including fleet and sase-bob"
+        },
+        {
+          "key": "include",
+          "label": "List all 16. Another machine could then clone the same two repos twice"
+        }
+      ],
+      "default": "leave_out",
+      "effective_default": "leave_out",
+      "requested_verified": false
+    },
+    {
+      "id": "glossary_notes",
+      "kind": "toggle",
+      "ask": "Update the glossary's Sase Project and Project Tag entries for configured projects?",
+      "default": true,
+      "effective_default": true,
+      "memory": {
+        "selectors": [
+          "glossary:sase-project",
+          "glossary:project-tag"
+        ]
+      },
+      "corrects": "A sase project is a named unit of work registered with SASE.",
+      "provenance": "correction",
+      "requested_verified": true,
+      "resolved": [
+        {
+          "selector": "glossary:sase-project",
+          "kind": "web",
+          "scope": "project",
+          "path": "sase/memory/glossary.md",
+          "type": "web",
+          "exists": true,
+          "strands": [
+            "Sase Project",
+            "Macro",
+            "Project Tag",
+            "Sase Agent",
+            "Macro Invocation",
+            "Patch",
+            "Sase Agent Session",
+            "Sase Turn",
+            "Agent Turn",
+            "Sase Workspace",
+            "Stitch",
+            "Sase Monitor",
+            "Gate Turn",
+            "Sase Gate"
+          ]
+        },
+        {
+          "selector": "glossary:project-tag",
+          "kind": "web",
+          "scope": "project",
+          "path": "sase/memory/glossary.md",
+          "type": "web",
+          "exists": true,
+          "strands": [
+            "Project Tag",
+            "Sase Project",
+            "Sase Agent",
+            "Macro Invocation",
+            "Patch",
+            "Macro",
+            "Sase Agent Session",
+            "Sase Turn",
+            "Agent Turn",
+            "Sase Workspace",
+            "Stitch",
+            "Sase Monitor",
+            "Gate Turn",
+            "Sase Gate"
+          ]
+        }
+      ]
+    }
+  ]
+}
