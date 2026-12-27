@@ -64,7 +64,7 @@ parent_bead: sase-259
 decided_by: reviewer
 decided_via: tui
 create_time: 2026-12-26 18:09:44
-status: wip
+status: done
 bead_id: sase-259.1
 ---
 
