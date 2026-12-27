@@ -1,102 +1,91 @@
 ---
 tier: epic
 title: Pause working agents across a reboot
-goal:
-  Keep each interrupted agent's workspace safe and continue it exactly once when the
-  restart policy or the user says to.
+goal: Keep each interrupted agent's workspace safe and continue it exactly once when
+  the restart policy or the user says to.
 phases:
-  - id: origin
-    title: Distinguish a reboot from a personal hijack
-    size: medium
-    depends_on: []
-    description:
-      "origin: carry reboot provenance through the Rust ledger, recovery markers, scan
-      wires and continuation prompt, with compatible Python adapters."
-  - id: readback
-    title: Verify the saved work in every checkout
-    size: medium
-    depends_on: []
-    description:
-      "readback: read back each local rescue snapshot, compare it with the source, and
-      return proof or an explicit failure for the whole workspace."
-  - id: rules
-    title: Decide when a pause can continue
-    size: medium
-    depends_on:
-      - origin
-    description:
-      "rules: extend the Rust restart and hijack rules for exact custody, consent,
-      explicit resume, expiry warnings and replay after a crash."
-  - id: labels
-    title: Show paused agents everywhere
-    size: medium
-    depends_on:
-      - rules
-    description:
-      "labels: project the reboot label through agent list, TUI rows, mobile and fleet
-      while preserving the existing recovery actions and stopped grouping."
-  - id: hold
-    title: Take custody before releasing restart protection
-    size: medium
-    depends_on:
-      - rules
-      - readback
-    description:
-      "hold: provide an idempotent pause operation for a running turn or one from an
-      ended boot, using hijack settlement and verified snapshots."
-  - id: expiry
-    title: Warn before a paused workspace expires
-    size: small
-    depends_on:
-      - hold
-    description:
-      "expiry: post and remember a warning ahead of the configured deadline and keep
-      expiry safe on a missed tick, failed notification or failed snapshot."
-  - id: successor
-    title: Continue in the same workspace once
-    size: medium
-    depends_on:
-      - hold
-    description:
-      "successor: connect restart launch records to the hijack continue transaction and
-      reconcile both records across races and crashes."
-  - id: cli
-    title: Inspect a restart and resume paused agents
-    size: medium
-    depends_on:
-      - successor
-    description:
-      "cli: expose status, JSON and single or bulk resume through the shared recovery
-      service, update the settlement notice and keep bare reboot help-only."
-  - id: startup
-    title: Recover working turns after boot
-    size: medium
-    depends_on:
-      - cli
-      - expiry
-      - labels
-    description:
-      "startup: connect the bounded boot scan and recovery job to pause and
-      continuation, wire the unplanned setting and keep waiting agents independent."
-  - id: exercise
-    title: Prove that a pause preserves work
-    size: medium
-    depends_on:
-      - startup
-    description:
-      "exercise: extend the isolated runner tests through two simulated boots,
-      concurrent resumes, an interrupted finalizer and a mixed epic."
+- id: origin
+  title: Distinguish a reboot from a personal hijack
+  size: medium
+  depends_on: []
+  description: 'origin: carry reboot provenance through the Rust ledger, recovery
+    markers, scan wires and continuation prompt, with compatible Python adapters.'
+- id: readback
+  title: Verify the saved work in every checkout
+  size: medium
+  depends_on: []
+  description: 'readback: read back each local rescue snapshot, compare it with the
+    source, and return proof or an explicit failure for the whole workspace.'
+- id: rules
+  title: Decide when a pause can continue
+  size: medium
+  depends_on:
+  - origin
+  description: 'rules: extend the Rust restart and hijack rules for exact custody,
+    consent, explicit resume, expiry warnings and replay after a crash.'
+- id: labels
+  title: Show paused agents everywhere
+  size: medium
+  depends_on:
+  - rules
+  description: 'labels: project the reboot label through agent list, TUI rows, mobile
+    and fleet while preserving the existing recovery actions and stopped grouping.'
+- id: hold
+  title: Take custody before releasing restart protection
+  size: medium
+  depends_on:
+  - rules
+  - readback
+  description: 'hold: provide an idempotent pause operation for a running turn or
+    one from an ended boot, using hijack settlement and verified snapshots.'
+- id: expiry
+  title: Warn before a paused workspace expires
+  size: small
+  depends_on:
+  - hold
+  description: 'expiry: post and remember a warning ahead of the configured deadline
+    and keep expiry safe on a missed tick, failed notification or failed snapshot.'
+- id: successor
+  title: Continue in the same workspace once
+  size: medium
+  depends_on:
+  - hold
+  description: 'successor: connect restart launch records to the hijack continue transaction
+    and reconcile both records across races and crashes.'
+- id: cli
+  title: Inspect a restart and resume paused agents
+  size: medium
+  depends_on:
+  - successor
+  description: 'cli: expose status, JSON and single or bulk resume through the shared
+    recovery service, update the settlement notice and keep bare reboot help-only.'
+- id: startup
+  title: Recover working turns after boot
+  size: medium
+  depends_on:
+  - cli
+  - expiry
+  - labels
+  description: 'startup: connect the bounded boot scan and recovery job to pause and
+    continuation, wire the unplanned setting and keep waiting agents independent.'
+- id: exercise
+  title: Prove that a pause preserves work
+  size: medium
+  depends_on:
+  - startup
+  description: 'exercise: extend the isolated runner tests through two simulated boots,
+    concurrent resumes, an interrupted finalizer and a mixed epic.'
 proposed_by: bbugyi200.athena.sase-252.1.7
 proposed_with: codex/gpt-6.3-astra
 parent_bead: sase-252.1.7
 create_time: 2026-12-27 15:08:01
 status: wip
+bead_id: sase-252.1.7.1
 ---
 
-- **PROMPT:**
-  [prompts/202612/reboot_paused_agents.md](https://github.com/sase-org/sase--agents/blob/main/prompts/202612/reboot_paused_agents.md)
-- **PARENT:**
-  [202612/seamless_reboots.md](https://github.com/sase-org/sase--plans/blob/main/202612/seamless_reboots.md)
+- **PROMPT:** [prompts/202612/reboot_paused_agents.md](https://github.com/sase-org/sase--agents/blob/main/prompts/202612/reboot_paused_agents.md)
+- **PARENT:** [202612/seamless_reboots.md](https://github.com/sase-org/sase--plans/blob/main/202612/seamless_reboots.md)
+- **BEAD:** [sase-252.1.7.1](https://github.com/sase-org/sase--beads/blob/main/pages/sase-252/sase-252.1.7.1.md)
 
 # Pause working agents across a reboot
 
