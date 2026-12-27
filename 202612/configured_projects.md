@@ -1,15 +1,14 @@
 ---
 tier: epic
 title: Configured projects that set themselves up on first launch
-goal: "On any machine with the user's SASE config, the first `+foo` launch clones and
-  registers the configured project, then starts the agent. Every project in use on
-  athena is in the chezmoi config.
+goal: 'On any machine with the user''s SASE config, the first `+foo` launch clones
+  and registers the configured project, then starts the agent. Every project in use
+  on athena is in the chezmoi config.
 
-  "
+  '
 decisions:
   retired_projects:
-    ask:
-      Should the config also list the two disabled projects, tailnet-old and bob-sase?
+    ask: Should the config also list the two disabled projects, tailnet-old and bob-sase?
     choices:
       leave_out: List the 14 enabled projects including fleet and sase-bob
       include: List all 16. Another machine could then clone the same two repos twice
@@ -17,72 +16,64 @@ decisions:
     why: GitHub redirects both old names to repositories already in the list
     answer: leave_out
   glossary_notes:
-    ask:
-      Update the glossary's Sase Project and Project Tag entries for configured
+    ask: Update the glossary's Sase Project and Project Tag entries for configured
       projects?
     default: true
     memory:
-      - glossary:sase-project
-      - glossary:project-tag
+    - glossary:sase-project
+    - glossary:project-tag
     corrects: A sase project is a named unit of work registered with SASE.
     answer: true
 phases:
-  - id: core
-    title: Match configured projects to this machine's records
-    depends_on: []
-    size: medium
-    description:
-      "core: expose project matching and automatic add checks through PyO3 and describe
-      first launch in editor hovers."
-  - id: config
-    title: The projects config key, tag catalog, and project CLI
-    depends_on:
-      - core
-    size: medium
-    description:
-      "config: add the projects key, feed it into the tag catalog, and make sase project
-      add, list, show, and doctor understand configured names."
-  - id: setup
-    title: Make first-launch onboarding safe to retry
-    depends_on:
-      - config
-    size: medium
-    description:
-      "setup: reuse the add engine under its locks, enforce launch-only restrictions,
-      and verify the resulting checkout and registration."
-  - id: launch
-    title: Set a project up when a launch names it
-    depends_on:
-      - setup
-    size: medium
-    description:
-      "launch: find every configured workspace in a submission and finish setup before
-      spawning, while keeping previews read-only."
-  - id: menu
-    title: Configured projects in the + menu and completions
-    depends_on:
-      - launch
-    size: medium
-    description:
-      "menu: offer configured projects in the + menu, shell and editor completion, and
-      tell TUI users when a launch is setting one up."
-  - id: projects_tab
-    title: Configured projects in the Projects tab
-    depends_on:
-      - launch
-    size: medium
-    description:
-      "projects_tab: show configured projects that are not set up here in the TUI
-      Projects tab, with Enter to set one up."
-  - id: rollout
-    title: Add athena's projects to chezmoi and update the glossary
-    depends_on:
-      - menu
-      - projects_tab
-    size: small
-    description:
-      "rollout: check compatibility, add athena's projects to the shared chezmoi config
-      and apply the approved glossary decision."
+- id: core
+  title: Match configured projects to this machine's records
+  depends_on: []
+  size: medium
+  description: 'core: expose project matching and automatic add checks through PyO3
+    and describe first launch in editor hovers.'
+- id: config
+  title: The projects config key, tag catalog, and project CLI
+  depends_on:
+  - core
+  size: medium
+  description: 'config: add the projects key, feed it into the tag catalog, and make
+    sase project add, list, show, and doctor understand configured names.'
+- id: setup
+  title: Make first-launch onboarding safe to retry
+  depends_on:
+  - config
+  size: medium
+  description: 'setup: reuse the add engine under its locks, enforce launch-only restrictions,
+    and verify the resulting checkout and registration.'
+- id: launch
+  title: Set a project up when a launch names it
+  depends_on:
+  - setup
+  size: medium
+  description: 'launch: find every configured workspace in a submission and finish
+    setup before spawning, while keeping previews read-only.'
+- id: menu
+  title: Configured projects in the + menu and completions
+  depends_on:
+  - launch
+  size: medium
+  description: 'menu: offer configured projects in the + menu, shell and editor completion,
+    and tell TUI users when a launch is setting one up.'
+- id: projects_tab
+  title: Configured projects in the Projects tab
+  depends_on:
+  - launch
+  size: medium
+  description: 'projects_tab: show configured projects that are not set up here in
+    the TUI Projects tab, with Enter to set one up.'
+- id: rollout
+  title: Add athena's projects to chezmoi and update the glossary
+  depends_on:
+  - menu
+  - projects_tab
+  size: small
+  description: 'rollout: check compatibility, add athena''s projects to the shared
+    chezmoi config and apply the approved glossary decision.'
 proposed_by: bbugyi200.athena.sase-260--review
 proposed_with: codex/gpt-6.3-astra
 parent_bead: sase-260
@@ -90,10 +81,11 @@ decided_by: reviewer
 decided_via: tui
 create_time: 2026-12-27 15:45:34
 status: wip
+bead_id: sase-260.1
 ---
 
-- **PROMPT:**
-  [prompts/202612/configured_projects.md](https://github.com/sase-org/sase--agents/blob/main/prompts/202612/configured_projects.md)
+- **PROMPT:** [prompts/202612/configured_projects.md](https://github.com/sase-org/sase--agents/blob/main/prompts/202612/configured_projects.md)
+- **BEAD:** [sase-260.1](https://github.com/sase-org/sase--beads/blob/main/pages/sase-260/sase-260.1.md)
 
 # Plan: Configured projects that set themselves up on first launch
 
