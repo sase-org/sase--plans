@@ -1,131 +1,125 @@
 ---
 tier: epic
 title: Let a Bob task work on a bead that already exists
-goal: "Naming a bead with #for in a Bob task's sase block sends the agent to that bead:
-  nobody else starts it while the run is open, it closes with the run when the work is
-  done, and SASE, the Task Card and the Agent Card all show which run is working on it.
-  The same task can be created from the bead with `sase bob add`.
+goal: 'Naming a bead with #for in a Bob task''s sase block sends the agent to that
+  bead: nobody else starts it while the run is open, it closes with the run when the
+  work is done, and SASE, the Task Card and the Agent Card all show which run is working
+  on it. The same task can be created from the bead with `sase bob add`.
 
-  "
+  '
 decisions:
   close_timing:
     ask: When should the bead close?
     choices:
-      finish:
-        As soon as the agent finishes with a done return; Request changes reopens it
-      accept: Only after you accept the run in Bob; finished work looks open until then
+      finish: As soon as the agent finishes with a done return; Request changes reopens
+        it
+      accept: Only after you accept the run in Bob; finished work looks open until
+        then
     default: finish
     why: It is what you asked for, and it is how bob beads close today
     answer: finish
   research_closes:
     ask: Should a research-only run close the bead when it returns done?
     default: false
-    why: A report rarely fixes a bug, so the bead stays open unless the swarm also plans
+    why: A report rarely fixes a bug, so the bead stays open unless the swarm also
+      plans
     answer: false
   guard_close:
     ask: Should SASE refuse to close a bead by hand while a run is working on it?
     default: false
-    why: SASE allows it today, and the run's review will say the bead was already closed
+    why: SASE allows it today, and the run's review will say the bead was already
+      closed
     answer: false
   macro_word:
     ask: Which word names the bead in the sase block?
     choices:
-      for: "#for:sase-lk reads well with and without keep=true"
-      fixes: "#fixes:sase-lk is clearer for bugs, but false when the bead stays open"
-      bead: "#bead:sase-lk is literal, but close to the citation @bead:sase-lk"
+      for: '#for:sase-lk reads well with and without keep=true'
+      fixes: '#fixes:sase-lk is clearer for bugs, but false when the bead stays open'
+      bead: '#bead:sase-lk is literal, but close to the citation @bead:sase-lk'
     default: for
     why: It stays true when the bead is meant to stay open
     answer: for
   record_link_rule:
-    ask:
-      Add a decision record that a run links to the bead it works on instead of nesting?
+    ask: Add a decision record that a run links to the bead it works on instead of
+      nesting?
     default: false
     memory:
-      - decisions:run-links-to-its-bead
+    - decisions:run-links-to-its-bead
     answer: true
 phases:
-  - id: core
-    title: Store what a run works on, and close it with the run
-    depends_on: []
-    size: medium
-    description:
-      "core: add the immutable works_on field to sase-core beads, the close rule that
-      delivers the named bead with the run, its recovery and relocation handling, and
-      tests."
-  - id: surfaces
-    title: Show the link in SASE and settle every close correctly
-    depends_on:
-      - core
-    size: medium
-    description:
-      "surfaces: pass works_on through sase, show runs on the bead and the bead on the
-      run in the CLI, TUI and bead pages, fix the four places that ignore a second
-      closed bead, move the core pin, and update the docs."
-  - id: syntax
-    title: Read the bead from the sase block, route by it, and refuse bad ones
-    depends_on: []
-    size: medium
-    description:
-      "syntax: ship the #for macro in sase-bob, route by the bead, write a clear warning
-      row for each bad case, show the result in preview and doctor, and refuse to launch
-      until attaching works."
-  - id: bob
-    title: Give bob-cli the three generic facts this needs
-    depends_on: []
-    size: medium
-    description:
-      "bob: add for_bead fields to agent notes, let the requests list include untagged
-      tasks that own a sase block, and report sase_project on capture targets, all
-      without parsing the block."
-  - id: attach
-    title: Attach the bead before the agent can launch
-    depends_on:
-      - surfaces
-      - syntax
-    size: medium
-    description:
-      "attach: stamp works_on on the drafted bead, attach the bead at the claim step so
-      that only one run wins across machines, recheck it at launch, cover sase bob
-      claim, and tell the agent what to do."
-  - id: follow
-    title: Follow the run through redo, cancel and review
-    depends_on:
-      - attach
-      - bob
-    size: medium
-    description:
-      "follow: reopen the bead on Request changes only when the previous run closed it,
-      cancel the run when a person cancels the bead, and report the bead's outcome on
-      the agent note."
-  - id: cards
-    title: Show the bead on the Task Card and the Agent Card
-    depends_on:
-      - syntax
-      - bob
-    size: medium
-    description:
-      "cards: add the For line to the Task Card's launch check and the outcome row to
-      the Agent Card in bob-plugins, with tests, docs and a plugin sync."
-  - id: add
-    title: Create the Bob task from the bead
-    depends_on:
-      - attach
-      - bob
-    size: medium
-    description:
-      "add: build sase bob add, which writes one Bob task for a bead through bob
-      capture, returns the open task when there is one, and never guesses at a note or a
-      title."
-  - id: prove
-    title: Prove the whole flow against real stores
-    depends_on:
-      - follow
-      - add
-    size: medium
-    description:
-      "prove: add end-to-end tests with real sase bead stores for both close paths, two
-      machines, a crash after every step, redo, cancel and sase bob add, and fix what
-      they find."
+- id: core
+  title: Store what a run works on, and close it with the run
+  depends_on: []
+  size: medium
+  description: 'core: add the immutable works_on field to sase-core beads, the close
+    rule that delivers the named bead with the run, its recovery and relocation handling,
+    and tests.'
+- id: surfaces
+  title: Show the link in SASE and settle every close correctly
+  depends_on:
+  - core
+  size: medium
+  description: 'surfaces: pass works_on through sase, show runs on the bead and the
+    bead on the run in the CLI, TUI and bead pages, fix the four places that ignore
+    a second closed bead, move the core pin, and update the docs.'
+- id: syntax
+  title: Read the bead from the sase block, route by it, and refuse bad ones
+  depends_on: []
+  size: medium
+  description: 'syntax: ship the #for macro in sase-bob, route by the bead, write
+    a clear warning row for each bad case, show the result in preview and doctor,
+    and refuse to launch until attaching works.'
+- id: bob
+  title: Give bob-cli the three generic facts this needs
+  depends_on: []
+  size: medium
+  description: 'bob: add for_bead fields to agent notes, let the requests list include
+    untagged tasks that own a sase block, and report sase_project on capture targets,
+    all without parsing the block.'
+- id: attach
+  title: Attach the bead before the agent can launch
+  depends_on:
+  - surfaces
+  - syntax
+  size: medium
+  description: 'attach: stamp works_on on the drafted bead, attach the bead at the
+    claim step so that only one run wins across machines, recheck it at launch, cover
+    sase bob claim, and tell the agent what to do.'
+- id: follow
+  title: Follow the run through redo, cancel and review
+  depends_on:
+  - attach
+  - bob
+  size: medium
+  description: 'follow: reopen the bead on Request changes only when the previous
+    run closed it, cancel the run when a person cancels the bead, and report the bead''s
+    outcome on the agent note.'
+- id: cards
+  title: Show the bead on the Task Card and the Agent Card
+  depends_on:
+  - syntax
+  - bob
+  size: medium
+  description: 'cards: add the For line to the Task Card''s launch check and the outcome
+    row to the Agent Card in bob-plugins, with tests, docs and a plugin sync.'
+- id: add
+  title: Create the Bob task from the bead
+  depends_on:
+  - attach
+  - bob
+  size: medium
+  description: 'add: build sase bob add, which writes one Bob task for a bead through
+    bob capture, returns the open task when there is one, and never guesses at a note
+    or a title.'
+- id: prove
+  title: Prove the whole flow against real stores
+  depends_on:
+  - follow
+  - add
+  size: medium
+  description: 'prove: add end-to-end tests with real sase bead stores for both close
+    paths, two machines, a crash after every step, redo, cancel and sase bob add,
+    and fix what they find.'
 proposed_by: bbugyi200.athena.research.sase-25r.plan
 proposed_with: claude/opus
 parent_bead: sase-25r
@@ -133,10 +127,11 @@ decided_by: reviewer
 decided_via: tui
 create_time: 2026-12-27 12:28:34
 status: wip
+bead_id: sase-25r.1
 ---
 
-- **PROMPT:**
-  [prompts/202612/attach_existing_bead.md](https://github.com/sase-org/sase--agents/blob/main/prompts/202612/attach_existing_bead.md)
+- **PROMPT:** [prompts/202612/attach_existing_bead.md](https://github.com/sase-org/sase--agents/blob/main/prompts/202612/attach_existing_bead.md)
+- **BEAD:** [sase-25r.1](https://github.com/sase-org/sase--beads/blob/main/pages/sase-25r/sase-25r.1.md)
 
 <!-- sase:links:start -->
 
