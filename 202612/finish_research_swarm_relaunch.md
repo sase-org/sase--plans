@@ -1,7 +1,8 @@
 ---
 tier: tale
 title: Keep research retries in their swarm and protect unrelated agents
-goal: Phone retries retain swarm identity, task relaunches protect other agents, and
+goal:
+  Phone retries retain swarm identity, task relaunches protect other agents, and
   sase-25o.1 and its sponsoring task close with evidence.
 size: medium
 proposed_by: bbugyi200.athena.sase-25o.1.land
@@ -14,6 +15,11 @@ status: done
   [202612/strip_research_clan_prefix.md](https://github.com/sase-org/sase--plans/blob/main/202612/strip_research_clan_prefix.md)
 - **BEAD:**
   [sase-25o.1](https://github.com/sase-org/sase--beads/blob/main/pages/sase-25o/sase-25o.1.md)
+- **AGENTS:**
+  - [bbugyi200.athena.sase-25o.1.land](https://github.com/sase-org/sase--agents/blob/main/sessions/bbugyi200.athena.sase-25o.1.land.md)
+- **COMMITS:**
+  - [176678e](https://github.com/sase-org/sase--plans/commit/176678e63728e34e4c8402ca48e5e63d5be121d6)
+    — docs(plans): mark the research swarm rename plan done
 
 # Preserve swarm identity on phone retries and protect other agents during relaunch
 
