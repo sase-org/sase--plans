@@ -1,15 +1,13 @@
 ---
 tier: tale
 title: Turn CI green after usage pacing, and land the epic
-goal:
-  The marker audit and the Archive help golden pass again on master, and epic sase-262.1
-  and its sponsoring task sase-262 are closed.
+goal: The marker audit and the Archive help golden pass again on master, and epic
+  sase-262.1 and its sponsoring task sase-262 are closed.
 size: small
 proposed_by: bbugyi200.athena.sase-262.1.land
 proposed_with: claude/opus
 bead: sase-262.1
-create_time: 2026-12-28 04:33:27
-status: wip
+status: done
 ---
 
 - **PARENT:**
