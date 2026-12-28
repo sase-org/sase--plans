@@ -1,78 +1,72 @@
 ---
 tier: epic
 title: Make sase reboot safe to start and safe to cancel
-goal:
-  Let a person preview and restart this Linux machine while preserving working agents,
-  including when the command dies or the reboot fails.
+goal: Let a person preview and restart this Linux machine while preserving working
+  agents, including when the command dies or the reboot fails.
 phases:
-  - id: rules
-    title: Keep failed saves attached to their reboot and decide when to proceed
-    depends_on: []
-    size: medium
-    description:
-      "rules: complete the planned restart rules in sase-core and its bindings, then
-      integrate the unsaved hold checkpoint and thin facade in sase."
-  - id: preview
-    title: Preview live work and check whether the machine can restart
-    depends_on: []
-    size: medium
-    description:
-      "preview: build a read-only local inventory, before-restart judgments and boot
-      readiness checks, and expose the grouped preview through sase reboot -n."
-  - id: helper
-    title: Authenticate once and wait for an explicit reboot order
-    depends_on: []
-    size: medium
-    description:
-      "helper: implement and isolate the fixed sudo helper, its ready and go protocol,
-      safe cancellation and the unconditional pytest guard."
-  - id: rollback
-    title: Recover paused work when a reboot is called off or abandoned
-    depends_on:
-      - rules
-    size: medium
-    description:
-      "rollback: coordinate ownership and bounded launch holds, reconcile interrupted
-      pauses and continue the right agents once on the same boot from the caller or
-      recovery job."
-  - id: engine
-    title: Wait for commits, pause working agents and order the reboot
-    depends_on:
-      - rules
-      - preview
-      - helper
-      - rollback
-    size: medium
-    description:
-      "engine: implement the shared typed interaction and progress API, durable planned
-      restart, bounded waits, parallel pauses, rescan, order and failure handling."
-  - id: cli
-    title: Drive the shared reboot operation from a terminal
-    depends_on:
-      - engine
-    size: medium
-    description:
-      "cli: wire the bare command, wait and yes flags, progress, terminal cancellation,
-      noninteractive behavior, completion and reference documentation."
-  - id: integration
-    title: Prove shutdown ordering and recovery with real agent processes
-    depends_on:
-      - cli
-    size: medium
-    description:
-      "integration: use the isolated fakey harness and a harmless substitute helper to
-      test the complete command, process death, cancellation races and simulated boot."
+- id: rules
+  title: Keep failed saves attached to their reboot and decide when to proceed
+  depends_on: []
+  size: medium
+  description: 'rules: complete the planned restart rules in sase-core and its bindings,
+    then integrate the unsaved hold checkpoint and thin facade in sase.'
+- id: preview
+  title: Preview live work and check whether the machine can restart
+  depends_on: []
+  size: medium
+  description: 'preview: build a read-only local inventory, before-restart judgments
+    and boot readiness checks, and expose the grouped preview through sase reboot
+    -n.'
+- id: helper
+  title: Authenticate once and wait for an explicit reboot order
+  depends_on: []
+  size: medium
+  description: 'helper: implement and isolate the fixed sudo helper, its ready and
+    go protocol, safe cancellation and the unconditional pytest guard.'
+- id: rollback
+  title: Recover paused work when a reboot is called off or abandoned
+  depends_on:
+  - rules
+  size: medium
+  description: 'rollback: coordinate ownership and bounded launch holds, reconcile
+    interrupted pauses and continue the right agents once on the same boot from the
+    caller or recovery job.'
+- id: engine
+  title: Wait for commits, pause working agents and order the reboot
+  depends_on:
+  - rules
+  - preview
+  - helper
+  - rollback
+  size: medium
+  description: 'engine: implement the shared typed interaction and progress API, durable
+    planned restart, bounded waits, parallel pauses, rescan, order and failure handling.'
+- id: cli
+  title: Drive the shared reboot operation from a terminal
+  depends_on:
+  - engine
+  size: medium
+  description: 'cli: wire the bare command, wait and yes flags, progress, terminal
+    cancellation, noninteractive behavior, completion and reference documentation.'
+- id: integration
+  title: Prove shutdown ordering and recovery with real agent processes
+  depends_on:
+  - cli
+  size: medium
+  description: 'integration: use the isolated fakey harness and a harmless substitute
+    helper to test the complete command, process death, cancellation races and simulated
+    boot.'
 proposed_by: bbugyi200.athena.sase-252.1.8
 proposed_with: codex/gpt-6.3-astra
 parent_bead: sase-252.1.8
 create_time: 2026-12-28 07:58:01
 status: wip
+bead_id: sase-252.1.8.1
 ---
 
-- **PROMPT:**
-  [prompts/202612/planned_reboot.md](https://github.com/sase-org/sase--agents/blob/main/prompts/202612/planned_reboot.md)
-- **PARENT:**
-  [202612/seamless_reboots.md](https://github.com/sase-org/sase--plans/blob/main/202612/seamless_reboots.md)
+- **PROMPT:** [prompts/202612/planned_reboot.md](https://github.com/sase-org/sase--agents/blob/main/prompts/202612/planned_reboot.md)
+- **PARENT:** [202612/seamless_reboots.md](https://github.com/sase-org/sase--plans/blob/main/202612/seamless_reboots.md)
+- **BEAD:** [sase-252.1.8.1](https://github.com/sase-org/sase--beads/blob/main/pages/sase-252/sase-252.1.8.1.md)
 
 # Start a careful reboot from the terminal
 
