@@ -1,8 +1,7 @@
 ---
 tier: epic
 title: Ship sase 0.20.0 from a frozen commit, then script the release train
-goal:
-  sase 0.20.0 (or 0.20.1 if 0.20.0 burns) is on PyPI with proof attached to sase-264,
+goal: sase 0.20.0 (or 0.20.1 if 0.20.0 burns) is on PyPI with proof attached to sase-264,
   and `tools/release_cut` can repeat the same frozen-commit release.
 decisions:
   pypi_publisher:
@@ -11,18 +10,16 @@ decisions:
       not_yet: The first gate asks you to check before anything is frozen
       confirmed: You checked it, so the first gate leaves that step out
     default: not_yet
-    why:
-      Only you can see the setting, and all 31 published versions came from publish.yml
+    why: Only you can see the setting, and all 31 published versions came from publish.yml
     answer: not_yet
   newest_commits:
     ask: May 0.20.0 leave out the newest commits on master?
     choices:
-      leave_out:
-        Freeze today's release PR head plus the repair if no newer head qualifies
-      wait: Wait until a release PR head that contains the repair has a published core
+      leave_out: Freeze today's release PR head plus the repair if no newer head qualifies
+      wait: Wait until a release PR head that contains the repair has a published
+        core
     default: leave_out
-    why:
-      Master needs a sase-core that is not on PyPI yet, and waiting is how releases
+    why: Master needs a sase-core that is not on PyPI yet, and waiting is how releases
       stalled
     answer: leave_out
   weekly_cadence:
@@ -31,7 +28,8 @@ decisions:
       weekly: The runbook says weekly until PyPI grants more sase-core storage
       daily: The runbook keeps the daily target and uses up core storage faster
     default: weekly
-    why: Each release pins a core version that can never be deleted, and space is short
+    why: Each release pins a core version that can never be deleted, and space is
+      short
     answer: weekly
   close_old_phase:
     ask: Should this release's evidence close sase-1n6.11.4 ("First steward release")?
@@ -44,55 +42,50 @@ decisions:
   frozen_commit_record:
     ask: Add a decision record saying that sase releases ship a frozen commit?
     memory:
-      - decisions:frozen-commit-releases
+    - decisions:frozen-commit-releases
     default: false
     answer: true
 phases:
-  - id: confirm-repair
-    title: Make the PyPI confirm jobs able to pass
-    depends_on: []
-    size: medium
-    description:
-      "confirm-repair: in one commit, fix the crashing install check, the family check,
-      the skipped-job conditions, and the late isolation variables in release.yml, with
-      tests that run the check."
-  - id: rehearse
-    title: Freeze the 0.20.0 candidate and rehearse it
-    depends_on:
-      - confirm-repair
-    size: medium
-    expect_commit: false
-    description:
-      "rehearse: pick the commit, gate the steward pause and branch push, then rehearse
-      until qualify and exercise are green. No commit: the approved gate pushes the
-      branch and the rest is CI."
-  - id: publish
-    title: Tag, publish, and prove 0.20.0
-    depends_on:
-      - rehearse
-    size: medium
-    expect_commit: false
-    description:
-      "publish: gate the tag and publish, watch release.yml through confirm, attach the
-      PyPI proof to sase-264, and gate the steward restart. No commit: it only runs and
-      verifies the release."
-  - id: version-back
-    title: Copy the version bump to master
-    depends_on:
-      - publish
-    size: small
-    description:
-      "version-back: apply the six version files to master and set last-release-sha to
-      the frozen base, so the next release notes start in the right place."
-  - id: release-cut
-    title: Script the frozen-commit release
-    depends_on:
-      - version-back
-    size: medium
-    description:
-      "release-cut: add tools/release_cut (plan, freeze, tag, copy-back, proof), prove
-      it by replaying 0.20.0 in a scratch clone, and rewrite the release train docs
-      around it."
+- id: confirm-repair
+  title: Make the PyPI confirm jobs able to pass
+  depends_on: []
+  size: medium
+  description: 'confirm-repair: in one commit, fix the crashing install check, the
+    family check, the skipped-job conditions, and the late isolation variables in
+    release.yml, with tests that run the check.'
+- id: rehearse
+  title: Freeze the 0.20.0 candidate and rehearse it
+  depends_on:
+  - confirm-repair
+  size: medium
+  expect_commit: false
+  description: 'rehearse: pick the commit, gate the steward pause and branch push,
+    then rehearse until qualify and exercise are green. No commit: the approved gate
+    pushes the branch and the rest is CI.'
+- id: publish
+  title: Tag, publish, and prove 0.20.0
+  depends_on:
+  - rehearse
+  size: medium
+  expect_commit: false
+  description: 'publish: gate the tag and publish, watch release.yml through confirm,
+    attach the PyPI proof to sase-264, and gate the steward restart. No commit: it
+    only runs and verifies the release.'
+- id: version-back
+  title: Copy the version bump to master
+  depends_on:
+  - publish
+  size: small
+  description: 'version-back: apply the six version files to master and set last-release-sha
+    to the frozen base, so the next release notes start in the right place.'
+- id: release-cut
+  title: Script the frozen-commit release
+  depends_on:
+  - version-back
+  size: medium
+  description: 'release-cut: add tools/release_cut (plan, freeze, tag, copy-back,
+    proof), prove it by replaying 0.20.0 in a scratch clone, and rewrite the release
+    train docs around it.'
 proposed_by: bbugyi200.athena.sase-264.plan
 proposed_with: claude/opus
 parent_bead: sase-264
@@ -100,10 +93,11 @@ decided_by: reviewer
 decided_via: tui
 create_time: 2026-12-27 19:04:13
 status: wip
+bead_id: sase-264.1
 ---
 
-- **PROMPT:**
-  [prompts/202612/release_train_frozen_commit.md](https://github.com/sase-org/sase--agents/blob/main/prompts/202612/release_train_frozen_commit.md)
+- **PROMPT:** [prompts/202612/release_train_frozen_commit.md](https://github.com/sase-org/sase--agents/blob/main/prompts/202612/release_train_frozen_commit.md)
+- **BEAD:** [sase-264.1](https://github.com/sase-org/sase--beads/blob/main/pages/sase-264/sase-264.1.md)
 
 <!-- sase:links:start -->
 
