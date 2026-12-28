@@ -1,15 +1,13 @@
 ---
 tier: tale
 title: Say when something else closed the bead a run worked on, and land the epic
-goal:
-  The Agent Card says "Also closed" only when the run itself closed the bead, and epic
-  sase-25r.1 and its sponsoring task sase-25r are closed.
+goal: The Agent Card says "Also closed" only when the run itself closed the bead,
+  and epic sase-25r.1 and its sponsoring task sase-25r are closed.
 size: medium
 proposed_by: bbugyi200.athena.sase-25r.1.land
 proposed_with: claude/opus
 bead: sase-25r.1
-create_time: 2026-12-27 21:31:48
-status: wip
+status: done
 ---
 
 - **PARENT:**
