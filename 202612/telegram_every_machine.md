@@ -99,7 +99,7 @@ parent_bead: sase-25a
 decided_by: reviewer
 decided_via: tui
 create_time: 2026-12-26 20:51:38
-status: wip
+status: done
 bead_id: sase-25a.1
 ---
 
