@@ -1,9 +1,8 @@
 ---
 tier: tale
 title: Turn CI green after usage pacing, and land the epic
-goal:
-  The marker audit and the Archive help golden pass again on master, and epic sase-262.1
-  and its sponsoring task sase-262 are closed.
+goal: The marker audit and the Archive help golden pass again on master, and epic
+  sase-262.1 and its sponsoring task sase-262 are closed.
 size: small
 proposed_by: bbugyi200.athena.sase-262.1.land
 proposed_with: claude/opus
@@ -15,11 +14,6 @@ status: done
   [202612/usage_pacing.md](https://github.com/sase-org/sase--plans/blob/main/202612/usage_pacing.md)
 - **BEAD:**
   [sase-262.1](https://github.com/sase-org/sase--beads/blob/main/pages/sase-262/sase-262.1.md)
-- **AGENTS:**
-  - [bbugyi200.athena.sase-262.1.land](https://github.com/sase-org/sase--agents/blob/main/sessions/bbugyi200.athena.sase-262.1.land.md)
-- **COMMITS:**
-  - [25266b3](https://github.com/sase-org/sase/commit/25266b39a806bb750105bd5e285a61141d34ac5b)
-    — test(usage): cover queued model metadata reads and refresh Archive help
 
 # Plan: Turn CI green after usage pacing, and land the epic
 
