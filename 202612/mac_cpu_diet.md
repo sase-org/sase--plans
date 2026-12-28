@@ -1,10 +1,10 @@
 ---
 tier: epic
 title: Cut SASE's idle CPU use on the MacBook
-goal: "SASE uses 60% of one core or less on the idle MacBook, down from about 90%, and
-  every SASE feature that works there today still works.
+goal: 'SASE uses 60% of one core or less on the idle MacBook, down from about 90%,
+  and every SASE feature that works there today still works.
 
-  "
+  '
 decisions:
   epic_recovery:
     ask: Check for stranded epics on the Mac every five minutes instead of every minute?
@@ -14,9 +14,8 @@ decisions:
   tmux_refresh:
     ask: Refresh the Mac's tmux status line every 10 seconds instead of every 2?
     default: true
-    why:
-      It costs about as much CPU as the TUI. The timer and load figures update less
-      often.
+    why: It costs about as much CPU as the TUI. The timer and load figures update
+      less often.
     answer: true
   process_checks:
     ask: Where should the new macOS process checks live?
@@ -32,64 +31,57 @@ decisions:
     why: It has little effect on idle CPU.
     answer: false
 phases:
-  - id: cache
-    title: Let an old bead cache rebuild itself
-    depends_on: []
-    size: medium
-    description:
-      "cache: make sase-core rebuild a bead cache from an older schema instead of
-      failing on it, and move the core pin in sase."
-  - id: process-checks
-    title: Check processes on macOS without starting ps
-    depends_on: []
-    size: medium
-    description:
-      "process-checks: read process state, start time and boot time through macOS system
-      calls, keeping the commands as a fallback."
-  - id: check-order
-    title: Do the cheap check first
-    depends_on: []
-    size: small
-    description:
-      "check-order: skip workspace lookups for Patches that need no check, and skip a
-      second Git cleanup when nothing changed."
-  - id: mac-recipe
-    title: Measure SASE's CPU and memory on macOS
-    depends_on: []
-    size: small
-    description:
-      "mac-recipe: add a macOS measurement recipe to the performance runbook and record
-      the Mac's numbers before any fix."
-  - id: cleanup-trigger
-    title: Start the cleanup job only when a process has died
-    depends_on:
-      - cache
-      - process-checks
-    size: medium
-    description:
-      "cleanup-trigger: add a process_exit job trigger so stale_running_cleanup stops
-      starting every five seconds for nothing."
-  - id: mac-settings
-    title: Mac settings
-    depends_on:
-      - mac-recipe
-    size: small
-    description:
-      "mac-settings: turn off one Linux-only job on the Mac, slow three others, and
-      apply the reviewer's tmux and agent limit choices."
-  - id: mac-rollout
-    title: Update the Mac, measure and check it
-    depends_on:
-      - cache
-      - process-checks
-      - check-order
-      - mac-recipe
-      - cleanup-trigger
-      - mac-settings
-    size: medium
-    description:
-      "mac-rollout: put the changes on the Mac after approval, measure again, check that
-      its features work, and record the result."
+- id: cache
+  title: Let an old bead cache rebuild itself
+  depends_on: []
+  size: medium
+  description: 'cache: make sase-core rebuild a bead cache from an older schema instead
+    of failing on it, and move the core pin in sase.'
+- id: process-checks
+  title: Check processes on macOS without starting ps
+  depends_on: []
+  size: medium
+  description: 'process-checks: read process state, start time and boot time through
+    macOS system calls, keeping the commands as a fallback.'
+- id: check-order
+  title: Do the cheap check first
+  depends_on: []
+  size: small
+  description: 'check-order: skip workspace lookups for Patches that need no check,
+    and skip a second Git cleanup when nothing changed.'
+- id: mac-recipe
+  title: Measure SASE's CPU and memory on macOS
+  depends_on: []
+  size: small
+  description: 'mac-recipe: add a macOS measurement recipe to the performance runbook
+    and record the Mac''s numbers before any fix.'
+- id: cleanup-trigger
+  title: Start the cleanup job only when a process has died
+  depends_on:
+  - cache
+  - process-checks
+  size: medium
+  description: 'cleanup-trigger: add a process_exit job trigger so stale_running_cleanup
+    stops starting every five seconds for nothing.'
+- id: mac-settings
+  title: Mac settings
+  depends_on:
+  - mac-recipe
+  size: small
+  description: 'mac-settings: turn off one Linux-only job on the Mac, slow three others,
+    and apply the reviewer''s tmux and agent limit choices.'
+- id: mac-rollout
+  title: Update the Mac, measure and check it
+  depends_on:
+  - cache
+  - process-checks
+  - check-order
+  - mac-recipe
+  - cleanup-trigger
+  - mac-settings
+  size: medium
+  description: 'mac-rollout: put the changes on the Mac after approval, measure again,
+    check that its features work, and record the result.'
 proposed_by: bbugyi200.athena.sase-26s.plan
 proposed_with: claude/opus
 parent_bead: sase-26s
@@ -97,10 +89,11 @@ decided_by: reviewer
 decided_via: tui
 create_time: 2026-12-28 15:53:10
 status: wip
+bead_id: sase-26s.1
 ---
 
-- **PROMPT:**
-  [prompts/202612/mac_cpu_diet.md](https://github.com/sase-org/sase--agents/blob/main/prompts/202612/mac_cpu_diet.md)
+- **PROMPT:** [prompts/202612/mac_cpu_diet.md](https://github.com/sase-org/sase--agents/blob/main/prompts/202612/mac_cpu_diet.md)
+- **BEAD:** [sase-26s.1](https://github.com/sase-org/sase--beads/blob/main/pages/sase-26s/sase-26s.1.md)
 
 # Plan: Cut SASE's idle CPU use on the MacBook
 
