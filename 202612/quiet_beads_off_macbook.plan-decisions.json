@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "stranded",
+      "kind": "choice",
+      "ask": "Should every machine except the MacBook also silence \"Stranded bead\" alerts?",
+      "why": "These alerts are local. The Mac had no copies of the alerts on athena and apollo.",
+      "choices": [
+        {
+          "key": "announce",
+          "label": "Keep the toast and bell on the machine that detects the blocked work"
+        },
+        {
+          "key": "quiet",
+          "label": "Keep these alerts in the Wait tab without a toast or sound outside the MacBook"
+        }
+      ],
+      "default": "announce",
+      "effective_default": "announce",
+      "requested_verified": false
+    }
+  ]
+}
