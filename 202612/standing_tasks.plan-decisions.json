@@ -1,0 +1,91 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "land_unreviewed",
+      "kind": "toggle",
+      "ask": "May file splits and docs refreshes keep landing without an Obsidian task for each run?",
+      "why": "They land without your review today; you would gain a record and an alert.",
+      "default": true,
+      "effective_default": true,
+      "requested_verified": false
+    },
+    {
+      "id": "splits_per_day",
+      "kind": "choice",
+      "ask": "How many file splits may start in one day?",
+      "why": "It stops a runaway loop and still clears the backlog.",
+      "choices": [
+        {
+          "key": "twelve",
+          "label": "In a 30-day replay the backlog peaked at 18 files and then cleared"
+        },
+        {
+          "key": "forty",
+          "label": "Close to no limit; the busiest day so far landed 31"
+        }
+      ],
+      "default": "twelve",
+      "effective_default": "twelve",
+      "requested_verified": false
+    },
+    {
+      "id": "bob_cli_repairs",
+      "kind": "toggle",
+      "ask": "May a failing bob-cli release start its own repair, which you review in Obsidian?",
+      "why": "Releases have failed since December 16 while the known fix waited for a launch.",
+      "default": true,
+      "effective_default": true,
+      "requested_verified": false
+    },
+    {
+      "id": "glossary_entries",
+      "kind": "toggle",
+      "ask": "Turn on the two Standing Task glossary entries you asked for in requirement 1 (sase and bob-cli)?",
+      "default": false,
+      "effective_default": false,
+      "memory": {
+        "selectors": [
+          "glossary:standing-task"
+        ]
+      },
+      "provenance": "not_asked",
+      "requested_verified": false,
+      "resolved": [
+        {
+          "selector": "glossary:standing-task",
+          "kind": "strand",
+          "scope": "project",
+          "path": "sase/memory/glossary/standing-task.md",
+          "type": "strand",
+          "exists": false
+        }
+      ]
+    },
+    {
+      "id": "beads_note",
+      "kind": "toggle",
+      "ask": "Correct the +1 rule in the beads note, which will not hold for standing tasks?",
+      "default": true,
+      "effective_default": true,
+      "memory": {
+        "selectors": [
+          "sase_beads.md"
+        ]
+      },
+      "corrects": "Adding the first valid +1 to an `open` task atomically promotes it to `ready`.",
+      "provenance": "correction",
+      "requested_verified": true,
+      "resolved": [
+        {
+          "selector": "sase_beads.md",
+          "kind": "note",
+          "scope": "project",
+          "path": "sase_beads.md",
+          "type": "reference",
+          "exists": true
+        }
+      ]
+    }
+  ]
+}
