@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "epic_recovery",
+      "kind": "toggle",
+      "ask": "Check for stranded epics on the Mac every five minutes instead of every minute?",
+      "why": "It is a fallback path, and the Mac runs at most two agents.",
+      "default": true,
+      "effective_default": true,
+      "requested_verified": false
+    },
+    {
+      "id": "tmux_refresh",
+      "kind": "toggle",
+      "ask": "Refresh the Mac's tmux status line every 10 seconds instead of every 2?",
+      "why": "It costs about as much CPU as the TUI. The timer and load figures update less often.",
+      "default": true,
+      "effective_default": true,
+      "requested_verified": false
+    },
+    {
+      "id": "process_checks",
+      "kind": "choice",
+      "ask": "Where should the new macOS process checks live?",
+      "why": "The current checks are in Python, and the stored format does not change.",
+      "choices": [
+        {
+          "key": "python",
+          "label": "Small change to the existing helpers; ships without a new core build"
+        },
+        {
+          "key": "rust",
+          "label": "Shared with other frontends, but needs a new core binding and a pin move"
+        }
+      ],
+      "default": "python",
+      "effective_default": "python",
+      "requested_verified": false
+    },
+    {
+      "id": "agent_limit",
+      "kind": "toggle",
+      "ask": "Lower the Mac's agent limit from two to one as well?",
+      "why": "It has little effect on idle CPU.",
+      "default": false,
+      "effective_default": false,
+      "requested_verified": false
+    }
+  ]
+}
