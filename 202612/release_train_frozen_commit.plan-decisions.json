@@ -1,0 +1,105 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "pypi_publisher",
+      "kind": "choice",
+      "ask": "Have you already checked that PyPI accepts sase uploads from release.yml?",
+      "why": "Only you can see the setting, and all 31 published versions came from publish.yml",
+      "choices": [
+        {
+          "key": "not_yet",
+          "label": "The first gate asks you to check before anything is frozen"
+        },
+        {
+          "key": "confirmed",
+          "label": "You checked it, so the first gate leaves that step out"
+        }
+      ],
+      "default": "not_yet",
+      "effective_default": "not_yet",
+      "requested_verified": false
+    },
+    {
+      "id": "newest_commits",
+      "kind": "choice",
+      "ask": "May 0.20.0 leave out the newest commits on master?",
+      "why": "Master needs a sase-core that is not on PyPI yet, and waiting is how releases stalled",
+      "choices": [
+        {
+          "key": "leave_out",
+          "label": "Freeze today's release PR head plus the repair if no newer head qualifies"
+        },
+        {
+          "key": "wait",
+          "label": "Wait until a release PR head that contains the repair has a published core"
+        }
+      ],
+      "default": "leave_out",
+      "effective_default": "leave_out",
+      "requested_verified": false
+    },
+    {
+      "id": "weekly_cadence",
+      "kind": "choice",
+      "ask": "Is one sase release a week enough for now?",
+      "why": "Each release pins a core version that can never be deleted, and space is short",
+      "choices": [
+        {
+          "key": "weekly",
+          "label": "The runbook says weekly until PyPI grants more sase-core storage"
+        },
+        {
+          "key": "daily",
+          "label": "The runbook keeps the daily target and uses up core storage faster"
+        }
+      ],
+      "default": "weekly",
+      "effective_default": "weekly",
+      "requested_verified": false
+    },
+    {
+      "id": "close_old_phase",
+      "kind": "choice",
+      "ask": "Should this release's evidence close sase-1n6.11.4 (\"First steward release\")?",
+      "why": "It has waited since November for a first real release",
+      "choices": [
+        {
+          "key": "close",
+          "label": "Closed with a note that a person, not the steward, shipped it"
+        },
+        {
+          "key": "keep",
+          "label": "Stays open with the evidence added as a note"
+        }
+      ],
+      "default": "close",
+      "effective_default": "close",
+      "requested_verified": false
+    },
+    {
+      "id": "frozen_commit_record",
+      "kind": "toggle",
+      "ask": "Add a decision record saying that sase releases ship a frozen commit?",
+      "default": false,
+      "effective_default": false,
+      "memory": {
+        "selectors": [
+          "decisions:frozen-commit-releases"
+        ]
+      },
+      "provenance": "not_asked",
+      "requested_verified": false,
+      "resolved": [
+        {
+          "selector": "decisions:frozen-commit-releases",
+          "kind": "strand",
+          "scope": "project",
+          "path": "sase/memory/decisions/frozen-commit-releases.md",
+          "type": "strand",
+          "exists": false
+        }
+      ]
+    }
+  ]
+}
