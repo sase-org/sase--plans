@@ -1,15 +1,14 @@
 ---
 tier: epic
 title: Standing tasks for every scheduled agent
-goal:
-  "A scheduled job starts agents only through an open standing task: a bead whose title
-  should stay true. Every run is recorded, checked again afterwards, and stopped after
-  repeated misses. File splits, docs refreshes and bob-cli release repairs run this way."
+goal: 'A scheduled job starts agents only through an open standing task: a bead whose
+  title should stay true. Every run is recorded, checked again afterwards, and stopped
+  after repeated misses. File splits, docs refreshes and bob-cli release repairs run
+  this way.'
 decisions:
   land_unreviewed:
-    ask:
-      May file splits and docs refreshes keep landing without an Obsidian task for each
-      run?
+    ask: May file splits and docs refreshes keep landing without an Obsidian task
+      for each run?
     default: true
     why: They land without your review today; you would gain a record and an alert.
     answer: true
@@ -22,137 +21,124 @@ decisions:
     why: It stops a runaway loop and still clears the backlog.
     answer: twelve
   bob_cli_repairs:
-    ask:
-      May a failing bob-cli release start its own repair, which you review in Obsidian?
+    ask: May a failing bob-cli release start its own repair, which you review in Obsidian?
     default: true
     why: Releases have failed since December 16 while the known fix waited for a launch.
     answer: true
   glossary_entries:
-    ask:
-      Turn on the two Standing Task glossary entries you asked for in requirement 1
-      (sase and bob-cli)?
+    ask: Turn on the two Standing Task glossary entries you asked for in requirement
+      1 (sase and bob-cli)?
     default: false
     memory:
-      - glossary:standing-task
+    - glossary:standing-task
     answer: true
   beads_note:
     ask: Correct the +1 rule in the beads note, which will not hold for standing tasks?
     default: true
     memory:
-      - sase_beads.md
-    corrects:
-      Adding the first valid +1 to an `open` task atomically promotes it to `ready`.
+    - sase_beads.md
+    corrects: Adding the first valid +1 to an `open` task atomically promotes it to
+      `ready`.
     answer: true
 phases:
-  - id: docs-queue
-    title: Let the docs refresh start again
-    depends_on: []
-    size: small
-    description:
-      "docs-queue: raise the docs refresh queue limit from 1 to 5 in the athena config,
-      and offer a gate that replaces the pair stuck since December 26."
-  - id: core-beads
-    title: Standing task and run rules in the bead store
-    depends_on: []
-    size: medium
-    description:
-      "core-beads: in sase-core, add the rules for standing tasks and runs: one open
-      run, who may close, pause or resume, +1 without triage, starting, settling, and
-      finding runs by index."
-  - id: core-jobs
-    title: Job config, findings and the start decision
-    depends_on: []
-    size: medium
-    description:
-      "core-jobs: in sase-core, accept the standing and runs job keys, let a job result
-      list findings, and add the pure function that decides whether a run may start."
-  - id: beads-cli
-    title: Task types and the sase standing command
-    depends_on:
-      - core-beads
-    size: medium
-    description:
-      "beads-cli: add the standing and run task types, sase standing list, new, pause
-      and resume, folded runs in bead output, the reference page, and the sase memory
-      edits."
-  - id: record
-    title: Record a run, then launch its agents
-    depends_on:
-      - beads-cli
-      - core-jobs
-    size: medium
-    description:
-      "record: make the scheduler record a run before it launches agents, tie every
-      agent to that run, survive crashes without a second copy, and honor cancels while
-      agents wait in the queue."
-  - id: brakes
-    title: Check again, settle the run, and apply the brakes
-    depends_on:
-      - record
-    size: medium
-    description:
-      "brakes: after the last agent ends, run the check again and settle the run; set
-      items aside, pause after three misses, report stuck runs, and add observe mode."
-  - id: start
-    title: Check or start a standing task on request
-    depends_on:
-      - brakes
-    size: medium
-    description:
-      "start: add sase standing check and start; a person's start runs now, and an
-      agent's start becomes a ready run that the existing triage gate asks about."
-  - id: tui
-    title: Standing tasks in the TUI
-    depends_on:
-      - beads-cli
-    size: medium
-    description:
-      "tui: fold runs under their standing task in the Beads list, show its state and
-      newest runs in the detail and preview panes, and update the screenshots."
-  - id: bob-review
-    title: Runs you review in Obsidian
-    depends_on:
-      - brakes
-    size: medium
-    description:
-      "bob-review: add the plugin hook behind review each, implement it in sase-bob with
-      its add command, and add the bob-cli glossary entry."
-  - id: observe
-    title: Compare both jobs without changing them
-    depends_on:
-      - docs-queue
-      - brakes
-    size: small
-    description:
-      "observe: make toobig_split report every oversized file as a finding, then turn on
-      observe mode for toobig_split and refresh_docs on athena."
-  - id: switch
-    title: Move both jobs to standing tasks
-    depends_on:
-      - observe
-      - start
-      - bob-review
-    size: medium
-    description:
-      "switch: after one full day of comparison with every difference explained, ask
-      Bryan through one gate, create the six standing tasks, and move both jobs."
-  - id: bob-release
-    title: Keep bob-cli's daily release landing
-    depends_on:
-      - switch
-      - bob-review
-    size: medium
-    description:
-      "bob-release: add a check that notices when bob-cli's daily release stops landing,
-      and a standing task whose runs Bryan reviews in Obsidian."
-  - id: require
-    title: Refuse scheduled agents without a standing task
-    depends_on:
-      - switch
-    size: small
-    description:
-      "require: refuse agents proposed by a scheduled job that names no standing task,
-      behind a sunset flag that keeps the old behavior reachable."
+- id: docs-queue
+  title: Let the docs refresh start again
+  depends_on: []
+  size: small
+  description: 'docs-queue: raise the docs refresh queue limit from 1 to 5 in the
+    athena config, and offer a gate that replaces the pair stuck since December 26.'
+- id: core-beads
+  title: Standing task and run rules in the bead store
+  depends_on: []
+  size: medium
+  description: 'core-beads: in sase-core, add the rules for standing tasks and runs:
+    one open run, who may close, pause or resume, +1 without triage, starting, settling,
+    and finding runs by index.'
+- id: core-jobs
+  title: Job config, findings and the start decision
+  depends_on: []
+  size: medium
+  description: 'core-jobs: in sase-core, accept the standing and runs job keys, let
+    a job result list findings, and add the pure function that decides whether a run
+    may start.'
+- id: beads-cli
+  title: Task types and the sase standing command
+  depends_on:
+  - core-beads
+  size: medium
+  description: 'beads-cli: add the standing and run task types, sase standing list,
+    new, pause and resume, folded runs in bead output, the reference page, and the
+    sase memory edits.'
+- id: record
+  title: Record a run, then launch its agents
+  depends_on:
+  - beads-cli
+  - core-jobs
+  size: medium
+  description: 'record: make the scheduler record a run before it launches agents,
+    tie every agent to that run, survive crashes without a second copy, and honor
+    cancels while agents wait in the queue.'
+- id: brakes
+  title: Check again, settle the run, and apply the brakes
+  depends_on:
+  - record
+  size: medium
+  description: 'brakes: after the last agent ends, run the check again and settle
+    the run; set items aside, pause after three misses, report stuck runs, and add
+    observe mode.'
+- id: start
+  title: Check or start a standing task on request
+  depends_on:
+  - brakes
+  size: medium
+  description: 'start: add sase standing check and start; a person''s start runs now,
+    and an agent''s start becomes a ready run that the existing triage gate asks about.'
+- id: tui
+  title: Standing tasks in the TUI
+  depends_on:
+  - beads-cli
+  size: medium
+  description: 'tui: fold runs under their standing task in the Beads list, show its
+    state and newest runs in the detail and preview panes, and update the screenshots.'
+- id: bob-review
+  title: Runs you review in Obsidian
+  depends_on:
+  - brakes
+  size: medium
+  description: 'bob-review: add the plugin hook behind review each, implement it in
+    sase-bob with its add command, and add the bob-cli glossary entry.'
+- id: observe
+  title: Compare both jobs without changing them
+  depends_on:
+  - docs-queue
+  - brakes
+  size: small
+  description: 'observe: make toobig_split report every oversized file as a finding,
+    then turn on observe mode for toobig_split and refresh_docs on athena.'
+- id: switch
+  title: Move both jobs to standing tasks
+  depends_on:
+  - observe
+  - start
+  - bob-review
+  size: medium
+  description: 'switch: after one full day of comparison with every difference explained,
+    ask Bryan through one gate, create the six standing tasks, and move both jobs.'
+- id: bob-release
+  title: Keep bob-cli's daily release landing
+  depends_on:
+  - switch
+  - bob-review
+  size: medium
+  description: 'bob-release: add a check that notices when bob-cli''s daily release
+    stops landing, and a standing task whose runs Bryan reviews in Obsidian.'
+- id: require
+  title: Refuse scheduled agents without a standing task
+  depends_on:
+  - switch
+  size: small
+  description: 'require: refuse agents proposed by a scheduled job that names no standing
+    task, behind a sunset flag that keeps the old behavior reachable.'
 proposed_by: bbugyi200.athena.sase-26h.plan
 proposed_with: claude/opus
 parent_bead: sase-26h
@@ -160,10 +146,11 @@ decided_by: reviewer
 decided_via: telegram
 create_time: 2026-12-27 23:41:57
 status: wip
+bead_id: sase-26h.1
 ---
 
-- **PROMPT:**
-  [prompts/202612/standing_tasks.md](https://github.com/sase-org/sase--agents/blob/main/prompts/202612/standing_tasks.md)
+- **PROMPT:** [prompts/202612/standing_tasks.md](https://github.com/sase-org/sase--agents/blob/main/prompts/202612/standing_tasks.md)
+- **BEAD:** [sase-26h.1](https://github.com/sase-org/sase--beads/blob/main/pages/sase-26h/sase-26h.1.md)
 
 # Plan: Standing tasks for every scheduled agent
 
