@@ -1,9 +1,8 @@
 ---
 tier: tale
 title: Say when something else closed the bead a run worked on, and land the epic
-goal:
-  The Agent Card says "Also closed" only when the run itself closed the bead, and epic
-  sase-25r.1 and its sponsoring task sase-25r are closed.
+goal: The Agent Card says "Also closed" only when the run itself closed the bead,
+  and epic sase-25r.1 and its sponsoring task sase-25r are closed.
 size: medium
 proposed_by: bbugyi200.athena.sase-25r.1.land
 proposed_with: claude/opus
@@ -15,11 +14,6 @@ status: done
   [202612/attach_existing_bead.md](https://github.com/sase-org/sase--plans/blob/main/202612/attach_existing_bead.md)
 - **BEAD:**
   [sase-25r.1](https://github.com/sase-org/sase--beads/blob/main/pages/sase-25r/sase-25r.1.md)
-- **AGENTS:**
-  - [bbugyi200.athena.sase-25r.1.land](https://github.com/sase-org/sase--agents/blob/main/sessions/bbugyi200.athena.sase-25r.1.land.md)
-- **COMMITS:**
-  - [b5159cd](https://github.com/bobs-org/sase-bob/commit/b5159cd016ba9447342ddfedbf11916e7c05b17a)
-    — fix(dispatch): credit a bead close only to the run that delivered it
 
 # Plan: Say when something else closed the bead a run worked on, and land the epic
 
