@@ -1,46 +1,43 @@
 ---
 tier: epic
 title: Reboot from the TUI
-goal:
-  From the TUI, a person can preview, start and cancel a careful reboot of this machine.
-  After any restart they can see on the Agents tab what came back, and continue every
-  paused agent with one key.
+goal: From the TUI, a person can preview, start and cancel a careful reboot of this
+  machine. After any restart they can see on the Agents tab what came back, and continue
+  every paused agent with one key.
 phases:
-  - id: screen
-    title: The reboot screen
-    size: medium
-    depends_on: []
-    description:
-      "screen: add Reboot to the Q menu and the command palette, and one screen that
-      previews the restart, runs the shared engine as a live checklist, asks its
-      questions, and can cancel until the order."
-  - id: return
-    title: What came back
-    size: medium
-    depends_on: []
-    description:
-      "return: show one line above the agent list after a restart until it is dealt
-      with, and a Details view that lists each agent with its reason and jumps to it."
-  - id: continue
-    title: Continue the paused agents
-    size: medium
-    depends_on:
-      - screen
-      - return
-    description:
-      "continue: add one key that continues all paused agents, word the recovery panel
-      for a reboot, and join the reboot screen to the return line."
+- id: screen
+  title: The reboot screen
+  size: medium
+  depends_on: []
+  description: 'screen: add Reboot to the Q menu and the command palette, and one
+    screen that previews the restart, runs the shared engine as a live checklist,
+    asks its questions, and can cancel until the order.'
+- id: return
+  title: What came back
+  size: medium
+  depends_on: []
+  description: 'return: show one line above the agent list after a restart until it
+    is dealt with, and a Details view that lists each agent with its reason and jumps
+    to it.'
+- id: continue
+  title: Continue the paused agents
+  size: medium
+  depends_on:
+  - screen
+  - return
+  description: 'continue: add one key that continues all paused agents, word the recovery
+    panel for a reboot, and join the reboot screen to the return line.'
 proposed_by: bbugyi200.athena.sase-252.1.9
 proposed_with: claude/opus
 parent_bead: sase-252.1.9
 create_time: 2026-12-28 23:52:51
 status: wip
+bead_id: sase-252.1.9.1
 ---
 
-- **PROMPT:**
-  [prompts/202612/tui_reboot.md](https://github.com/sase-org/sase--agents/blob/main/prompts/202612/tui_reboot.md)
-- **PARENT:**
-  [202612/seamless_reboots.md](https://github.com/sase-org/sase--plans/blob/main/202612/seamless_reboots.md)
+- **PROMPT:** [prompts/202612/tui_reboot.md](https://github.com/sase-org/sase--agents/blob/main/prompts/202612/tui_reboot.md)
+- **PARENT:** [202612/seamless_reboots.md](https://github.com/sase-org/sase--plans/blob/main/202612/seamless_reboots.md)
+- **BEAD:** [sase-252.1.9.1](https://github.com/sase-org/sase--beads/blob/main/pages/sase-252/sase-252.1.9.1.md)
 
 # Plan: Reboot from the TUI
 
