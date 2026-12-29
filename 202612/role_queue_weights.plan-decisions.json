@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "switch_machines",
+      "kind": "toggle",
+      "ask": "Should the last phase also switch your three machines, once you approve a gate?",
+      "why": "The gate waits until you have installed the new sase, and checks each machine first",
+      "default": true,
+      "effective_default": true,
+      "requested_verified": false
+    },
+    {
+      "id": "swarm_budget",
+      "kind": "choice",
+      "ask": "What should happen to the 1.5x budget in research_swarm and the repr snippet?",
+      "why": "Removing the need for this syntax is one of your stated goals",
+      "choices": [
+        {
+          "key": "drop",
+          "label": "Removed; on the Mac, research then waits while a coder runs"
+        },
+        {
+          "key": "keep",
+          "label": "Kept at 1.5x; research can still start beside a coder on the Mac"
+        }
+      ],
+      "default": "drop",
+      "effective_default": "drop",
+      "requested_verified": false
+    },
+    {
+      "id": "macros_note",
+      "kind": "toggle",
+      "ask": "Correct the budget rule in the macros memory note?",
+      "default": true,
+      "effective_default": true,
+      "memory": {
+        "selectors": [
+          "macros.md"
+        ]
+      },
+      "corrects": "must fit within the resolved budget",
+      "provenance": "correction",
+      "requested_verified": true,
+      "resolved": [
+        {
+          "selector": "macros.md",
+          "kind": "note",
+          "scope": "project",
+          "path": "macros.md",
+          "type": "reference",
+          "exists": true
+        }
+      ]
+    }
+  ]
+}
