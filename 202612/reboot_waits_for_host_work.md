@@ -2,14 +2,12 @@
 tier: tale
 size: medium
 title: Let a reboot wait until SASE has finished its own work
-goal:
-  sase reboot waits for a watched check that is committing and for runners that are
-  still closing down, and the epic sase-252.1.8.1 is closed.
+goal: sase reboot waits for a watched check that is committing and for runners that
+  are still closing down, and the epic sase-252.1.8.1 is closed.
 proposed_by: bbugyi200.athena.sase-252.1.8.1.land
 proposed_with: claude/opus
 bead: sase-252.1.8.1
-create_time: 2026-12-28 21:55:06
-status: wip
+status: done
 ---
 
 - **PARENT:**
