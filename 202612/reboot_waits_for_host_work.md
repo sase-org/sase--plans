@@ -2,9 +2,8 @@
 tier: tale
 size: medium
 title: Let a reboot wait until SASE has finished its own work
-goal:
-  sase reboot waits for a watched check that is committing and for runners that are
-  still closing down, and the epic sase-252.1.8.1 is closed.
+goal: sase reboot waits for a watched check that is committing and for runners that
+  are still closing down, and the epic sase-252.1.8.1 is closed.
 proposed_by: bbugyi200.athena.sase-252.1.8.1.land
 proposed_with: claude/opus
 bead: sase-252.1.8.1
@@ -15,11 +14,6 @@ status: done
   [202612/planned_reboot.md](https://github.com/sase-org/sase--plans/blob/main/202612/planned_reboot.md)
 - **BEAD:**
   [sase-252.1.8.1](https://github.com/sase-org/sase--beads/blob/main/pages/sase-252/sase-252.1.8.1.md)
-- **AGENTS:**
-  - [bbugyi200.athena.sase-252.1.8.1.land](https://github.com/sase-org/sase--agents/blob/main/sessions/bbugyi200.athena.sase-252.1.8.1.land.md)
-- **COMMITS:**
-  - [81c9918](https://github.com/sase-org/sase/commit/81c991868a17f2efcddc31a783ed20230a834e25)
-    — fix(reboot): wait for settling monitors and exiting runners before ordering
 
 # Let a reboot wait until SASE has finished its own work
 
