@@ -1,50 +1,46 @@
 ---
 tier: epic
 title: Let coders, phases, and landers weigh more than planners
-goal: "One setting makes every coder, epic phase, and lander claim 4 capacity units, the
-  approval panel can override it per launch, and Bryan's machines run on 4x limits with
-  today's heavy-agent concurrency under the new role weights and default budgets.
+goal: 'One setting makes every coder, epic phase, and lander claim 4 capacity units,
+  the approval panel can override it per launch, and Bryan''s machines run on 4x limits
+  with today''s heavy-agent concurrency under the new role weights and default budgets.
 
-  "
+  '
 phases:
-  - id: admission
-    title: A budget below an agent's weight means "run alone"
-    depends_on: []
-    size: small
-    description:
-      "admission: in sase-core, lift a per-launch budget to the agent's own weight so it
-      can start on an idle machine, expose the role weight rule, and reserve the
-      plan-decision id `weight`."
-  - id: roles
-    title: Role weights from config, kept for the whole session
-    depends_on:
-      - admission
-    size: medium
-    description:
-      "roles: add `queue.role_weights`, apply it when a session first becomes a coder,
-      phase agent, or lander, and make later turns keep that weight and claim."
-  - id: panel
-    title: Weight row in Custom Approval and `sase bead work --weight`
-    depends_on:
-      - roles
-    size: medium
-    description:
-      "panel: let the reviewer override the weight of a coder or a whole epic, and show
-      the default that applies when the field is blank."
-  - id: switch
-    title: Switch athena, apollo, and the Mac to 4x units
-    depends_on:
-      - panel
-    size: medium
-    description:
-      "switch: change every number that is written in capacity units, then switch the
-      three machines through one gate after old agents drain."
+- id: admission
+  title: A budget below an agent's weight means "run alone"
+  depends_on: []
+  size: small
+  description: 'admission: in sase-core, lift a per-launch budget to the agent''s
+    own weight so it can start on an idle machine, expose the role weight rule, and
+    reserve the plan-decision id `weight`.'
+- id: roles
+  title: Role weights from config, kept for the whole session
+  depends_on:
+  - admission
+  size: medium
+  description: 'roles: add `queue.role_weights`, apply it when a session first becomes
+    a coder, phase agent, or lander, and make later turns keep that weight and claim.'
+- id: panel
+  title: Weight row in Custom Approval and `sase bead work --weight`
+  depends_on:
+  - roles
+  size: medium
+  description: 'panel: let the reviewer override the weight of a coder or a whole
+    epic, and show the default that applies when the field is blank.'
+- id: switch
+  title: Switch athena, apollo, and the Mac to 4x units
+  depends_on:
+  - panel
+  size: medium
+  description: 'switch: change every number that is written in capacity units, then
+    switch the three machines through one gate after old agents drain.'
 decisions:
   switch_machines:
-    ask: Should the last phase also switch your three machines, once you approve a gate?
+    ask: Should the last phase also switch your three machines, once you approve a
+      gate?
     default: true
-    why:
-      The gate waits until you have installed the new sase, and checks each machine
+    why: The gate waits until you have installed the new sase, and checks each machine
       first
     answer: true
   swarm_budget:
@@ -58,7 +54,7 @@ decisions:
   macros_note:
     ask: Correct the budget rule in the macros memory note?
     memory:
-      - macros.md
+    - macros.md
     default: true
     corrects: must fit within the resolved budget
     answer: true
@@ -69,10 +65,11 @@ decided_by: reviewer
 decided_via: tui
 create_time: 2026-12-29 18:30:40
 status: wip
+bead_id: sase-286.1
 ---
 
-- **PROMPT:**
-  [prompts/202612/role_queue_weights.md](https://github.com/sase-org/sase--agents/blob/main/prompts/202612/role_queue_weights.md)
+- **PROMPT:** [prompts/202612/role_queue_weights.md](https://github.com/sase-org/sase--agents/blob/main/prompts/202612/role_queue_weights.md)
+- **BEAD:** [sase-286.1](https://github.com/sase-org/sase--beads/blob/main/pages/sase-286/sase-286.1.md)
 
 # Plan: Let coders, phases, and landers weigh more than planners
 
