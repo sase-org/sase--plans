@@ -1,0 +1,75 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "view_name",
+      "kind": "choice",
+      "ask": "How should agents ask for another project's core memory?",
+      "why": "It batches with other selectors, and for sase-core it is literally the file",
+      "choices": [
+        {
+          "key": "agents_md",
+          "label": "`-p X AGENTS.md`: the name agents already reach for, but it prints less than the file"
+        },
+        {
+          "key": "bare",
+          "label": "`-p X` with no selector: no filename to misread, but one more special form to learn"
+        }
+      ],
+      "default": "agents_md",
+      "effective_default": "agents_md",
+      "requested_verified": false
+    },
+    {
+      "id": "full_view",
+      "kind": "toggle",
+      "ask": "Add a `-F/--full` option that prints another project's untrimmed AGENTS.md?",
+      "why": "The file is on disk, and the view names everything it left out",
+      "default": false,
+      "effective_default": false,
+      "requested_verified": false
+    },
+    {
+      "id": "claude_autoload",
+      "kind": "toggle",
+      "ask": "Stop Claude from auto-loading an opened repo's CLAUDE.md?",
+      "why": "That load is the only safety net when an agent skips the audited read",
+      "default": false,
+      "effective_default": false,
+      "requested_verified": false
+    },
+    {
+      "id": "stray_logs",
+      "kind": "toggle",
+      "ask": "File a task bead to clean up stray log folders such as `bryan` and `dotfiles`?",
+      "why": "This epic stops new ones; deleting old audit logs deserves its own review",
+      "default": true,
+      "effective_default": true,
+      "requested_verified": false
+    },
+    {
+      "id": "reader_record",
+      "kind": "toggle",
+      "ask": "Add the decision record \"audit rows belong to the reader\" to the decisions web?",
+      "default": false,
+      "effective_default": false,
+      "memory": {
+        "selectors": [
+          "decisions:audit-rows-belong-to-the-reader"
+        ]
+      },
+      "provenance": "not_asked",
+      "requested_verified": false,
+      "resolved": [
+        {
+          "selector": "decisions:audit-rows-belong-to-the-reader",
+          "kind": "strand",
+          "scope": "project",
+          "path": "sase/memory/decisions/audit-rows-belong-to-the-reader.md",
+          "type": "strand",
+          "exists": false
+        }
+      ]
+    }
+  ]
+}
