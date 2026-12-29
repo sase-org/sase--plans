@@ -1,22 +1,20 @@
 ---
 tier: epic
 title: Audited, visible reads of other projects' memory
-goal: "An agent can read all of another project's memory, core notes included, with the
-  `sase memory read -p` command it already knows. Each read is recorded once, under the
-  agent that made it, and every SASE screen that shows memory reads says whose memory it
-  was.
+goal: 'An agent can read all of another project''s memory, core notes included, with
+  the `sase memory read -p` command it already knows. Each read is recorded once,
+  under the agent that made it, and every SASE screen that shows memory reads says
+  whose memory it was.
 
-  "
+  '
 decisions:
   view_name:
     ask: How should agents ask for another project's core memory?
     choices:
-      agents_md:
-        "`-p X AGENTS.md`: the name agents already reach for, but it prints less than
-        the file"
-      bare:
-        "`-p X` with no selector: no filename to misread, but one more special form to
-        learn"
+      agents_md: '`-p X AGENTS.md`: the name agents already reach for, but it prints
+        less than the file'
+      bare: '`-p X` with no selector: no filename to misread, but one more special
+        form to learn'
     default: agents_md
     why: It batches with other selectors, and for sase-core it is literally the file
     answer: agents_md
@@ -36,77 +34,71 @@ decisions:
     why: This epic stops new ones; deleting old audit logs deserves its own review
     answer: true
   reader_record:
-    ask: Add the decision record "audit rows belong to the reader" to the decisions web?
+    ask: Add the decision record "audit rows belong to the reader" to the decisions
+      web?
     memory:
-      - decisions:audit-rows-belong-to-the-reader
+    - decisions:audit-rows-belong-to-the-reader
     default: false
     answer: true
 phases:
-  - id: core
-    title: Carry and query the target of a memory read in sase-core
-    depends_on: []
-    size: medium
-    description:
-      "core: add the optional target fields to the memory-read wire, a query that
-      returns every read of one project's memory, and the owning project on memory
-      statistics."
-  - id: quiet
-    title: Stop the idle git rechecks in the MEMORY lane (sase-277)
-    depends_on: []
-    size: medium
-    description:
-      "quiet: recheck a note's history only when HEAD or the note file changed, so rows
-      from a second repo do not add idle git processes; closes sase-277."
-  - id: target
-    title: Resolve which project and checkout `-p` means
-    depends_on: []
-    size: medium
-    description:
-      "target: make `-p` accept opened checkouts and `+name`, allow foreign core notes,
-      refuse home notes with a working command, and put `-p` in every printed hint."
-  - id: readers
-    title: Teach the CLI and shared code to read targeted rows
-    depends_on:
-      - core
-    size: medium
-    description:
-      "readers: parse the target fields, credit each read to the memory's owner, and
-      update `sase memory log`, read reports and version lookups before any such row
-      exists."
-  - id: lanes
-    title: Show whose memory was read in the TUI
-    depends_on:
-      - readers
-    size: medium
-    description:
-      "lanes: add the `+project` chip to the MEMORY lane, clan view, Memory panel and
-      Statistics, and pick the agent's log by its launch project."
-  - id: record
-    title: File each read once, under the reader
-    depends_on:
-      - quiet
-      - target
-      - lanes
-    size: small
-    description:
-      "record: switch the write path so every row lands in the reading agent's log and
-      names its target, with home notes credited to home."
-  - id: view
-    title: Print another project's rules through an audited, trimmed view
-    depends_on:
-      - record
-    size: medium
-    description:
-      "view: let `sase memory read -p` print a project's own rules without the SASE text
-      the agent already has, and record exactly what was printed."
-  - id: prompt
-    title: Ask for the read at the right moment and show misses
-    depends_on:
-      - view
-    size: medium
-    description:
-      'prompt: make `sase repo open` suggest one audited command, show "memory not read"
-      in the WORKSPACES lane, and update both skills.'
+- id: core
+  title: Carry and query the target of a memory read in sase-core
+  depends_on: []
+  size: medium
+  description: 'core: add the optional target fields to the memory-read wire, a query
+    that returns every read of one project''s memory, and the owning project on memory
+    statistics.'
+- id: quiet
+  title: Stop the idle git rechecks in the MEMORY lane (sase-277)
+  depends_on: []
+  size: medium
+  description: 'quiet: recheck a note''s history only when HEAD or the note file changed,
+    so rows from a second repo do not add idle git processes; closes sase-277.'
+- id: target
+  title: Resolve which project and checkout `-p` means
+  depends_on: []
+  size: medium
+  description: 'target: make `-p` accept opened checkouts and `+name`, allow foreign
+    core notes, refuse home notes with a working command, and put `-p` in every printed
+    hint.'
+- id: readers
+  title: Teach the CLI and shared code to read targeted rows
+  depends_on:
+  - core
+  size: medium
+  description: 'readers: parse the target fields, credit each read to the memory''s
+    owner, and update `sase memory log`, read reports and version lookups before any
+    such row exists.'
+- id: lanes
+  title: Show whose memory was read in the TUI
+  depends_on:
+  - readers
+  size: medium
+  description: 'lanes: add the `+project` chip to the MEMORY lane, clan view, Memory
+    panel and Statistics, and pick the agent''s log by its launch project.'
+- id: record
+  title: File each read once, under the reader
+  depends_on:
+  - quiet
+  - target
+  - lanes
+  size: small
+  description: 'record: switch the write path so every row lands in the reading agent''s
+    log and names its target, with home notes credited to home.'
+- id: view
+  title: Print another project's rules through an audited, trimmed view
+  depends_on:
+  - record
+  size: medium
+  description: 'view: let `sase memory read -p` print a project''s own rules without
+    the SASE text the agent already has, and record exactly what was printed.'
+- id: prompt
+  title: Ask for the read at the right moment and show misses
+  depends_on:
+  - view
+  size: medium
+  description: 'prompt: make `sase repo open` suggest one audited command, show "memory
+    not read" in the WORKSPACES lane, and update both skills.'
 proposed_by: bbugyi200.athena.sase-27k.plan
 proposed_with: claude/opus
 parent_bead: sase-27k
@@ -114,10 +106,11 @@ decided_by: reviewer
 decided_via: telegram
 create_time: 2026-12-29 13:13:37
 status: wip
+bead_id: sase-27k.1
 ---
 
-- **PROMPT:**
-  [prompts/202612/cross_project_memory_reads.md](https://github.com/sase-org/sase--agents/blob/main/prompts/202612/cross_project_memory_reads.md)
+- **PROMPT:** [prompts/202612/cross_project_memory_reads.md](https://github.com/sase-org/sase--agents/blob/main/prompts/202612/cross_project_memory_reads.md)
+- **BEAD:** [sase-27k.1](https://github.com/sase-org/sase--beads/blob/main/pages/sase-27k/sase-27k.1.md)
 
 # Plan: Audited, visible reads of other projects' memory
 
