@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "cli_flag",
+      "kind": "toggle",
+      "ask": "Should `sase plan approve` also get a `-c/--capacity N` option?",
+      "why": "The request is the TUI field. `sase plan approve` already accepts `%q:N` via `--prompt`.",
+      "default": false,
+      "effective_default": false,
+      "requested_verified": false
+    }
+  ]
+}
