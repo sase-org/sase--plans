@@ -92,7 +92,7 @@ parent_bead: sase-264
 decided_by: reviewer
 decided_via: tui
 create_time: 2026-12-27 19:04:13
-status: wip
+status: done
 bead_id: sase-264.1
 ---
 
