@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "all_tag_record",
+      "kind": "toggle",
+      "ask": "Record that @all also takes /capacity, replacing the older two-command rule?",
+      "default": true,
+      "effective_default": true,
+      "memory": {
+        "selectors": [
+          "decisions:one-telegram-bot-per-machine",
+          "decisions:all-tag-read-only-commands"
+        ]
+      },
+      "corrects": "`@all` reaches every machine, for `/list` and `/usage` only.",
+      "provenance": "correction",
+      "requested_verified": true,
+      "resolved": [
+        {
+          "selector": "decisions:one-telegram-bot-per-machine",
+          "kind": "web",
+          "scope": "project",
+          "path": "sase/memory/decisions.md",
+          "type": "web",
+          "exists": true,
+          "strands": [
+            "One Telegram Bot Per Machine"
+          ]
+        },
+        {
+          "selector": "decisions:all-tag-read-only-commands",
+          "kind": "strand",
+          "scope": "project",
+          "path": "sase/memory/decisions/all-tag-read-only-commands.md",
+          "type": "strand",
+          "exists": false
+        }
+      ]
+    }
+  ]
+}
