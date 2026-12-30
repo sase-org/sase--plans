@@ -2,9 +2,10 @@
 tier: tale
 size: medium
 title: Keep one stuck agent from stopping `sase bead work`
-goal: '`sase bead work` saves the unfinished work of an earlier agent and relaunches
-  its phase, starts every other phase it can when one stays stuck, and says exactly
-  what was in the way.'
+goal:
+  "`sase bead work` saves the unfinished work of an earlier agent and relaunches its
+  phase, starts every other phase it can when one stays stuck, and says exactly what was
+  in the way."
 proposed_by: bbugyi200.athena.sase-297--review
 proposed_with: codex/gpt-6.3-astra
 bead: sase-297
@@ -13,6 +14,11 @@ status: done
 
 - **BEAD:**
   [sase-297](https://github.com/sase-org/sase--beads/blob/main/pages/sase-297/README.md)
+- **AGENTS:**
+  - [bbugyi200.athena.sase-297](https://github.com/sase-org/sase--agents/blob/main/sessions/bbugyi200.athena.sase-297.md)
+- **COMMITS:**
+  - [8c17c67](https://github.com/sase-org/sase/commit/8c17c6782f7b817333cb35bfb5f2a1a0468b1b7f)
+    — feat(bead): keep one stuck agent from stopping sase bead work
 
 # Keep one stuck agent from stopping `sase bead work`
 
