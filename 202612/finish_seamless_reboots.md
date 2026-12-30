@@ -2,15 +2,13 @@
 tier: tale
 size: medium
 title: Finish and close seamless reboots
-goal:
-  A cut-off command that was handed over is always reported as handed over, sase reboot
-  no longer asks about an agent that is just starting, the reboot tests stop failing at
-  random, and epic sase-252.1 and its task are closed.
+goal: A cut-off command that was handed over is always reported as handed over, sase
+  reboot no longer asks about an agent that is just starting, the reboot tests stop
+  failing at random, and epic sase-252.1 and its task are closed.
 proposed_by: bbugyi200.athena.sase-252.1.land
 proposed_with: claude/opus
 bead: sase-252.1
-create_time: 2026-12-30 03:26:17
-status: wip
+status: done
 ---
 
 - **PARENT:**
