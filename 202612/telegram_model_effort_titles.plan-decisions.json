@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "hide_body_line",
+      "kind": "toggle",
+      "ask": "Should Telegram drop the first body line that repeats the title with the old CLAUDE(opus) label?",
+      "why": "You asked about titles, and that line is the one place the provider still shows.",
+      "default": false,
+      "effective_default": false,
+      "requested_verified": false
+    },
+    {
+      "id": "failed_title",
+      "kind": "toggle",
+      "ask": "Should a failed agent's title say Failed instead of Complete?",
+      "why": "Today even a failure with an error report says \"\u2705 Agent Complete\".",
+      "default": true,
+      "effective_default": true,
+      "requested_verified": false
+    },
+    {
+      "id": "match_lists",
+      "kind": "toggle",
+      "ask": "Should /list and /show also write opus@high instead of opus @ high?",
+      "why": "It gives the bot one spelling for a model, and it is a one-line change.",
+      "default": true,
+      "effective_default": true,
+      "requested_verified": false
+    }
+  ]
+}
