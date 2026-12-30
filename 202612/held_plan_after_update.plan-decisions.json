@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "signature_readopt",
+      "kind": "toggle",
+      "ask": "Should SASE retry a held handoff once if a function argument error points to an update?",
+      "why": "The existing update checks still apply. Only the handoff repeats, and failures stay visible.",
+      "default": true,
+      "effective_default": true,
+      "requested_verified": false
+    }
+  ]
+}
