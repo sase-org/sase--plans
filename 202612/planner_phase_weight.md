@@ -2,9 +2,10 @@
 tier: tale
 size: medium
 title: Large epic phases weigh 1, and relaunched agents keep their role weight
-goal: Large and xlarge phases run at weight 1 as planners while their coders weigh
-  4, a relaunched phase, lander, or coder keeps its role weight, and epic sase-286.1
-  is closed.
+goal:
+  Large and xlarge phases run at weight 1 as planners while their coders weigh 4, a
+  relaunched phase, lander, or coder keeps its role weight, and epic sase-286.1 is
+  closed.
 proposed_by: bbugyi200.athena.sase-286.1.land
 proposed_with: claude/opus
 bead: sase-286.1
@@ -13,6 +14,11 @@ status: done
 
 - **BEAD:**
   [sase-286.1](https://github.com/sase-org/sase--beads/blob/main/pages/sase-286/sase-286.1.md)
+- **AGENTS:**
+  - [bbugyi200.athena.sase-286.1.land](https://github.com/sase-org/sase--agents/blob/main/sessions/bbugyi200.athena.sase-286.1.land.md)
+- **COMMITS:**
+  - [2111fcc](https://github.com/sase-org/sase--plans/commit/2111fccbc8fae707a8533ce463f254654faf6cbc)
+    — chore(plans): mark role_queue_weights as done
 
 # Plan: Large epic phases weigh 1, and relaunched agents keep their role weight
 
