@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "carry_work",
+      "kind": "choice",
+      "ask": "Should the new agent start from the stopped run's unfinished code?",
+      "why": "The stopped run said the code was complete and was in its last `just check`",
+      "choices": [
+        {
+          "key": "reuse",
+          "label": "The new agent applies the saved diff, reviews it, and finishes it"
+        },
+        {
+          "key": "fresh",
+          "label": "The new agent writes the phase again; the diff stays on the bead as reference"
+        }
+      ],
+      "default": "reuse",
+      "effective_default": "reuse",
+      "requested_verified": false
+    }
+  ]
+}
