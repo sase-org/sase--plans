@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "diagram_pass",
+      "kind": "choice",
+      "ask": "Should the separate Mermaid pass stop running automatically with `image=true`?",
+      "why": "The pass can only propose Mermaid figures and often proposes three. The lead can choose any form.",
+      "choices": [
+        {
+          "key": "opt_in",
+          "label": "Request the infographic with `image=true` and the Mermaid pass separately with `diagrams=true`"
+        },
+        {
+          "key": "follow_image",
+          "label": "Keep the Mermaid pass with `image=true` unless explicitly disabled"
+        }
+      ],
+      "default": "opt_in",
+      "effective_default": "opt_in",
+      "requested_verified": false
+    },
+    {
+      "id": "agents_file",
+      "kind": "toggle",
+      "ask": "Correct the plugin AGENTS.md line about the lead's Mermaid pointer?",
+      "why": "This plan makes that line false, and every agent in that repo reads it.",
+      "default": true,
+      "effective_default": true,
+      "requested_verified": false
+    }
+  ]
+}
