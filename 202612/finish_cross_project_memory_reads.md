@@ -17,6 +17,11 @@ status: done
   [202612/cross_project_memory_reads.md](https://github.com/sase-org/sase--plans/blob/main/202612/cross_project_memory_reads.md)
 - **BEAD:**
   [sase-27k.1](https://github.com/sase-org/sase--beads/blob/main/pages/sase-27k/sase-27k.1.md)
+- **AGENTS:**
+  - [bbugyi200.athena.sase-27k.1.land](https://github.com/sase-org/sase--agents/blob/main/sessions/bbugyi200.athena.sase-27k.1.land.md)
+- **COMMITS:**
+  - [5bc24a7](https://github.com/sase-org/sase--plans/commit/5bc24a78e70abb4c2acb07cecf3ed68134823fc8)
+    — docs(plans): mark the cross-project memory reads epic done
 
 # Plan: Finish cross-project memory reads and close epic sase-27k.1
 
