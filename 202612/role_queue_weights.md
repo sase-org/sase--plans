@@ -64,7 +64,7 @@ parent_bead: sase-286
 decided_by: reviewer
 decided_via: tui
 create_time: 2026-12-29 18:30:40
-status: wip
+status: done
 bead_id: sase-286.1
 ---
 
