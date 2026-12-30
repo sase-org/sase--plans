@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "refused_recipe",
+      "kind": "choice",
+      "ask": "When SASE refuses a task's sase block, should Bob end that run by itself?",
+      "why": "The same block fails every time, so holding the run only adds a manual drop",
+      "choices": [
+        {
+          "key": "drop",
+          "label": "Bob ends the run and closes its bead; you fix the block and tag the task again"
+        },
+        {
+          "key": "hold",
+          "label": "Bob keeps the run held with the reason; you drop it by hand, then fix and tag again"
+        }
+      ],
+      "default": "drop",
+      "effective_default": "drop",
+      "requested_verified": false
+    }
+  ]
+}
