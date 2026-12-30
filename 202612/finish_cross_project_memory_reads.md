@@ -17,11 +17,6 @@ status: done
   [202612/cross_project_memory_reads.md](https://github.com/sase-org/sase--plans/blob/main/202612/cross_project_memory_reads.md)
 - **BEAD:**
   [sase-27k.1](https://github.com/sase-org/sase--beads/blob/main/pages/sase-27k/sase-27k.1.md)
-- **AGENTS:**
-  - [bbugyi200.athena.sase-27k.1.land](https://github.com/sase-org/sase--agents/blob/main/sessions/bbugyi200.athena.sase-27k.1.land.md)
-- **COMMITS:**
-  - [1dc9c9d](https://github.com/sase-org/sase-core/commit/1dc9c9d8a7dc1214b8345f0926f82ca9b21c43f5)
-    — fix(history): stop batched git readers from deadlocking on long histories
 
 # Plan: Finish cross-project memory reads and close epic sase-27k.1
 
