@@ -1,71 +1,65 @@
 ---
 tier: epic
 title: Queue settings for one role, with %queue(role=...)
-goal: "One line such as %q(0.5x, role=worker) sets the capacity, priority and weight of
-  every worker that a piece of work starts, in the session, in the epic it creates and
-  in epics inside that epic, and never touches a planner that asks for the worker role.
+goal: 'One line such as %q(0.5x, role=worker) sets the capacity, priority and weight
+  of every worker that a piece of work starts, in the session, in the epic it creates
+  and in epics inside that epic, and never touches a planner that asks for the worker
+  role.
 
-  "
+  '
 research:
-  - ref: research:202612/queue_role_kwarg/queue_role_kwarg__final.md
-    why:
-      Sets the given-not-borrowed role rule, the lookup order, the reach into swarms and
-      nested epics, the display, and the eight risks to fix
+- ref: research:202612/queue_role_kwarg/queue_role_kwarg__final.md
+  why: Sets the given-not-borrowed role rule, the lookup order, the reach into swarms
+    and nested epics, the display, and the eight risks to fix
 decisions:
   typed_reach:
-    ask:
-      Should a capacity or weight typed for an epic also reach the coders started inside
-      it?
+    ask: Should a capacity or weight typed for an epic also reach the coders started
+      inside it?
     default: true
     why: It is your later choice, and those coders ignore it today.
     answer: true
   share_waits:
-    ask:
-      Should a typed share of 1x or less wait while the machine limit is below the
-      agent's weight?
+    ask: Should a typed share of 1x or less wait while the machine limit is below
+      the agent's weight?
     default: false
     why: Every typed limit keeps working the way it does now.
     answer: false
   macros_note:
     ask: Add role= to the %queue row and rules in the macros memory note?
     memory:
-      - macros.md
+    - macros.md
     default: false
     answer: true
 phases:
-  - id: line
-    title: The role line works in a session
-    depends_on: []
-    size: medium
-    description:
-      "line: parse role= in sase-core, look it up for each turn between the prompt and
-      the roles config, save it for every later turn, and obey it wherever a turn asks
-      for units."
-  - id: reach
-    title: Swarms, edits and restarts keep the line
-    depends_on:
-      - line
-    size: medium
-    description:
-      "reach: copy role lines to every swarm member, keep them through queue edits,
-      restarts, retries and hijacks, and make clearing a queued agent's limit stick
-      (sase-25u)."
-  - id: epics
-    title: The line reaches epics and the approval panel
-    depends_on:
-      - line
-    size: medium
-    description:
-      "epics: write the line into every phase and lander prompt, add -q/--queue to sase
-      bead work, keep it through recovery, and show it in the approval panel."
-  - id: show
-    title: Show the line in the Queue field
-    depends_on:
-      - line
-    size: small
-    description:
-      "show: add one worker-turns line to the Queue field, hide it while a turn borrows
-      the role, and cover it with snapshots."
+- id: line
+  title: The role line works in a session
+  depends_on: []
+  size: medium
+  description: 'line: parse role= in sase-core, look it up for each turn between the
+    prompt and the roles config, save it for every later turn, and obey it wherever
+    a turn asks for units.'
+- id: reach
+  title: Swarms, edits and restarts keep the line
+  depends_on:
+  - line
+  size: medium
+  description: 'reach: copy role lines to every swarm member, keep them through queue
+    edits, restarts, retries and hijacks, and make clearing a queued agent''s limit
+    stick (sase-25u).'
+- id: epics
+  title: The line reaches epics and the approval panel
+  depends_on:
+  - line
+  size: medium
+  description: 'epics: write the line into every phase and lander prompt, add -q/--queue
+    to sase bead work, keep it through recovery, and show it in the approval panel.'
+- id: show
+  title: Show the line in the Queue field
+  depends_on:
+  - line
+  size: small
+  description: 'show: add one worker-turns line to the Queue field, hide it while
+    a turn borrows the role, and cover it with snapshots.'
 proposed_by: bbugyi200.athena.sase-2a0.plan
 proposed_with: claude/opus
 parent_bead: sase-2a0
@@ -73,10 +67,11 @@ decided_by: reviewer
 decided_via: tui
 create_time: 2026-12-31 11:19:12
 status: wip
+bead_id: sase-2a0.1
 ---
 
-- **PROMPT:**
-  [prompts/202612/queue_role_kwarg.md](https://github.com/sase-org/sase--agents/blob/main/prompts/202612/queue_role_kwarg.md)
+- **PROMPT:** [prompts/202612/queue_role_kwarg.md](https://github.com/sase-org/sase--agents/blob/main/prompts/202612/queue_role_kwarg.md)
+- **BEAD:** [sase-2a0.1](https://github.com/sase-org/sase--beads/blob/main/pages/sase-2a0/sase-2a0.1.md)
 
 # Plan: Queue settings for one role, with `%queue(role=...)`
 
