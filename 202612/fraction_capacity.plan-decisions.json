@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "memory_macros",
+      "kind": "toggle",
+      "ask": "Should sase/memory/macros.md also describe the fraction form?",
+      "default": true,
+      "effective_default": true,
+      "memory": {
+        "selectors": [
+          "macros.md"
+        ]
+      },
+      "corrects": "Capacity is either a positive integer `N` or an `<M>x` multiplier of the live",
+      "provenance": "correction",
+      "requested_verified": true,
+      "resolved": [
+        {
+          "selector": "macros.md",
+          "kind": "note",
+          "scope": "project",
+          "path": "macros.md",
+          "type": "reference",
+          "exists": true
+        }
+      ]
+    }
+  ]
+}
