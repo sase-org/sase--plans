@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "typed_reach",
+      "kind": "toggle",
+      "ask": "Should a capacity or weight typed for an epic also reach the coders started inside it?",
+      "why": "It is your later choice, and those coders ignore it today.",
+      "default": true,
+      "effective_default": true,
+      "requested_verified": false
+    },
+    {
+      "id": "share_waits",
+      "kind": "toggle",
+      "ask": "Should a typed share of 1x or less wait while the machine limit is below the agent's weight?",
+      "why": "Every typed limit keeps working the way it does now.",
+      "default": false,
+      "effective_default": false,
+      "requested_verified": false
+    },
+    {
+      "id": "macros_note",
+      "kind": "toggle",
+      "ask": "Add role= to the %queue row and rules in the macros memory note?",
+      "default": false,
+      "effective_default": false,
+      "memory": {
+        "selectors": [
+          "macros.md"
+        ]
+      },
+      "provenance": "not_asked",
+      "requested_verified": false,
+      "resolved": [
+        {
+          "selector": "macros.md",
+          "kind": "note",
+          "scope": "project",
+          "path": "macros.md",
+          "type": "reference",
+          "exists": true
+        }
+      ]
+    }
+  ]
+}
