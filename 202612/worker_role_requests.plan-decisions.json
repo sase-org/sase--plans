@@ -1,0 +1,90 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "request_limit",
+      "kind": "choice",
+      "ask": "Which limit should a role request have to fit under?",
+      "why": "0.75x keeps room free for light agents, and the agent asking is one of them",
+      "choices": [
+        {
+          "key": "machine",
+          "label": "The whole machine; every replayed request fit at once"
+        },
+        {
+          "key": "worker",
+          "label": "The worker's own limit, such as 0.75x; only 53% fit at once"
+        }
+      ],
+      "default": "machine",
+      "effective_default": "machine",
+      "requested_verified": false
+    },
+    {
+      "id": "worker_limit",
+      "kind": "choice",
+      "ask": "Which worker limit should your user config set?",
+      "why": "You asked for it, and changing it later is a one-line edit",
+      "choices": [
+        {
+          "key": "three_quarters",
+          "label": "0.75x as you asked; workers waited 53 minutes on average in a replay"
+        },
+        {
+          "key": "seven_eighths",
+          "label": "0.875x; 14 minutes on average, and apollo fits 4 workers instead of 3"
+        },
+        {
+          "key": "none",
+          "label": "No limit, as today; 4 minutes on average"
+        }
+      ],
+      "default": "three_quarters",
+      "effective_default": "three_quarters",
+      "requested_verified": false
+    },
+    {
+      "id": "other_projects",
+      "kind": "choice",
+      "ask": "Which projects should keep worker weight 4?",
+      "why": "These are the three you named, and they ran 98% of worker sessions",
+      "choices": [
+        {
+          "key": "only_three",
+          "label": "sase, bob-cli and dev; workers in every other project drop to 1"
+        },
+        {
+          "key": "tailnet_too",
+          "label": "Those three and fleet (tailnet), which had 18 worker sessions in two weeks"
+        }
+      ],
+      "default": "only_three",
+      "effective_default": "only_three",
+      "requested_verified": false
+    },
+    {
+      "id": "macros_note",
+      "kind": "toggle",
+      "ask": "Add %role to the directive table in the macros memory note?",
+      "default": false,
+      "effective_default": false,
+      "memory": {
+        "selectors": [
+          "macros.md"
+        ]
+      },
+      "provenance": "not_asked",
+      "requested_verified": false,
+      "resolved": [
+        {
+          "selector": "macros.md",
+          "kind": "note",
+          "scope": "project",
+          "path": "macros.md",
+          "type": "reference",
+          "exists": true
+        }
+      ]
+    }
+  ]
+}
