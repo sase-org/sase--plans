@@ -1,76 +1,70 @@
 ---
 tier: epic
 title: Make `,x` relaunches fast without rereading the whole agent archive
-goal:
-  On athena, a `,x` cleanup finishes in under 10 s (today 59 to 199 s). The relaunch
-  after it starts in under 30 s alone and under 60 s with four at once (today 188 to
-  1127 s). Every rule that protects names, running agents and unfinished work stays as
-  it is.
+goal: On athena, a `,x` cleanup finishes in under 10 s (today 59 to 199 s). The relaunch
+  after it starts in under 30 s alone and under 60 s with four at once (today 188
+  to 1127 s). Every rule that protects names, running agents and unfinished work stays
+  as it is.
 research:
-  - ref: research:202612/bob_sase_block_launch_latency/bob_sase_block_launch_latency.md
-    why: Measured stale-registry rebuilds of 36 to 140 s during Bob launches
+- ref: research:202612/bob_sase_block_launch_latency/bob_sase_block_launch_latency.md
+  why: Measured stale-registry rebuilds of 36 to 140 s during Bob launches
 phases:
-  - id: sources
-    title: Cache parsed name sources in sase-core
-    depends_on: []
-    size: medium
-    description:
-      "sources: add the cached scan of artifacts and dismissed bundles, its source
-      change checks, binding and tests in sase-core."
-  - id: index
-    title: Update dismissed identities and affected session members in sase-core
-    depends_on: []
-    size: medium
-    description:
-      "index: implement transactional dismissal changes and session reconciliation in
-      the Rust agent scan index, with a binding and tests against the full sync."
-  - id: bridge
-    title: Connect both bindings and protect dismissal updates from stale syncs
-    depends_on:
-      - sources
-      - index
-    size: medium
-    description:
-      "bridge: own the sase-core revision pin, thin Python adapters, projection
-      freshness and repair in the index lifecycle, and integration tests. Publish the
-      tested interfaces for cleanup and registry."
-  - id: cleanup
-    title: Stop kills and dismisses from checking the whole archive
-    depends_on:
-      - bridge
-    size: medium
-    description:
-      "cleanup: make the four kill and dismiss transactions use the small dismissal
-      update, defer stale-row maintenance to the background worker, and record stage
-      timings for cleanups and `sase run` launches."
-  - id: registry
-    title: Rebuild the name registry and the wipe catalog from the cached scan
-    depends_on:
-      - bridge
-    size: medium
-    description:
-      "registry: feed registry rebuilds and the forced-reuse wipe catalog from the
-      cached scan, release all wiped names in one rebuild, use the small dismissal
-      update in the wipe, and write the registry as compact JSON."
-  - id: prove
-    title: Prove the speed and the safety rules at real archive size
-    depends_on:
-      - cleanup
-      - registry
-    size: medium
-    description:
-      "prove: test concurrent relaunches in separate processes, add a relaunch
-      benchmark, measure on a private copy of athena's stores, fix what misses the
-      targets, and update the docs."
+- id: sources
+  title: Cache parsed name sources in sase-core
+  depends_on: []
+  size: medium
+  description: 'sources: add the cached scan of artifacts and dismissed bundles, its
+    source change checks, binding and tests in sase-core.'
+- id: index
+  title: Update dismissed identities and affected session members in sase-core
+  depends_on: []
+  size: medium
+  description: 'index: implement transactional dismissal changes and session reconciliation
+    in the Rust agent scan index, with a binding and tests against the full sync.'
+- id: bridge
+  title: Connect both bindings and protect dismissal updates from stale syncs
+  depends_on:
+  - sources
+  - index
+  size: medium
+  description: 'bridge: own the sase-core revision pin, thin Python adapters, projection
+    freshness and repair in the index lifecycle, and integration tests. Publish the
+    tested interfaces for cleanup and registry.'
+- id: cleanup
+  title: Stop kills and dismisses from checking the whole archive
+  depends_on:
+  - bridge
+  size: medium
+  description: 'cleanup: make the four kill and dismiss transactions use the small
+    dismissal update, defer stale-row maintenance to the background worker, and record
+    stage timings for cleanups and `sase run` launches.'
+- id: registry
+  title: Rebuild the name registry and the wipe catalog from the cached scan
+  depends_on:
+  - bridge
+  size: medium
+  description: 'registry: feed registry rebuilds and the forced-reuse wipe catalog
+    from the cached scan, release all wiped names in one rebuild, use the small dismissal
+    update in the wipe, and write the registry as compact JSON.'
+- id: prove
+  title: Prove the speed and the safety rules at real archive size
+  depends_on:
+  - cleanup
+  - registry
+  size: medium
+  description: 'prove: test concurrent relaunches in separate processes, add a relaunch
+    benchmark, measure on a private copy of athena''s stores, fix what misses the
+    targets, and update the docs.'
 proposed_by: bbugyi200.athena.sase-29f--review
 proposed_with: codex/gpt-6.3-astra
 parent_bead: sase-29f
 create_time: 2026-12-30 20:22:38
 status: wip
+bead_id: sase-29f.1
 ---
 
-- **PROMPT:**
-  [prompts/202612/fast_relaunch.md](https://github.com/sase-org/sase--agents/blob/main/prompts/202612/fast_relaunch.md)
+- **PROMPT:** [prompts/202612/fast_relaunch.md](https://github.com/sase-org/sase--agents/blob/main/prompts/202612/fast_relaunch.md)
+- **BEAD:** [sase-29f.1](https://github.com/sase-org/sase--beads/blob/main/pages/sase-29f/sase-29f.1.md)
 
 # Make `,x` relaunches fast without rereading the whole agent archive
 
