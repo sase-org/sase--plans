@@ -1,59 +1,54 @@
 ---
 tier: epic
 title: Per-project agent roles, and a way for light agents to ask to become a worker
-goal:
-  Every project can set the weight and capacity of each agent role, Bryan's own config
-  wins over it, and a planner or researcher that needs a heavy command can ask for the
-  worker role and get it in the same turn, or in a next turn that starts by itself.
+goal: Every project can set the weight and capacity of each agent role, Bryan's own
+  config wins over it, and a planner or researcher that needs a heavy command can
+  ask for the worker role and get it in the same turn, or in a next turn that starts
+  by itself.
 research:
-  - ref: research:202612/worker_role_requests/worker_role_requests__final.md
-    why:
-      Sets the role list, the whole-machine limit for requests, the four replies, the
-      Agents tab design, and the seven problems the build must fix
+- ref: research:202612/worker_role_requests/worker_role_requests__final.md
+  why: Sets the role list, the whole-machine limit for requests, the four replies,
+    the Agents tab design, and the seven problems the build must fix
 phases:
-  - id: roles
-    title: Role settings per project, with one worker role
-    depends_on: []
-    size: medium
-    description:
-      "roles: add the `roles` config with user-over-project precedence, give every turn
-      a role, and replace the coder, epic_phase and epic_land weights with `worker`,
-      which also carries a capacity."
-  - id: declare
-    title: The %role directive, `sase role list`, and correct defaults on every surface
-    depends_on:
-      - roles
-    size: medium
-    description:
-      "declare: let a prompt or macro name its role, list each role's values and
-      sources, and make the approval panel, `sase bead work` and scheduled jobs use the
-      plan's own project."
-  - id: request
-    title: Ask for a role in the middle of a turn
-    depends_on:
-      - roles
-    size: medium
-    description:
-      "request: add `sase role request`, which grows the running turn's claim when it
-      fits and otherwise stages a next turn that waits in the queue, and tell light
-      agents to use it."
-  - id: agents_tab
-    title: Show requests and grants on the Agents tab
-    depends_on:
-      - declare
-      - request
-    size: medium
-    description:
-      "agents_tab: add the `↑worker` row mark and the `Role:` detail field, and show the
-      real role in `sase agent load` and the capacity inspector."
-  - id: switch
-    title: Move Bryan's config and three machines over
-    depends_on:
-      - agents_tab
-    size: medium
-    description:
-      "switch: replace `queue.role_weights` in the dotfiles with the worker capacity,
-      then update athena, apollo and hypnos through one gate and check each one."
+- id: roles
+  title: Role settings per project, with one worker role
+  depends_on: []
+  size: medium
+  description: 'roles: add the `roles` config with user-over-project precedence, give
+    every turn a role, and replace the coder, epic_phase and epic_land weights with
+    `worker`, which also carries a capacity.'
+- id: declare
+  title: The %role directive, `sase role list`, and correct defaults on every surface
+  depends_on:
+  - roles
+  size: medium
+  description: 'declare: let a prompt or macro name its role, list each role''s values
+    and sources, and make the approval panel, `sase bead work` and scheduled jobs
+    use the plan''s own project.'
+- id: request
+  title: Ask for a role in the middle of a turn
+  depends_on:
+  - roles
+  size: medium
+  description: 'request: add `sase role request`, which grows the running turn''s
+    claim when it fits and otherwise stages a next turn that waits in the queue, and
+    tell light agents to use it.'
+- id: agents_tab
+  title: Show requests and grants on the Agents tab
+  depends_on:
+  - declare
+  - request
+  size: medium
+  description: 'agents_tab: add the `↑worker` row mark and the `Role:` detail field,
+    and show the real role in `sase agent load` and the capacity inspector.'
+- id: switch
+  title: Move Bryan's config and three machines over
+  depends_on:
+  - agents_tab
+  size: medium
+  description: 'switch: replace `queue.role_weights` in the dotfiles with the worker
+    capacity, then update athena, apollo and hypnos through one gate and check each
+    one.'
 decisions:
   request_limit:
     ask: Which limit should a role request have to fit under?
@@ -66,10 +61,10 @@ decisions:
   worker_limit:
     ask: Which worker limit should your user config set?
     choices:
-      three_quarters:
-        0.75x as you asked; workers waited 53 minutes on average in a replay
-      seven_eighths:
-        0.875x; 14 minutes on average, and apollo fits 4 workers instead of 3
+      three_quarters: 0.75x as you asked; workers waited 53 minutes on average in
+        a replay
+      seven_eighths: 0.875x; 14 minutes on average, and apollo fits 4 workers instead
+        of 3
       none: No limit, as today; 4 minutes on average
     default: three_quarters
     why: You asked for it, and changing it later is a one-line edit
@@ -78,15 +73,15 @@ decisions:
     ask: Which projects should keep worker weight 4?
     choices:
       only_three: sase, bob-cli and dev; workers in every other project drop to 1
-      tailnet_too:
-        Those three and fleet (tailnet), which had 18 worker sessions in two weeks
+      tailnet_too: Those three and fleet (tailnet), which had 18 worker sessions in
+        two weeks
     default: only_three
     why: These are the three you named, and they ran 98% of worker sessions
     answer: only_three
   macros_note:
     ask: Add %role to the directive table in the macros memory note?
     memory:
-      - macros.md
+    - macros.md
     default: false
     answer: true
 proposed_by: bbugyi200.athena.sase-29t.plan
@@ -96,10 +91,11 @@ decided_by: reviewer
 decided_via: tui
 create_time: 2026-12-30 23:09:34
 status: wip
+bead_id: sase-29t.1
 ---
 
-- **PROMPT:**
-  [prompts/202612/worker_role_requests.md](https://github.com/sase-org/sase--agents/blob/main/prompts/202612/worker_role_requests.md)
+- **PROMPT:** [prompts/202612/worker_role_requests.md](https://github.com/sase-org/sase--agents/blob/main/prompts/202612/worker_role_requests.md)
+- **BEAD:** [sase-29t.1](https://github.com/sase-org/sase--beads/blob/main/pages/sase-29t/sase-29t.1.md)
 
 # Plan: Per-project agent roles, and a way to ask to become a worker
 
