@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "unsuccessful_ends",
+      "kind": "choice",
+      "ask": "Should x also dismiss, rather than kill, a session that ended on a failed, timed-out, lost or stopped monitor?",
+      "why": "Nothing is running in either case, and a FAILED agent is already dismissed this way",
+      "choices": [
+        {
+          "key": "all",
+          "label": "Dismissed like a FAILED agent today, at once and with no Kill dialog"
+        },
+        {
+          "key": "successful_only",
+          "label": "They keep the Kill dialog, although their processes have already exited"
+        }
+      ],
+      "default": "all",
+      "effective_default": "all",
+      "requested_verified": false
+    }
+  ]
+}
