@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "macros_memory",
+      "kind": "toggle",
+      "ask": "Correct the rounding rule in the macros memory note?",
+      "default": true,
+      "effective_default": true,
+      "memory": {
+        "selectors": [
+          "macros.md"
+        ]
+      },
+      "corrects": "rounds to hundredths of a unit (minimum 0.01 for a positive limit)",
+      "provenance": "correction",
+      "requested_verified": true,
+      "resolved": [
+        {
+          "selector": "macros.md",
+          "kind": "note",
+          "scope": "project",
+          "path": "macros.md",
+          "type": "reference",
+          "exists": true
+        }
+      ]
+    }
+  ]
+}
