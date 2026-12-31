@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "tui_cycle",
+      "kind": "choice",
+      "ask": "Should Yesterday also be a stop in the TUI Statistics `t`/`T` range cycle?",
+      "why": "The CLI and TUI share one preset list, and every other preset is in the cycle",
+      "choices": [
+        {
+          "key": "cycle",
+          "label": "Sits between Today and 24h, so passing it takes one more key press"
+        },
+        {
+          "key": "typed",
+          "label": "The cycle stays as it is; `yesterday` works only when typed after `c`"
+        }
+      ],
+      "default": "cycle",
+      "effective_default": "cycle",
+      "requested_verified": false
+    }
+  ]
+}
