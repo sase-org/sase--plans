@@ -2,14 +2,12 @@
 tier: tale
 size: medium
 title: Finish and land standing tasks
-goal:
-  Routines no longer crash on startup while a run is open, `sase standing` says when a
-  run still waits for its first agent, and epic sase-26h.1 is closed.
+goal: Routines no longer crash on startup while a run is open, `sase standing` says
+  when a run still waits for its first agent, and epic sase-26h.1 is closed.
 proposed_by: bbugyi200.athena.sase-26h.1.land
 proposed_with: claude/opus
 bead: sase-26h.1
-create_time: 2026-12-31 11:35:04
-status: wip
+status: done
 ---
 
 - **PARENT:**
