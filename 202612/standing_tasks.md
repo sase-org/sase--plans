@@ -145,7 +145,7 @@ parent_bead: sase-26h
 decided_by: reviewer
 decided_via: telegram
 create_time: 2026-12-27 23:41:57
-status: wip
+status: done
 bead_id: sase-26h.1
 ---
 
