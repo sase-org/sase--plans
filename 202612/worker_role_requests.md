@@ -90,7 +90,7 @@ parent_bead: sase-29t
 decided_by: reviewer
 decided_via: tui
 create_time: 2026-12-30 23:09:34
-status: wip
+status: done
 bead_id: sase-29t.1
 ---
 
