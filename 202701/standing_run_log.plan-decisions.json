@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "placement",
+      "kind": "choice",
+      "ask": "Where should standing tasks live in the TUI?",
+      "why": "Seven rows don't fill a tab. Both use the same log, so a tab can come later.",
+      "choices": [
+        {
+          "key": "section",
+          "label": "At the top of the Beads pane, above Tasks"
+        },
+        {
+          "key": "tab",
+          "label": "In a fourth top-level tab; more room, but a whole tab for seven rows"
+        }
+      ],
+      "default": "section",
+      "effective_default": "section",
+      "requested_verified": false
+    },
+    {
+      "id": "crash_retry",
+      "kind": "toggle",
+      "ask": "Should a run whose agent crashed before its first reply stop counting as a miss?",
+      "why": "Three SASE crashes count as misses today, and two of them set bob-cli's docs aside.",
+      "default": true,
+      "effective_default": true,
+      "requested_verified": false
+    },
+    {
+      "id": "list_layout",
+      "kind": "toggle",
+      "ask": "May `sase standing` get a shorter layout and new states such as `set_aside`?",
+      "why": "A stuck task shows as `open` today. The JSON keeps every field it has.",
+      "default": true,
+      "effective_default": true,
+      "requested_verified": false
+    },
+    {
+      "id": "absorb_beads",
+      "kind": "toggle",
+      "ask": "Should this epic also fix sase-2az, sase-2b0 and dev-5v?",
+      "why": "Without these fixes, the log would repeat their wrong results.",
+      "default": true,
+      "effective_default": true,
+      "requested_verified": false
+    }
+  ]
+}
