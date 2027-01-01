@@ -1,129 +1,116 @@
 ---
 tier: epic
 title: Area and project repos, with a project map and copied inheritance
-goal: "Every managed repo can name its type and its parent, `sase init` copies what a
-  parent shares into each child with its source on show, and agents and people see one
-  generated project map.
+goal: 'Every managed repo can name its type and its parent, `sase init` copies what
+  a parent shares into each child with its source on show, and agents and people see
+  one generated project map.
 
-  "
+  '
 research:
-  - ref: research:202701/area_project_tree/area_project_tree__final.md
-    why:
-      Sets the three steps, the copy-at-init rule, inherited.yml, item-by-item sharing,
-      the project map, the privacy rule and the finish line
+- ref: research:202701/area_project_tree/area_project_tree__final.md
+  why: Sets the three steps, the copy-at-init rule, inherited.yml, item-by-item sharing,
+    the project map, the privacy rule and the finish line
 phases:
-  - id: fields
-    title: The repo_type, parent and summary settings
-    depends_on: []
-    size: medium
-    description:
-      "fields: add the project-only settings that describe a repo, and let `repo_type`
-      mark a repo as managed everywhere `is_sase_managed` does today."
-  - id: tree
-    title: Tree rules in sase-core, and `sase project tree`
-    depends_on:
-      - fields
-    size: medium
-    description:
-      "tree: build the tree, its order and its problems in sase-core, then show it with
-      `sase project tree` and a parent line in `sase project show`."
-  - id: children
-    title: The init step that records each repo's children
-    depends_on:
-      - tree
-    size: medium
-    description:
-      "children: add the `tree` step to `sase init`, run parents before children, and
-      keep a generated `sase/children.yml` that never leaks a private repo or forgets a
-      child."
-  - id: map
-    title: The project map in sase.md and in READMEs
-    depends_on:
-      - children
-    size: medium
-    description:
-      "map: replace the repo list in the generated `sase.md` with the project map, and
-      fill a marked block in any README that asks for it."
-  - id: plant
-    title: Set up dev, the other areas and dev's projects
-    depends_on:
-      - map
-    size: medium
-    description:
-      "plant: update the three machines through one gate, give all 13 managed repos a
-      type, a parent and a summary, and add the map to the chosen READMEs."
-  - id: layer
-    title: Read inherited settings as their own config layer
-    depends_on:
-      - fields
-    size: medium
-    description:
-      "layer: load `sase/inherited.yml` between machine and project settings, keep your
-      own role settings on top, and make the scheduler and every settings view notice
-      it."
-  - id: copy
-    title: Copy shared settings at init and explain them
-    depends_on:
-      - children
-      - layer
-    size: medium
-    description:
-      "copy: add `share` and `skip`, write `inherited.yml` from the direct parent, show
-      an Inherited section in `sase project show`, and fail checks only on hand-edited
-      copies."
-  - id: share_weight
-    title: Share dev's worker weight of 4
-    depends_on:
-      - copy
-      - plant
-    size: medium
-    description:
-      "share_weight: share the weight from dev, run one `sase init --all`, and prove
-      that children follow it, overrides hold and machine settings still win."
-  - id: cleanup
-    title: Retire is_sase_managed and the repeated weights
-    depends_on:
-      - share_weight
-    size: medium
-    description:
-      "cleanup: once every machine is current, add the sunset flag that stops reading
-      `is_sase_managed`, then drop that line from 13 repos and the repeated weight from
-      sase and bob-cli."
-  - id: memory_copy
-    title: Copy shared memory at init
-    depends_on:
-      - copy
-    size: medium
-    description:
-      "memory_copy: let a note, a web's rules or one web entry opt in with `share:
-      true`, and copy it into children with its source, its checksum and child-wins
-      clashes."
-  - id: memory_labels
-    title: Show where copied memory came from, and protect it
-    depends_on:
-      - memory_copy
-    size: medium
-    description:
-      "memory_labels: name the source in AGENTS.md, in `sase memory read` and in the
-      copied file, and refuse edits to a copy by naming the repo to open instead."
-  - id: share_webs
-    title: Share the Decisions and Glossary rules from dev
-    depends_on:
-      - memory_labels
-      - cleanup
-    size: medium
-    description:
-      "share_webs: move the common rules of the two webs to dev, trim what sase and
-      bob-cli now inherit, and check every item on the finish line."
+- id: fields
+  title: The repo_type, parent and summary settings
+  depends_on: []
+  size: medium
+  description: 'fields: add the project-only settings that describe a repo, and let
+    `repo_type` mark a repo as managed everywhere `is_sase_managed` does today.'
+- id: tree
+  title: Tree rules in sase-core, and `sase project tree`
+  depends_on:
+  - fields
+  size: medium
+  description: 'tree: build the tree, its order and its problems in sase-core, then
+    show it with `sase project tree` and a parent line in `sase project show`.'
+- id: children
+  title: The init step that records each repo's children
+  depends_on:
+  - tree
+  size: medium
+  description: 'children: add the `tree` step to `sase init`, run parents before children,
+    and keep a generated `sase/children.yml` that never leaks a private repo or forgets
+    a child.'
+- id: map
+  title: The project map in sase.md and in READMEs
+  depends_on:
+  - children
+  size: medium
+  description: 'map: replace the repo list in the generated `sase.md` with the project
+    map, and fill a marked block in any README that asks for it.'
+- id: plant
+  title: Set up dev, the other areas and dev's projects
+  depends_on:
+  - map
+  size: medium
+  description: 'plant: update the three machines through one gate, give all 13 managed
+    repos a type, a parent and a summary, and add the map to the chosen READMEs.'
+- id: layer
+  title: Read inherited settings as their own config layer
+  depends_on:
+  - fields
+  size: medium
+  description: 'layer: load `sase/inherited.yml` between machine and project settings,
+    keep your own role settings on top, and make the scheduler and every settings
+    view notice it.'
+- id: copy
+  title: Copy shared settings at init and explain them
+  depends_on:
+  - children
+  - layer
+  size: medium
+  description: 'copy: add `share` and `skip`, write `inherited.yml` from the direct
+    parent, show an Inherited section in `sase project show`, and fail checks only
+    on hand-edited copies.'
+- id: share_weight
+  title: Share dev's worker weight of 4
+  depends_on:
+  - copy
+  - plant
+  size: medium
+  description: 'share_weight: share the weight from dev, run one `sase init --all`,
+    and prove that children follow it, overrides hold and machine settings still win.'
+- id: cleanup
+  title: Retire is_sase_managed and the repeated weights
+  depends_on:
+  - share_weight
+  size: medium
+  description: 'cleanup: once every machine is current, add the sunset flag that stops
+    reading `is_sase_managed`, then drop that line from 13 repos and the repeated
+    weight from sase and bob-cli.'
+- id: memory_copy
+  title: Copy shared memory at init
+  depends_on:
+  - copy
+  size: medium
+  description: 'memory_copy: let a note, a web''s rules or one web entry opt in with
+    `share: true`, and copy it into children with its source, its checksum and child-wins
+    clashes.'
+- id: memory_labels
+  title: Show where copied memory came from, and protect it
+  depends_on:
+  - memory_copy
+  size: medium
+  description: 'memory_labels: name the source in AGENTS.md, in `sase memory read`
+    and in the copied file, and refuse edits to a copy by naming the repo to open
+    instead.'
+- id: share_webs
+  title: Share the Decisions and Glossary rules from dev
+  depends_on:
+  - memory_labels
+  - cleanup
+  size: medium
+  description: 'share_webs: move the common rules of the two webs to dev, trim what
+    sase and bob-cli now inherit, and check every item on the finish line.'
 decisions:
   dev_children:
     ask: How should fleet, roost, snipstop, actstat and sase-spotify join dev?
     choices:
-      share_four:
-        All under dev with its weight of 4; each drops from 12 workers at once to 6 on
-        athena
-      keep_two:
-        All under dev, but each sets weight 2 in its own sase.yml and keeps today's 12
+      share_four: All under dev with its weight of 4; each drops from 12 workers at
+        once to 6 on athena
+      keep_two: All under dev, but each sets weight 2 in its own sase.yml and keeps
+        today's 12
       fleet_only: Only fleet joins, with weight 4; the other four have no parent yet
     default: share_four
     why: You asked for every child, and roost can't inherit from fleet, which is private
@@ -131,8 +118,8 @@ decisions:
   public_names:
     ask: Which private repos may a public repo's map name?
     choices:
-      areas_and_fleet:
-        fleet and the five private areas; sase-spotify stays off dev's map
+      areas_and_fleet: fleet and the five private areas; sase-spotify stays off dev's
+        map
       spotify_too: Those six and sase-spotify
       none: No private repo; dev's map leaves out fleet too
     default: areas_and_fleet
@@ -141,14 +128,14 @@ decisions:
   web_rules:
     ask: Share the Decisions and Glossary rules from dev, as your task asks?
     memory:
-      - decisions
-      - glossary
+    - decisions
+    - glossary
     default: false
     answer: true
   cli_basics:
     ask: Also share the four basic CLI rules that sase and bob-cli both repeat?
     memory:
-      - cli_rules.md
+    - cli_rules.md
     default: false
     answer: true
 proposed_by: bbugyi200.athena.sase-2b7.plan
@@ -158,10 +145,11 @@ decided_by: reviewer
 decided_via: tui
 create_time: 2027-01-01 17:16:59
 status: wip
+bead_id: sase-2b7.1
 ---
 
-- **PROMPT:**
-  [prompts/202701/area_project_tree.md](https://github.com/sase-org/sase--agents/blob/main/prompts/202701/area_project_tree.md)
+- **PROMPT:** [prompts/202701/area_project_tree.md](https://github.com/sase-org/sase--agents/blob/main/prompts/202701/area_project_tree.md)
+- **BEAD:** [sase-2b7.1](https://github.com/sase-org/sase--beads/blob/main/pages/sase-2b7/sase-2b7.1.md)
 
 # Plan: Area and project repos, with a project map and copied inheritance
 
