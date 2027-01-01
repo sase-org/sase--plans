@@ -1,16 +1,15 @@
 ---
 tier: epic
 title: A log for standing tasks
-goal: "Every standing task has one log of its runs. It says what each run worked on,
-  which agents did the work, how it ended, and why if it wasn't fixed. The CLI, the TUI
-  and the bead page show the same log, and agents can read it as JSON.
+goal: 'Every standing task has one log of its runs. It says what each run worked on,
+  which agents did the work, how it ended, and why if it wasn''t fixed. The CLI, the
+  TUI and the bead page show the same log, and agents can read it as JSON.
 
-  "
+  '
 research:
-  - ref: research:202701/standing_task_run_log/standing_task_run_log__final.md
-    why:
-      Makes the log a list of runs, fixes the stored record before showing it, and sets
-      the periods, the surfaces and their order
+- ref: research:202701/standing_task_run_log/standing_task_run_log__final.md
+  why: Makes the log a list of runs, fixes the stored record before showing it, and
+    sets the periods, the surfaces and their order
 decisions:
   placement:
     ask: Where should standing tasks live in the TUI?
@@ -21,11 +20,10 @@ decisions:
     why: Seven rows don't fill a tab. Both use the same log, so a tab can come later.
     answer: section
   crash_retry:
-    ask:
-      Should a run whose agent crashed before its first reply stop counting as a miss?
+    ask: Should a run whose agent crashed before its first reply stop counting as
+      a miss?
     default: true
-    why:
-      Three SASE crashes count as misses today, and two of them set bob-cli's docs
+    why: Three SASE crashes count as misses today, and two of them set bob-cli's docs
       aside.
     answer: true
   list_layout:
@@ -39,74 +37,67 @@ decisions:
     why: Without these fixes, the log would repeat their wrong results.
     answer: true
 phases:
-  - id: core-record
-    title: Room in the bead store for causes and reviewed verdicts
-    depends_on: []
-    size: medium
-    description:
-      "core-record: in sase-core, add an optional cause to contributions, store a
-      reviewed run's verdict in its bead's type fields, call a run fixed whenever its
-      items are gone, and return when each set-aside ends."
-  - id: endings
-    title: Save how each agent ended on its run
-    depends_on:
-      - core-record
-    size: medium
-    description:
-      "endings: save every run agent's ending as a contribution when it ends, keep a
-      small marker when an agent is dismissed, and judge runs from what was saved."
-  - id: causes
-    title: Say why a run was not fixed
-    depends_on:
-      - endings
-    size: medium
-    description:
-      "causes: name the cause of every ending that is not done, give a crash before the
-      first reply a free retry, publish reviewed verdicts, and fill in the runs that
-      exist already."
-  - id: core-log
-    title: One log function in sase-core
-    depends_on:
-      - core-record
-    size: medium
-    description:
-      "core-log: add standing_log, which returns each task's state and what needs a
-      person, plus runs, pauses and set-asides grouped by recency, with counts and a
-      cursor."
-  - id: cli
-    title: sase standing log
-    depends_on:
-      - core-log
-      - causes
-    size: medium
-    description:
-      "cli: add sase standing log in text and JSON, shorten sase standing, and show an
-      AGENTS section on every run."
-  - id: tui-section
-    title: A Standing section in the Beads pane
-    depends_on:
-      - cli
-    size: medium
-    description:
-      "tui-section: list standing tasks first, with a state, a reason and marks for the
-      last ten runs, and let runs unfold to agents that Enter opens."
-  - id: tui-log
-    title: The log in the TUI details
-    depends_on:
-      - tui-section
-    size: medium
-    description:
-      "tui-log: replace a standing task's property table with its log, and show the
-      agents and the cause on a run."
-  - id: pages
-    title: Published pages that stay true
-    depends_on:
-      - cli
-    size: medium
-    description:
-      "pages: refresh a run's page and its standing task's page whenever the run
-      changes, keep finished runs in bulk refreshes, and render the page from the same
-      log."
+- id: core-record
+  title: Room in the bead store for causes and reviewed verdicts
+  depends_on: []
+  size: medium
+  description: 'core-record: in sase-core, add an optional cause to contributions,
+    store a reviewed run''s verdict in its bead''s type fields, call a run fixed whenever
+    its items are gone, and return when each set-aside ends.'
+- id: endings
+  title: Save how each agent ended on its run
+  depends_on:
+  - core-record
+  size: medium
+  description: 'endings: save every run agent''s ending as a contribution when it
+    ends, keep a small marker when an agent is dismissed, and judge runs from what
+    was saved.'
+- id: causes
+  title: Say why a run was not fixed
+  depends_on:
+  - endings
+  size: medium
+  description: 'causes: name the cause of every ending that is not done, give a crash
+    before the first reply a free retry, publish reviewed verdicts, and fill in the
+    runs that exist already.'
+- id: core-log
+  title: One log function in sase-core
+  depends_on:
+  - core-record
+  size: medium
+  description: 'core-log: add standing_log, which returns each task''s state and what
+    needs a person, plus runs, pauses and set-asides grouped by recency, with counts
+    and a cursor.'
+- id: cli
+  title: sase standing log
+  depends_on:
+  - core-log
+  - causes
+  size: medium
+  description: 'cli: add sase standing log in text and JSON, shorten sase standing,
+    and show an AGENTS section on every run.'
+- id: tui-section
+  title: A Standing section in the Beads pane
+  depends_on:
+  - cli
+  size: medium
+  description: 'tui-section: list standing tasks first, with a state, a reason and
+    marks for the last ten runs, and let runs unfold to agents that Enter opens.'
+- id: tui-log
+  title: The log in the TUI details
+  depends_on:
+  - tui-section
+  size: medium
+  description: 'tui-log: replace a standing task''s property table with its log, and
+    show the agents and the cause on a run.'
+- id: pages
+  title: Published pages that stay true
+  depends_on:
+  - cli
+  size: medium
+  description: 'pages: refresh a run''s page and its standing task''s page whenever
+    the run changes, keep finished runs in bulk refreshes, and render the page from
+    the same log.'
 proposed_by: bbugyi200.athena.sase-2ax.plan
 proposed_with: claude/opus
 parent_bead: sase-2ax
@@ -114,10 +105,11 @@ decided_by: reviewer
 decided_via: tui
 create_time: 2027-01-01 15:06:00
 status: wip
+bead_id: sase-2ax.1
 ---
 
-- **PROMPT:**
-  [prompts/202701/standing_run_log.md](https://github.com/sase-org/sase--agents/blob/main/prompts/202701/standing_run_log.md)
+- **PROMPT:** [prompts/202701/standing_run_log.md](https://github.com/sase-org/sase--agents/blob/main/prompts/202701/standing_run_log.md)
+- **BEAD:** [sase-2ax.1](https://github.com/sase-org/sase--beads/blob/main/pages/sase-2ax/sase-2ax.1.md)
 
 # Plan: A log for standing tasks
 
