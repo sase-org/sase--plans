@@ -1,43 +1,40 @@
 ---
 tier: epic
 title: Pick the urgency level while you review a plan
-goal:
-  Every plan review shows the urgency level and what it means right now. Bryan can
-  change it in two keys in the TUI, with a CLI flag or with a Telegram button.
+goal: Every plan review shows the urgency level and what it means right now. Bryan
+  can change it in two keys in the TUI, with a CLI flag or with a Telegram button.
 phases:
-  - id: answer
-    title: What a picked level does
-    size: medium
-    depends_on: []
-    description:
-      "answer: make a picked level beat inherited limits, survive feedback and retries,
-      add sase plan approve -u, and build the one list of levels that every screen
-      reads."
-  - id: screen
-    title: The urgency card and picker
-    size: medium
-    depends_on:
-      - answer
-    description:
-      "screen: add the urgency card to the plan review, the level picker behind the u
-      key, and the same picker in Custom Approval."
-  - id: telegram
-    title: The level in Telegram reviews
-    size: small
-    depends_on:
-      - answer
-    description:
-      "telegram: add an urgency button to Telegram plan reviews, with the same levels,
-      default and start estimate."
+- id: answer
+  title: What a picked level does
+  size: medium
+  depends_on: []
+  description: 'answer: make a picked level beat inherited limits, survive feedback
+    and retries, add sase plan approve -u, and build the one list of levels that every
+    screen reads.'
+- id: screen
+  title: The urgency card and picker
+  size: medium
+  depends_on:
+  - answer
+  description: 'screen: add the urgency card to the plan review, the level picker
+    behind the u key, and the same picker in Custom Approval.'
+- id: telegram
+  title: The level in Telegram reviews
+  size: small
+  depends_on:
+  - answer
+  description: 'telegram: add an urgency button to Telegram plan reviews, with the
+    same levels, default and start estimate.'
 proposed_by: bbugyi200.athena.sase-2b9--review
 proposed_with: codex/gpt-6.3-astra
 parent_bead: sase-2b9
 create_time: 2027-01-01 17:37:10
 status: wip
+bead_id: sase-2b9.1
 ---
 
-- **PROMPT:**
-  [prompts/202701/plan_gate_urgency.md](https://github.com/sase-org/sase--agents/blob/main/prompts/202701/plan_gate_urgency.md)
+- **PROMPT:** [prompts/202701/plan_gate_urgency.md](https://github.com/sase-org/sase--agents/blob/main/prompts/202701/plan_gate_urgency.md)
+- **BEAD:** [sase-2b9.1](https://github.com/sase-org/sase--beads/blob/main/pages/sase-2b9/sase-2b9.1.md)
 
 # Plan: Pick the urgency level while you review a plan
 
