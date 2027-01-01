@@ -66,7 +66,7 @@ parent_bead: sase-2a0
 decided_by: reviewer
 decided_via: tui
 create_time: 2026-12-31 11:19:12
-status: wip
+status: done
 bead_id: sase-2a0.1
 ---
 
