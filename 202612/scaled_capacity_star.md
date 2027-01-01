@@ -1,8 +1,9 @@
 ---
 tier: tale
 title: Show a scaled capacity as `c24*` and explain it in the `Queue:` field
-goal: Bryan can read a scaled capacity as one starred number when the machine limit
-  is known and see how it was calculated in the deck header's `Queue:` field.
+goal:
+  Bryan can read a scaled capacity as one starred number when the machine limit is known
+  and see how it was calculated in the deck header's `Queue:` field.
 size: medium
 proposed_by: bbugyi200.athena.sase-29z--review
 proposed_with: codex/gpt-6.3-astra
@@ -12,6 +13,11 @@ status: done
 
 - **BEAD:**
   [sase-29z](https://github.com/sase-org/sase--beads/blob/main/pages/sase-29z/README.md)
+- **AGENTS:**
+  - [bbugyi200.athena.sase-29z](https://github.com/sase-org/sase--agents/blob/main/sessions/bbugyi200.athena.sase-29z.md)
+- **COMMITS:**
+  - [b25e0b4](https://github.com/sase-org/sase/commit/b25e0b4049e21947f5522c4b322f6cbd6fa1d525)
+    — feat(tui): show a scaled capacity as c24\* and explain it in the Queue field
 
 # Plan: Show a scaled capacity as `c24*` and explain it in the `Queue:` field
 
