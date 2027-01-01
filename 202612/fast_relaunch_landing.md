@@ -2,10 +2,9 @@
 tier: tale
 size: medium
 title: Finish fast `,x` cleanups and land sase-29f.1
-goal:
-  On athena, a `,x` cleanup of a finished agent in the sase project takes under 10 s
-  instead of 12 s or more per turn, an index `gc` cannot undo a kill or wipe, and
-  sase-29f.1 and sase-29f are closed.
+goal: On athena, a `,x` cleanup of a finished agent in the sase project takes under
+  10 s instead of 12 s or more per turn, an index `gc` cannot undo a kill or wipe,
+  and sase-29f.1 and sase-29f are closed.
 proposed_by: bbugyi200.athena.sase-29f.1.land
 proposed_with: claude/opus
 bead: sase-29f.1
@@ -16,11 +15,6 @@ status: done
   [202612/fast_relaunch.md](https://github.com/sase-org/sase--plans/blob/main/202612/fast_relaunch.md)
 - **BEAD:**
   [sase-29f.1](https://github.com/sase-org/sase--beads/blob/main/pages/sase-29f/sase-29f.1.md)
-- **AGENTS:**
-  - [bbugyi200.athena.sase-29f.1.land](https://github.com/sase-org/sase--agents/blob/main/sessions/bbugyi200.athena.sase-29f.1.land.md)
-- **COMMITS:**
-  - [8d18d79](https://github.com/sase-org/sase/commit/8d18d79d2050f22bca69f74e20647964c8c567e5)
-    — perf(agents): stop cleanups from indexing a whole project per deleted agent
 
 # Finish fast `,x` cleanups and land sase-29f.1
 
