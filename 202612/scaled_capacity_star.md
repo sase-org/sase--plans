@@ -1,15 +1,13 @@
 ---
 tier: tale
 title: Show a scaled capacity as `c24*` and explain it in the `Queue:` field
-goal:
-  Bryan can read a scaled capacity as one starred number when the machine limit is known
-  and see how it was calculated in the deck header's `Queue:` field.
+goal: Bryan can read a scaled capacity as one starred number when the machine limit
+  is known and see how it was calculated in the deck header's `Queue:` field.
 size: medium
 proposed_by: bbugyi200.athena.sase-29z--review
 proposed_with: codex/gpt-6.3-astra
 bead: sase-29z
-create_time: 2026-12-31 10:27:48
-status: wip
+status: done
 ---
 
 - **BEAD:**
