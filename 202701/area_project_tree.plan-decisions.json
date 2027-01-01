@@ -1,0 +1,243 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "dev_children",
+      "kind": "choice",
+      "ask": "How should fleet, roost, snipstop, actstat and sase-spotify join dev?",
+      "why": "You asked for every child, and roost can't inherit from fleet, which is private",
+      "choices": [
+        {
+          "key": "share_four",
+          "label": "All under dev with its weight of 4; each drops from 12 workers at once to 6 on athena"
+        },
+        {
+          "key": "keep_two",
+          "label": "All under dev, but each sets weight 2 in its own sase.yml and keeps today's 12"
+        },
+        {
+          "key": "fleet_only",
+          "label": "Only fleet joins, with weight 4; the other four have no parent yet"
+        }
+      ],
+      "default": "share_four",
+      "effective_default": "share_four",
+      "requested_verified": false
+    },
+    {
+      "id": "public_names",
+      "kind": "choice",
+      "ask": "Which private repos may a public repo's map name?",
+      "why": "The public README of life already names these six",
+      "choices": [
+        {
+          "key": "areas_and_fleet",
+          "label": "fleet and the five private areas; sase-spotify stays off dev's map"
+        },
+        {
+          "key": "spotify_too",
+          "label": "Those six and sase-spotify"
+        },
+        {
+          "key": "none",
+          "label": "No private repo; dev's map leaves out fleet too"
+        }
+      ],
+      "default": "areas_and_fleet",
+      "effective_default": "areas_and_fleet",
+      "requested_verified": false
+    },
+    {
+      "id": "web_rules",
+      "kind": "toggle",
+      "ask": "Share the Decisions and Glossary rules from dev, as your task asks?",
+      "default": false,
+      "effective_default": false,
+      "memory": {
+        "selectors": [
+          "decisions",
+          "glossary"
+        ]
+      },
+      "provenance": "not_asked",
+      "requested_verified": false,
+      "resolved": [
+        {
+          "selector": "decisions",
+          "kind": "web",
+          "scope": "project",
+          "path": "sase/memory/decisions.md",
+          "type": "web",
+          "exists": true,
+          "strands": [
+            "A Gate Never Blocks An Agent",
+            "A Run Links To Its Bead",
+            "A Stop Needs A Request",
+            "Adapters Normalize Harnesses",
+            "Agents Are Single-Turn",
+            "Agents-Sync Is Publish-Only, The Import Leg Is Deleted",
+            "Audit Rows Belong To The Reader",
+            "Below-Floor Human Boundaries Escalate Before a Human",
+            "Below-Floor Strands Escalate",
+            "Canceling A Bead Stops Its Agents",
+            "Check-Full Is Explicit-Only",
+            "CI Is Two-Speed",
+            "Completion Is Host-Owned",
+            "Expensive Commands Are Recorded Before They Are Admitted",
+            "Explicit Handoff Fails Closed",
+            "Global Install Is Human-Only",
+            "Goal Ledger",
+            "Goals Host Binds",
+            "Guarded Recipes Refuse Raw Agent Runs",
+            "Handoffs End Through Host Completion",
+            "Hold Admission Uses Pull Evaluation With Fail-Open TTL",
+            "Instructions Are Rendered Per Invocation And Delivered By Adapters",
+            "Legacy V1 Agent Transport Is Read-Only History, Not An Import Source",
+            "Machine Artifact-Link Writes Stay Off the Primary",
+            "Memory Links Are Authored",
+            "Memory Webs",
+            "Memory Webs Render In Their Own Section",
+            "Native Helpers Return; Only Roots Declare",
+            "No Retrieval Mechanism Before Its Corpus",
+            "One Telegram Bot Per Machine",
+            "Plugins May Mount Top-Level Commands",
+            "Projects Are Shown By Name, Never By Directory Key",
+            "Receipts Prove Before They Skip",
+            "Releases Ship A Frozen Commit",
+            "Rosters Load On Demand",
+            "Running Agents Follow The Live Bead",
+            "Size Aliases Descend The Effort Ladder",
+            "The @all Tag Takes Read-Only Commands",
+            "The Committed AGENTS.md Stays A Readable Projection",
+            "The Rust Core Is Required",
+            "Triage Annotates; It Never Changes an Exit Code",
+            "Usage Pacing Lets Smaller Tasks Borrow a Large Model",
+            "Verification Is Two-Speed"
+          ]
+        },
+        {
+          "selector": "glossary",
+          "kind": "web",
+          "scope": "project",
+          "path": "sase/memory/glossary.md",
+          "type": "web",
+          "exists": true,
+          "strands": [
+            "Agent Clan",
+            "Agent Data Card",
+            "Agent Data Card Block",
+            "Agent Data Deck",
+            "Agent Hijack",
+            "Agent Hood",
+            "Agent Instruction File",
+            "Agent Neighbor",
+            "Agent Node",
+            "Agent Relation Jump Target",
+            "Agent Tab",
+            "Agent Tribe",
+            "Agent Turn",
+            "Artifact",
+            "Artifact Markdown File",
+            "Artifact Reference",
+            "Bead Follower",
+            "Clan Wave",
+            "Core Memory",
+            "Current Project",
+            "Deck Panel",
+            "Failure Signature",
+            "Feature Flag",
+            "Flag Bead",
+            "Gate Turn",
+            "Goal",
+            "Instruction Bundle",
+            "Instruction Manifest",
+            "Job",
+            "LLM Calls",
+            "Machine Tab",
+            "Macro",
+            "Macro Invocation",
+            "Macro Memory",
+            "Macro Part",
+            "Macro Swarm",
+            "Macro Workflow",
+            "Memory Strand",
+            "Memory Web",
+            "Named Proc",
+            "Nav Item",
+            "Nav Section",
+            "Node Panel",
+            "Oneshot Service Proc",
+            "Patch",
+            "Proc",
+            "Project Tag",
+            "Prompt Composer",
+            "Prompt Stash",
+            "Raw Prompt",
+            "Receipt",
+            "Reference Memory",
+            "Required Plugin",
+            "Routine",
+            "Sase Agent",
+            "Sase Agent Session",
+            "Sase Gate",
+            "Sase Monitor",
+            "Sase Node",
+            "Sase Project",
+            "Sase Repo",
+            "Sase Scheduler",
+            "Sase Service",
+            "Sase Turn",
+            "Sase Workspace",
+            "Service Proc",
+            "Standing Task",
+            "Stash Trash",
+            "Stitch",
+            "Strand Keyword",
+            "Swarm",
+            "Task Type",
+            "Tool Catalog",
+            "Tool Run",
+            "Triage Verdict",
+            "Usage Window"
+          ]
+        },
+        {
+          "selector": "glossary",
+          "kind": "web",
+          "scope": "project",
+          "path": "sase/memory/decisions.md",
+          "type": "web",
+          "exists": true,
+          "strands": [
+            "Goal Ledger",
+            "Rosters Load On Demand"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cli_basics",
+      "kind": "toggle",
+      "ask": "Also share the four basic CLI rules that sase and bob-cli both repeat?",
+      "default": false,
+      "effective_default": false,
+      "memory": {
+        "selectors": [
+          "cli_rules.md"
+        ]
+      },
+      "provenance": "not_asked",
+      "requested_verified": false,
+      "resolved": [
+        {
+          "selector": "cli_rules.md",
+          "kind": "note",
+          "scope": "project",
+          "path": "cli_rules.md",
+          "type": "reference",
+          "exists": true
+        }
+      ]
+    }
+  ]
+}
