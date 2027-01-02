@@ -1,0 +1,75 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "reason_policy",
+      "kind": "choice",
+      "ask": "What should happen when an agent runs a tool without giving a reason?",
+      "why": "Callers can adapt first; requiring it is a follow-up once 90% of runs have one",
+      "choices": [
+        {
+          "key": "remind",
+          "label": "The run starts, and one line shows the agent the form with a reason"
+        },
+        {
+          "key": "require",
+          "label": "The run is refused with the corrected command; callers that pass none break at first"
+        }
+      ],
+      "default": "remind",
+      "effective_default": "remind",
+      "requested_verified": false
+    },
+    {
+      "id": "overdue_is_red",
+      "kind": "toggle",
+      "ask": "Should a run that takes longer than usual turn red and count as needing a look?",
+      "why": "About one run in five ends outside its range, so red would cry wolf again",
+      "default": false,
+      "effective_default": false,
+      "requested_verified": false
+    },
+    {
+      "id": "history_enter",
+      "kind": "toggle",
+      "ask": "Should enter open the proc or agent in History too, instead of focusing the details?",
+      "why": "One key then means the same thing in both lists of runs",
+      "default": true,
+      "effective_default": true,
+      "requested_verified": false
+    },
+    {
+      "id": "queue_start_guess",
+      "kind": "toggle",
+      "ask": "Should a queued run also show a guess of when it will start?",
+      "why": "Nobody has tested that guess; its place in line and the slot holders are facts",
+      "default": false,
+      "effective_default": false,
+      "requested_verified": false
+    },
+    {
+      "id": "teach_reason_flag",
+      "kind": "toggle",
+      "ask": "Add the reason flag to the `sase tool run check` guidance in lint_and_test.md?",
+      "default": false,
+      "effective_default": false,
+      "memory": {
+        "selectors": [
+          "lint_and_test.md"
+        ]
+      },
+      "provenance": "not_asked",
+      "requested_verified": false,
+      "resolved": [
+        {
+          "selector": "lint_and_test.md",
+          "kind": "note",
+          "scope": "project",
+          "path": "lint_and_test.md",
+          "type": "reference",
+          "exists": true
+        }
+      ]
+    }
+  ]
+}
