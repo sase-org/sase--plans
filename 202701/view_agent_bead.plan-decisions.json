@@ -1,0 +1,80 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "key",
+      "kind": "choice",
+      "ask": "Which key should open the bead?",
+      "why": "You chose a leader key over moving a key when ,n shipped nine days ago",
+      "choices": [
+        {
+          "key": "comma_v",
+          "label": "Pairs with ,n (add a note), and no existing key moves"
+        },
+        {
+          "key": "bare_b",
+          "label": "One press, but \"continue paused agents\" moves from b to c"
+        }
+      ],
+      "default": "comma_v",
+      "effective_default": "comma_v",
+      "requested_verified": false
+    },
+    {
+      "id": "note_from_card",
+      "kind": "toggle",
+      "ask": "Should n inside the card add a note to the bead it shows?",
+      "why": "The card stays read-only in this version; ,n already adds notes from the row",
+      "default": false,
+      "effective_default": false,
+      "requested_verified": false
+    },
+    {
+      "id": "colon_task",
+      "kind": "toggle",
+      "ask": "Should the coder file a task to suggest the selected row's bead in the : panel?",
+      "why": "It is the useful part of your original idea, but separate work",
+      "default": true,
+      "effective_default": true,
+      "requested_verified": false
+    },
+    {
+      "id": "note_order",
+      "kind": "choice",
+      "ask": "In which order should the card list notes?",
+      "why": "One order everywhere, and G is already bound",
+      "choices": [
+        {
+          "key": "oldest_first",
+          "label": "Same order as the Beads pane; G jumps to the newest"
+        },
+        {
+          "key": "newest_first",
+          "label": "Newest on top, but the card and the Beads pane would differ"
+        }
+      ],
+      "default": "oldest_first",
+      "effective_default": "oldest_first",
+      "requested_verified": false
+    },
+    {
+      "id": "long_logs",
+      "kind": "choice",
+      "ask": "How many notes should the card show on a bead with a long log?",
+      "why": "Only 14 of 9,983 beads have more than 20 notes",
+      "choices": [
+        {
+          "key": "newest_20",
+          "label": "The newest 20, with a line that points to Enter for the rest"
+        },
+        {
+          "key": "all_notes",
+          "label": "Every note, so a few beads open more slowly"
+        }
+      ],
+      "default": "newest_20",
+      "effective_default": "newest_20",
+      "requested_verified": false
+    }
+  ]
+}
