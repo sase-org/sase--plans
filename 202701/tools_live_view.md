@@ -1,37 +1,36 @@
 ---
 tier: epic
 title: Live view for the tools the header counts
-goal: "Clicking any `tools:` chip opens a Live view with one row for every item the
-  header counts. Each row says what is running, for which agent, why, how long it has
-  run and how much longer it usually takes, and one more key opens its proc. Red in the
-  header means something needs a look.
+goal: 'Clicking any `tools:` chip opens a Live view with one row for every item the
+  header counts. Each row says what is running, for which agent, why, how long it
+  has run and how much longer it usually takes, and one more key opens its proc. Red
+  in the header means something needs a look.
 
-  "
+  '
 research:
-  - ref: research:202701/tools_live_view/tools_live_view__final.md
-    why:
-      Sets the Live view in the existing Tools tab, the fix-the-header-first order, the
-      5th-95th percentile time range, the remind-then-require reason policy and
-      enter-to-proc
+- ref: research:202701/tools_live_view/tools_live_view__final.md
+  why: Sets the Live view in the existing Tools tab, the fix-the-header-first order,
+    the 5th-95th percentile time range, the remind-then-require reason policy and
+    enter-to-proc
 decisions:
   reason_policy:
     ask: What should happen when an agent runs a tool without giving a reason?
     choices:
       remind: The run starts, and one line shows the agent the form with a reason
-      require:
-        The run is refused with the corrected command; callers that pass none break at
-        first
+      require: The run is refused with the corrected command; callers that pass none
+        break at first
     default: remind
-    why: Callers can adapt first; requiring it is a follow-up once 90% of runs have one
+    why: Callers can adapt first; requiring it is a follow-up once 90% of runs have
+      one
     answer: remind
   overdue_is_red:
-    ask: Should a run that takes longer than usual turn red and count as needing a look?
+    ask: Should a run that takes longer than usual turn red and count as needing a
+      look?
     default: false
     why: About one run in five ends outside its range, so red would cry wolf again
     answer: false
   history_enter:
-    ask:
-      Should enter open the proc or agent in History too, instead of focusing the
+    ask: Should enter open the proc or agent in History too, instead of focusing the
       details?
     default: true
     why: One key then means the same thing in both lists of runs
@@ -39,77 +38,72 @@ decisions:
   queue_start_guess:
     ask: Should a queued run also show a guess of when it will start?
     default: false
-    why: Nobody has tested that guess; its place in line and the slot holders are facts
+    why: Nobody has tested that guess; its place in line and the slot holders are
+      facts
     answer: false
   teach_reason_flag:
     ask: Add the reason flag to the `sase tool run check` guidance in lint_and_test.md?
     memory:
-      - lint_and_test.md
+    - lint_and_test.md
     default: false
     answer: true
 phases:
-  - id: honest-header
-    title: Header counts and the current Tools pane tell the truth
-    depends_on: []
-    size: medium
-    description:
-      "honest-header: one shared grouping rule for live runs, a calm queued chip,
-      elapsed time from the real start, and the cursor, details and stop key of the
-      Tools pane fixed to follow the highlighted run."
-  - id: core-facts
-    title: Reason, command and time range on every live run
-    depends_on: []
-    size: medium
-    description:
-      "core-facts: sase-core stores a reason per run and publishes reason, command, real
-      start and time range on the live list; the silent limit becomes 3 minutes; stored
-      commands get stronger secret redaction; sase mirrors the fields and moves the pin."
-  - id: never-started
-    title: Settle runs whose staged monitor was replaced
-    depends_on: []
-    size: small
-    description:
-      "never-started: a staged monitor that its starter replaced stops counting as a
-      pending owner, so its reserved run settles as never run instead of staying live
-      forever."
-  - id: reasons
-    title: Agents say why they run a tool
-    depends_on:
-      - core-facts
-    size: medium
-    description:
-      "reasons: add `sase tool run -r/--reason`, carry it through every way a run
-      starts, copy monitor reasons, remind agents that give none, and show the reason in
-      the CLI and the Runs card."
-  - id: proc-jump
-    title: Enter goes to where a run runs, and never fails silently
-    depends_on:
-      - honest-header
-    size: medium
-    description:
-      "proc-jump: one rule picks a run's proc or agent; Procs widens its scope for the
-      jump, says so and restores it; a missing proc is reported; History uses enter for
-      it."
-  - id: live-view
-    title: The Live view
-    depends_on:
-      - honest-header
-      - core-facts
-      - proc-jump
-    size: medium
-    description:
-      "live-view: add Live as the first view of the Tools tab, with grouped two-line
-      rows above a details panel, drawn from memory, and with screenshot tests for every
-      state."
-  - id: live-entry
-    title: Chip clicks, leader key, docs and proof
-    depends_on:
-      - live-view
-      - reasons
-    size: small
-    description:
-      "live-entry: make each header chip its own click target, add `,t`, finish help and
-      docs, check speed, and capture real screenshots as evidence."
+- id: honest-header
+  title: Header counts and the current Tools pane tell the truth
+  depends_on: []
+  size: medium
+  description: 'honest-header: one shared grouping rule for live runs, a calm queued
+    chip, elapsed time from the real start, and the cursor, details and stop key of
+    the Tools pane fixed to follow the highlighted run.'
+- id: core-facts
+  title: Reason, command and time range on every live run
+  depends_on: []
+  size: medium
+  description: 'core-facts: sase-core stores a reason per run and publishes reason,
+    command, real start and time range on the live list; the silent limit becomes
+    3 minutes; stored commands get stronger secret redaction; sase mirrors the fields
+    and moves the pin.'
+- id: never-started
+  title: Settle runs whose staged monitor was replaced
+  depends_on: []
+  size: small
+  description: 'never-started: a staged monitor that its starter replaced stops counting
+    as a pending owner, so its reserved run settles as never run instead of staying
+    live forever.'
+- id: reasons
+  title: Agents say why they run a tool
+  depends_on:
+  - core-facts
+  size: medium
+  description: 'reasons: add `sase tool run -r/--reason`, carry it through every way
+    a run starts, copy monitor reasons, remind agents that give none, and show the
+    reason in the CLI and the Runs card.'
+- id: proc-jump
+  title: Enter goes to where a run runs, and never fails silently
+  depends_on:
+  - honest-header
+  size: medium
+  description: 'proc-jump: one rule picks a run''s proc or agent; Procs widens its
+    scope for the jump, says so and restores it; a missing proc is reported; History
+    uses enter for it.'
+- id: live-view
+  title: The Live view
+  depends_on:
+  - honest-header
+  - core-facts
+  - proc-jump
+  size: medium
+  description: 'live-view: add Live as the first view of the Tools tab, with grouped
+    two-line rows above a details panel, drawn from memory, and with screenshot tests
+    for every state.'
+- id: live-entry
+  title: Chip clicks, leader key, docs and proof
+  depends_on:
+  - live-view
+  - reasons
+  size: small
+  description: 'live-entry: make each header chip its own click target, add `,t`,
+    finish help and docs, check speed, and capture real screenshots as evidence.'
 proposed_by: bbugyi200.apollo.sase-2bf.plan
 proposed_with: claude/opus
 parent_bead: sase-2bf
@@ -117,10 +111,11 @@ decided_by: reviewer
 decided_via: tui
 create_time: 2027-01-02 07:05:25
 status: wip
+bead_id: sase-2bf.1
 ---
 
-- **PROMPT:**
-  [prompts/202701/tools_live_view.md](https://github.com/sase-org/sase--agents/blob/main/prompts/202701/tools_live_view.md)
+- **PROMPT:** [prompts/202701/tools_live_view.md](https://github.com/sase-org/sase--agents/blob/main/prompts/202701/tools_live_view.md)
+- **BEAD:** [sase-2bf.1](https://github.com/sase-org/sase--beads/blob/main/pages/sase-2bf/sase-2bf.1.md)
 
 # Plan: Live view for the tools the header counts
 
