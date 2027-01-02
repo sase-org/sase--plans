@@ -1,0 +1,82 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "follower_term",
+      "kind": "toggle",
+      "ask": "Correct the glossary entry for Bead Follower, which says only people reach one?",
+      "default": true,
+      "effective_default": true,
+      "memory": {
+        "selectors": [
+          "glossary:bead-follower"
+        ]
+      },
+      "corrects": "An agent that is told when people change a bead, without being assigned to it.",
+      "provenance": "correction",
+      "requested_verified": true,
+      "resolved": [
+        {
+          "selector": "glossary:bead-follower",
+          "kind": "web",
+          "scope": "project",
+          "path": "sase/memory/glossary.md",
+          "type": "web",
+          "exists": true,
+          "strands": [
+            "Bead Follower",
+            "Sase Agent",
+            "Swarm",
+            "Macro Swarm",
+            "Agent Clan",
+            "Sase Agent Session",
+            "Sase Turn",
+            "Agent Turn",
+            "Project Tag",
+            "Macro",
+            "Clan Wave",
+            "Agent Hood",
+            "Sase Node",
+            "Agent Node",
+            "Sase Monitor",
+            "Gate Turn",
+            "Sase Workspace",
+            "Sase Project",
+            "Macro Invocation",
+            "Patch",
+            "Named Proc",
+            "Nav Item",
+            "Artifact",
+            "Sase Gate",
+            "Stitch",
+            "Proc",
+            "Nav Section",
+            "Service Proc",
+            "Oneshot Service Proc",
+            "Routine",
+            "Job",
+            "Artifact Reference",
+            "Goal",
+            "Artifact Markdown File",
+            "Agent Tribe",
+            "Sase Service",
+            "Sase Scheduler",
+            "Required Plugin",
+            "Task Type"
+          ]
+        },
+        {
+          "selector": "glossary:bead-follower",
+          "kind": "web",
+          "scope": "project",
+          "path": "sase/memory/decisions.md",
+          "type": "web",
+          "exists": true,
+          "strands": [
+            "Goal Ledger"
+          ]
+        }
+      ]
+    }
+  ]
+}
