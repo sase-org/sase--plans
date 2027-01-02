@@ -1,181 +1,172 @@
 ---
 tier: legend
 title: Delete the unused features the critique named
-goal: "Every deletion the sase_delete_things critique recommends has landed or is listed
-  with the reason it waits, everything that shares code with a deleted feature still
-  works, and a report in the research repo shows what went, why, and how many lines left
-  each repo.
+goal: 'Every deletion the sase_delete_things critique recommends has landed or is
+  listed with the reason it waits, everything that shares code with a deleted feature
+  still works, and a report in the research repo shows what went, why, and how many
+  lines left each repo.
 
-  "
+  '
 research:
-  - ref: research:202701/what_sase_should_delete/what_sase_should_delete.md
-    why:
-      Sets what to delete, what to keep, what has to wait, and which deletions come
-      first
-  - ref: research:202701/what_sase_should_delete/what_sase_should_delete__cld.md
-    why: Gives the named macro list and the parts of remote machines that must survive
+- ref: research:202701/what_sase_should_delete/what_sase_should_delete.md
+  why: Sets what to delete, what to keep, what has to wait, and which deletions come
+    first
+- ref: research:202701/what_sase_should_delete/what_sase_should_delete__cld.md
+  why: Gives the named macro list and the parts of remote machines that must survive
 decisions:
   apollo_view:
     ask: How much of remote machines should go, given athena still has apollo enrolled?
     choices:
-      everything:
-        Remove all remote features and watch apollo in its own TUI, Obsidian or Telegram
+      everything: Remove all remote features and watch apollo in its own TUI, Obsidian
+        or Telegram
       keep_viewing: Keep read-only rows and the fleet services they need
     default: everything
-    why:
-      You wrote the task to delete it, and only one visit to the Machines tab is on
-      record
+    why: You wrote the task to delete it, and only one visit to the Machines tab is
+      on record
     answer: everything
   retirement_notes:
-    ask:
-      Supersede both goal decisions and correct the linked glossary entries for goals
-      and retired panes?
+    ask: Supersede both goal decisions and correct the linked glossary entries for
+      goals and retired panes?
     default: true
     memory:
-      - decisions
-      - decisions:goal-ledger
-      - decisions:goals-host-binds
-      - glossary:goal
-      - glossary:artifact
-      - glossary:artifact-reference
-      - glossary:nav-item
-      - glossary:nav-section
+    - decisions
+    - decisions:goal-ledger
+    - decisions:goals-host-binds
+    - glossary:goal
+    - glossary:artifact
+    - glossary:artifact-reference
+    - glossary:nav-item
+    - glossary:nav-section
     corrects: The host binds every LLM turn to exactly one goal before spawn.
     answer: true
   artifact_note:
     ask: Remove goals from the generated artifact guide?
     default: true
     memory:
-      - sase_artifacts.md
+    - sase_artifacts.md
     corrects: Patches, stitches, goals, and indexed files all count.
     answer: true
   repeat_note:
     ask: Remove `%repeat` from the macros note?
     default: true
     memory:
-      - macros.md
+    - macros.md
     corrects: k serial, auto-wait-chained runs
     answer: true
 phases:
-  - id: telegram
-    title: Make Telegram launches independent of the repeat helper
-    depends_on: []
-    size: small
-    description: "telegram: free sase-telegram from repeat_launcher before its removal."
-  - id: repeat
-    title: Delete `%repeat` and the two eval macros
-    depends_on:
-      - telegram
-    size: medium
-    description:
-      "repeat: remove %repeat, STOP handling and both eval macros in sase and sase-core."
-  - id: personal_macros
-    title: Delete 20 personal macros
-    depends_on: []
-    size: small
-    description:
-      "personal_macros: remove the 20 named macros in chezmoi and verify retained
-      callers."
-  - id: goals
-    title: Delete the goals ledger
-    depends_on:
-      - repeat
-    size: medium
-    description:
-      "goals: remove the ledger, CLI, sync and Rust domain. Preserve recovery."
-  - id: panes
-    title: Delete the Files and Agent panes
-    depends_on:
-      - repeat
-    size: medium
-    description: "panes: drop both panes and flags. Keep links and Archive working."
-  - id: patch_review
-    title: Delete automatic Patch review
-    depends_on:
-      - repeat
-    size: xlarge
-    description:
-      "patch_review: plan and land the child epic. Preserve PR detection and cleanup
-      jobs."
-  - id: tmux_agent
-    title: Delete `sase tmux-agent`
-    depends_on:
-      - goals
-    size: medium
-    description:
-      "tmux_agent: remove the command, dialogs, config and provider hook. Keep doctor
-      working."
-  - id: repro
-    title: Delete `sase repro`
-    depends_on:
-      - tmux_agent
-    size: medium
-    description: "repro: remove the command and keys without changing agent loading."
-  - id: saved_views
-    title: Delete saved queries and saved agent groups
-    depends_on:
-      - panes
-    size: medium
-    description:
-      "saved_views: drop saved slots and manual groups. Keep history and recent revival."
-  - id: snippets_panel
-    title: Delete the Snippets panel
-    depends_on:
-      - panes
-    size: medium
-    description: "snippets_panel: drop the panel. Keep saving, expansion and the CLI."
-  - id: revert
-    title: Delete agent revert, Patch revert and restore
-    depends_on:
-      - patch_review
-    size: medium
-    description: "revert: remove manual revert and restore. Preserve sibling reverts."
-  - id: editors
-    title: Delete the routine and bead editors in the TUI
-    depends_on:
-      - saved_views
-    size: medium
-    description:
-      "editors: remove routine, job and bead editors. Keep notes and shared actions."
-  - id: remote
-    title: Delete remote machines
-    depends_on:
-      - repro
-    size: xlarge
-    description:
-      "remote: plan and land the selected child epic scope. Preserve mobile and SSH."
-  - id: memory_panel
-    title: Delete the Memory panel
-    depends_on:
-      - snippets_panel
-    size: large
-    description:
-      "memory_panel: plan and remove the panel. Keep shared readers and previews."
-  - id: launch_syntax
-    title: Delete `%hide`, `%tab` and the tribe dialog
-    depends_on:
-      - remote
-    size: large
-    description:
-      "launch_syntax: plan and retire both directives and the dialog. Preserve agent
-      tabs."
-  - id: console
-    title: Delete the `:` console
-    depends_on:
-      - editors
-    size: medium
-    description: "console: retire the console once Show Bead works independently."
-  - id: evidence
-    title: Publish the deletion report
-    depends_on:
-      - personal_macros
-      - revert
-      - memory_panel
-      - launch_syntax
-      - console
-    size: medium
-    description:
-      "evidence: verify the results and publish the illustrated report with git counts."
+- id: telegram
+  title: Make Telegram launches independent of the repeat helper
+  depends_on: []
+  size: small
+  description: 'telegram: free sase-telegram from repeat_launcher before its removal.'
+- id: repeat
+  title: Delete `%repeat` and the two eval macros
+  depends_on:
+  - telegram
+  size: medium
+  description: 'repeat: remove %repeat, STOP handling and both eval macros in sase
+    and sase-core.'
+- id: personal_macros
+  title: Delete 20 personal macros
+  depends_on: []
+  size: small
+  description: 'personal_macros: remove the 20 named macros in chezmoi and verify
+    retained callers.'
+- id: goals
+  title: Delete the goals ledger
+  depends_on:
+  - repeat
+  size: medium
+  description: 'goals: remove the ledger, CLI, sync and Rust domain. Preserve recovery.'
+- id: panes
+  title: Delete the Files and Agent panes
+  depends_on:
+  - repeat
+  size: medium
+  description: 'panes: drop both panes and flags. Keep links and Archive working.'
+- id: patch_review
+  title: Delete automatic Patch review
+  depends_on:
+  - repeat
+  size: xlarge
+  description: 'patch_review: plan and land the child epic. Preserve PR detection
+    and cleanup jobs.'
+- id: tmux_agent
+  title: Delete `sase tmux-agent`
+  depends_on:
+  - goals
+  size: medium
+  description: 'tmux_agent: remove the command, dialogs, config and provider hook.
+    Keep doctor working.'
+- id: repro
+  title: Delete `sase repro`
+  depends_on:
+  - tmux_agent
+  size: medium
+  description: 'repro: remove the command and keys without changing agent loading.'
+- id: saved_views
+  title: Delete saved queries and saved agent groups
+  depends_on:
+  - panes
+  size: medium
+  description: 'saved_views: drop saved slots and manual groups. Keep history and
+    recent revival.'
+- id: snippets_panel
+  title: Delete the Snippets panel
+  depends_on:
+  - panes
+  size: medium
+  description: 'snippets_panel: drop the panel. Keep saving, expansion and the CLI.'
+- id: revert
+  title: Delete agent revert, Patch revert and restore
+  depends_on:
+  - patch_review
+  size: medium
+  description: 'revert: remove manual revert and restore. Preserve sibling reverts.'
+- id: editors
+  title: Delete the routine and bead editors in the TUI
+  depends_on:
+  - saved_views
+  size: medium
+  description: 'editors: remove routine, job and bead editors. Keep notes and shared
+    actions.'
+- id: remote
+  title: Delete remote machines
+  depends_on:
+  - repro
+  size: xlarge
+  description: 'remote: plan and land the selected child epic scope. Preserve mobile
+    and SSH.'
+- id: memory_panel
+  title: Delete the Memory panel
+  depends_on:
+  - snippets_panel
+  size: large
+  description: 'memory_panel: plan and remove the panel. Keep shared readers and previews.'
+- id: launch_syntax
+  title: Delete `%hide`, `%tab` and the tribe dialog
+  depends_on:
+  - remote
+  size: large
+  description: 'launch_syntax: plan and retire both directives and the dialog. Preserve
+    agent tabs.'
+- id: console
+  title: Delete the `:` console
+  depends_on:
+  - editors
+  size: medium
+  description: 'console: retire the console once Show Bead works independently.'
+- id: evidence
+  title: Publish the deletion report
+  depends_on:
+  - personal_macros
+  - revert
+  - memory_panel
+  - launch_syntax
+  - console
+  size: medium
+  description: 'evidence: verify the results and publish the illustrated report with
+    git counts.'
 proposed_by: bbugyi200.athena.sase-2be--review
 proposed_with: codex/gpt-6.3-astra
 parent_bead: sase-2be
@@ -183,10 +174,11 @@ decided_by: reviewer
 decided_via: tui
 create_time: 2027-01-01 21:05:33
 status: wip
+bead_id: sase-2be.1
 ---
 
-- **PROMPT:**
-  [prompts/202701/delete_unused_features.md](https://github.com/sase-org/sase--agents/blob/main/prompts/202701/delete_unused_features.md)
+- **PROMPT:** [prompts/202701/delete_unused_features.md](https://github.com/sase-org/sase--agents/blob/main/prompts/202701/delete_unused_features.md)
+- **BEAD:** [sase-2be.1](https://github.com/sase-org/sase--beads/blob/main/pages/sase-2be/sase-2be.1.md)
 
 # Delete the unused features the critique named
 
