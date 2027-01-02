@@ -1,0 +1,390 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "apollo_view",
+      "kind": "choice",
+      "ask": "How much of remote machines should go, given athena still has apollo enrolled?",
+      "why": "You wrote the task to delete it, and only one visit to the Machines tab is on record",
+      "choices": [
+        {
+          "key": "everything",
+          "label": "Remove all remote features and watch apollo in its own TUI, Obsidian or Telegram"
+        },
+        {
+          "key": "keep_viewing",
+          "label": "Keep read-only rows and the fleet services they need"
+        }
+      ],
+      "default": "everything",
+      "effective_default": "everything",
+      "requested_verified": false
+    },
+    {
+      "id": "retirement_notes",
+      "kind": "toggle",
+      "ask": "Supersede both goal decisions and correct the linked glossary entries for goals and retired panes?",
+      "default": true,
+      "effective_default": true,
+      "memory": {
+        "selectors": [
+          "decisions",
+          "decisions:goal-ledger",
+          "decisions:goals-host-binds",
+          "glossary:goal",
+          "glossary:artifact",
+          "glossary:artifact-reference",
+          "glossary:nav-item",
+          "glossary:nav-section"
+        ]
+      },
+      "corrects": "The host binds every LLM turn to exactly one goal before spawn.",
+      "provenance": "correction",
+      "requested_verified": true,
+      "resolved": [
+        {
+          "selector": "decisions",
+          "kind": "web",
+          "scope": "project",
+          "path": "sase/memory/decisions.md",
+          "type": "web",
+          "exists": true,
+          "strands": [
+            "A Gate Never Blocks An Agent",
+            "A Run Links To Its Bead",
+            "A Stop Needs A Request",
+            "Adapters Normalize Harnesses",
+            "Agents Are Single-Turn",
+            "Agents-Sync Is Publish-Only, The Import Leg Is Deleted",
+            "Audit Rows Belong To The Reader",
+            "Below-Floor Human Boundaries Escalate Before a Human",
+            "Below-Floor Strands Escalate",
+            "Canceling A Bead Stops Its Agents",
+            "Check-Full Is Explicit-Only",
+            "CI Is Two-Speed",
+            "Completion Is Host-Owned",
+            "Expensive Commands Are Recorded Before They Are Admitted",
+            "Explicit Handoff Fails Closed",
+            "Global Install Is Human-Only",
+            "Goal Ledger",
+            "Goals Host Binds",
+            "Guarded Recipes Refuse Raw Agent Runs",
+            "Handoffs End Through Host Completion",
+            "Hold Admission Uses Pull Evaluation With Fail-Open TTL",
+            "Instructions Are Rendered Per Invocation And Delivered By Adapters",
+            "Legacy V1 Agent Transport Is Read-Only History, Not An Import Source",
+            "Machine Artifact-Link Writes Stay Off the Primary",
+            "Memory Links Are Authored",
+            "Memory Webs",
+            "Memory Webs Render In Their Own Section",
+            "Native Helpers Return; Only Roots Declare",
+            "No Retrieval Mechanism Before Its Corpus",
+            "One Telegram Bot Per Machine",
+            "Plugins May Mount Top-Level Commands",
+            "Projects Are Shown By Name, Never By Directory Key",
+            "Receipts Prove Before They Skip",
+            "Releases Ship A Frozen Commit",
+            "Rosters Load On Demand",
+            "Running Agents Follow The Live Bead",
+            "Size Aliases Descend The Effort Ladder",
+            "The @all Tag Takes Read-Only Commands",
+            "The Committed AGENTS.md Stays A Readable Projection",
+            "The Rust Core Is Required",
+            "Triage Annotates; It Never Changes an Exit Code",
+            "Usage Pacing Lets Smaller Tasks Borrow a Large Model",
+            "Verification Is Two-Speed"
+          ]
+        },
+        {
+          "selector": "decisions:goal-ledger",
+          "kind": "web",
+          "scope": "project",
+          "path": "sase/memory/decisions.md",
+          "type": "web",
+          "exists": true,
+          "strands": [
+            "Goal Ledger"
+          ]
+        },
+        {
+          "selector": "decisions:goals-host-binds",
+          "kind": "web",
+          "scope": "project",
+          "path": "sase/memory/decisions.md",
+          "type": "web",
+          "exists": true,
+          "strands": [
+            "Goals Host Binds"
+          ]
+        },
+        {
+          "selector": "glossary:goal",
+          "kind": "web",
+          "scope": "project",
+          "path": "sase/memory/glossary.md",
+          "type": "web",
+          "exists": true,
+          "strands": [
+            "Goal",
+            "Sase Agent",
+            "Artifact Reference",
+            "Sase Agent Session",
+            "Sase Turn",
+            "Agent Turn",
+            "Artifact",
+            "Required Plugin",
+            "Sase Monitor",
+            "Gate Turn",
+            "Sase Workspace",
+            "Patch",
+            "Stitch",
+            "Artifact Markdown File",
+            "Task Type",
+            "Sase Gate"
+          ]
+        },
+        {
+          "selector": "glossary:goal",
+          "kind": "web",
+          "scope": "project",
+          "path": "sase/memory/decisions.md",
+          "type": "web",
+          "exists": true,
+          "strands": [
+            "Goal Ledger"
+          ]
+        },
+        {
+          "selector": "glossary:artifact",
+          "kind": "web",
+          "scope": "project",
+          "path": "sase/memory/glossary.md",
+          "type": "web",
+          "exists": true,
+          "strands": [
+            "Artifact",
+            "Artifact Reference",
+            "Sase Agent",
+            "Patch",
+            "Stitch",
+            "Goal",
+            "Artifact Markdown File",
+            "Required Plugin",
+            "Sase Agent Session",
+            "Sase Turn",
+            "Agent Turn",
+            "Sase Workspace",
+            "Task Type",
+            "Sase Monitor",
+            "Gate Turn",
+            "Sase Gate"
+          ]
+        },
+        {
+          "selector": "glossary:artifact",
+          "kind": "web",
+          "scope": "project",
+          "path": "sase/memory/decisions.md",
+          "type": "web",
+          "exists": true,
+          "strands": [
+            "Goal Ledger"
+          ]
+        },
+        {
+          "selector": "glossary:artifact-reference",
+          "kind": "web",
+          "scope": "project",
+          "path": "sase/memory/glossary.md",
+          "type": "web",
+          "exists": true,
+          "strands": [
+            "Artifact Reference",
+            "Sase Agent",
+            "Goal",
+            "Artifact",
+            "Required Plugin",
+            "Sase Agent Session",
+            "Sase Turn",
+            "Agent Turn",
+            "Patch",
+            "Stitch",
+            "Artifact Markdown File",
+            "Task Type",
+            "Sase Monitor",
+            "Gate Turn",
+            "Sase Workspace",
+            "Sase Gate"
+          ]
+        },
+        {
+          "selector": "glossary:artifact-reference",
+          "kind": "web",
+          "scope": "project",
+          "path": "sase/memory/decisions.md",
+          "type": "web",
+          "exists": true,
+          "strands": [
+            "Goal Ledger"
+          ]
+        },
+        {
+          "selector": "glossary:nav-item",
+          "kind": "web",
+          "scope": "project",
+          "path": "sase/memory/glossary.md",
+          "type": "web",
+          "exists": true,
+          "strands": [
+            "Nav Item",
+            "Nav Section",
+            "Sase Agent",
+            "Sase Node",
+            "Service Proc",
+            "Oneshot Service Proc",
+            "Routine",
+            "Job",
+            "Artifact",
+            "Stitch",
+            "Patch",
+            "Agent Tribe",
+            "Sase Agent Session",
+            "Sase Turn",
+            "Agent Turn",
+            "Agent Clan",
+            "Agent Node",
+            "Named Proc",
+            "Sase Service",
+            "Proc",
+            "Sase Scheduler",
+            "Artifact Reference",
+            "Goal",
+            "Artifact Markdown File",
+            "Sase Workspace",
+            "Sase Monitor",
+            "Gate Turn",
+            "Clan Wave",
+            "Agent Hood",
+            "Required Plugin",
+            "Sase Gate",
+            "Task Type"
+          ]
+        },
+        {
+          "selector": "glossary:nav-item",
+          "kind": "web",
+          "scope": "project",
+          "path": "sase/memory/decisions.md",
+          "type": "web",
+          "exists": true,
+          "strands": [
+            "Goal Ledger"
+          ]
+        },
+        {
+          "selector": "glossary:nav-section",
+          "kind": "web",
+          "scope": "project",
+          "path": "sase/memory/glossary.md",
+          "type": "web",
+          "exists": true,
+          "strands": [
+            "Nav Section",
+            "Nav Item",
+            "Sase Agent",
+            "Agent Tribe",
+            "Service Proc",
+            "Routine",
+            "Artifact",
+            "Patch",
+            "Sase Node",
+            "Oneshot Service Proc",
+            "Job",
+            "Stitch",
+            "Sase Agent Session",
+            "Sase Turn",
+            "Agent Turn",
+            "Named Proc",
+            "Sase Service",
+            "Proc",
+            "Sase Scheduler",
+            "Artifact Reference",
+            "Goal",
+            "Artifact Markdown File",
+            "Sase Workspace",
+            "Agent Clan",
+            "Agent Node",
+            "Sase Monitor",
+            "Gate Turn",
+            "Required Plugin",
+            "Clan Wave",
+            "Agent Hood",
+            "Sase Gate",
+            "Task Type"
+          ]
+        },
+        {
+          "selector": "glossary:nav-section",
+          "kind": "web",
+          "scope": "project",
+          "path": "sase/memory/decisions.md",
+          "type": "web",
+          "exists": true,
+          "strands": [
+            "Goal Ledger"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "artifact_note",
+      "kind": "toggle",
+      "ask": "Remove goals from the generated artifact guide?",
+      "default": true,
+      "effective_default": true,
+      "memory": {
+        "selectors": [
+          "sase_artifacts.md"
+        ]
+      },
+      "corrects": "Patches, stitches, goals, and indexed files all count.",
+      "provenance": "correction",
+      "requested_verified": true,
+      "resolved": [
+        {
+          "selector": "sase_artifacts.md",
+          "kind": "note",
+          "scope": "project",
+          "path": "sase_artifacts.md",
+          "type": "reference",
+          "exists": true
+        }
+      ]
+    },
+    {
+      "id": "repeat_note",
+      "kind": "toggle",
+      "ask": "Remove `%repeat` from the macros note?",
+      "default": true,
+      "effective_default": true,
+      "memory": {
+        "selectors": [
+          "macros.md"
+        ]
+      },
+      "corrects": "k serial, auto-wait-chained runs",
+      "provenance": "correction",
+      "requested_verified": true,
+      "resolved": [
+        {
+          "selector": "macros.md",
+          "kind": "note",
+          "scope": "project",
+          "path": "macros.md",
+          "type": "reference",
+          "exists": true
+        }
+      ]
+    }
+  ]
+}
